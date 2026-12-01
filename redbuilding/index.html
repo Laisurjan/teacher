@@ -68,6 +68,9 @@ h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.35}
 #home .sub{color:var(--muted);margin:12px 0 30px;font-size:19px}
 .modes{display:grid;gap:14px;max-width:420px}
 #fengBox .btn{width:100%}
+.hardopt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:10px 12px;font-size:16px;font-weight:600;cursor:pointer;line-height:1.5}
+.hardopt input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--red)}
+.hardopt small{display:block;color:var(--muted);font-size:14px}
 .lockbox{border:1px dashed var(--line);padding:12px;color:var(--muted);font-size:16px;text-align:center}
 .foot{font-size:14px;color:var(--muted);text-align:center;padding:0 20px 30px}
 .foot details{margin-top:12px}
@@ -397,6 +400,7 @@ body.quake .screen.on,body.quake .ov.on .box{animation:quake .7s}
       <p class="sub">王熙鳳病倒了，榮國府交到三姑娘手上。<br>你能撐過這一年嗎？</p>
       <div class="modes">
         <button class="btn" id="startTan">探春模式：開始理家</button>
+        <label class="hardopt"><input type="checkbox" id="hardTan"><span>困難模式：趙姨娘隨時突襲<small>一般模式只在第一個月出現一次，不限時。困難模式每月都可能殺到，要在 8 秒內處理；來不及處理或跟她吵，直接出局。</small></span></label>
         <div id="fengBox" class="lockbox">王熙鳳模式（困難）<br>探春模式通關後解鎖</div>
       </div>
       <div class="by">花蓮高工柯貞伊老師、花蓮高商賴士鈞老師製作</div>
@@ -1575,7 +1579,7 @@ function afterChoice() {
   }
   // 趙姨娘：第 1 月第一件事之後一定來（教學關），之後每月有機率突襲
   if (G.m === 1 && G.ci === 0) return zhaoAttack(true);
-  if (G.ci === 0 && G.m > 1 && G.zhao < 4) {
+  if (HARD && G.ci === 0 && G.m > 1 && G.zhao < 4) {
     const p = 0.2 + 0.12 * G.zhaoPay + (G.zhao < 2 && G.m >= 7 ? 0.5 : 0);
     if (Math.random() < p) return zhaoAttack(false);
   }
@@ -1646,6 +1650,8 @@ function settleCharts(net) {
 
 // ===== 趙姨娘突襲 =====
 let zTimer = null;
+// 困難模式：趙姨娘每月隨機突襲且限時；一般模式只在第 1 月來一次、不限時（她是課文的前情，不在課文裡）
+let HARD = false;
 function zhaoAttack(tutorial) {
   G.zhao++;
   const line = tutorial ? ZHAO_LINES[0] : rnd(ZHAO_LINES);
@@ -1658,8 +1664,8 @@ function zhaoAttack(tutorial) {
   $("zhaoBox").innerHTML = `<div class="zpic"><img src="art/zhao.webp" alt="趙姨娘"></div><div>
     <div class="top" style="display:flex;gap:10px;align-items:center"><b class="gild" style="font:900 26px var(--serif)">趙姨娘殺到了！</b><span class="chip">${line.s}</span></div>
     <p style="font-size:20px;margin:10px 0 0;font-family:var(--serif)">${gloss(line.t, "zhao")}</p>
-    <div class="timer"><i id="zBar"></i></div>
-    ${tutorial ? `<p class="note" style="margin:0 0 12px">第一次遇到她：倒數結束前一定要處理。正面吵回去或不理她，會鬧得全府大亂。提示：找人來幫忙最穩當。</p>` : ""}
+    ${HARD ? `<div class="timer"><i id="zBar"></i></div>` : `<div style="height:14px"></div>`}
+    ${tutorial ? `<p class="note" style="margin:0 0 12px">${HARD ? "第一次遇到她：倒數結束前一定要處理。正面吵回去或不理她，會鬧得全府大亂。" : "她是你的生母，常為了賈環和娘家的事來鬧。慢慢想，不限時間。"}提示：找人來幫忙最穩當。</p>` : ""}
     <div class="opts">
       <button class="opt ${tutorial ? "hint" : ""}" data-z="help" ${helper ? "" : "disabled"}><span class="k"><b>A</b></span><span>${helper ? `派人去請${helper[1]}來勸（還能請 ${G.help.length} 次）` : "已經沒有人可以請了"}</span></button>
       <button class="opt" data-z="hide" ${hideOk ? "" : "disabled"}><span class="k"><b>B</b></span><span>${hideOk ? "藉口去寶釵那裡議事，先躲開" : "連躲兩次，這回躲不掉了"}</span></button>
@@ -1676,16 +1682,22 @@ function zhaoAttack(tutorial) {
     $("zhaoBox").style.setProperty("--amp", (0.6 + 7 * Math.min(1, 1 - left)).toFixed(2));
     if (left <= 0) zhaoDone("timeout");
   }, 100);
+  if (!HARD) clearInterval(zTimer);
   $("zhaoBox").querySelectorAll("[data-z]").forEach(b => b.onclick = () => zhaoDone(b.dataset.z));
 }
 function zhaoDone(how) {
   clearInterval(zTimer);
   AU.tenseStop();
   $("zhao").classList.remove("on");
-  if (how === "fight" || how === "timeout") return finish("zhao", how);
+  if (how === "timeout" || (how === "fight" && HARD)) return finish("zhao", how);
   const d = {};
   let r, q, qs, n;
-  if (how === "help") {
+  if (how === "fight") {
+    apply({f: -8, h: -4}, d);
+    G.hide = 0;
+    r = "你和生母當眾吵了起來，下人們全看在眼裡。";
+    n = "誰對誰錯都難看：庶出的姑娘跟生母對吵，只會讓等著看笑話的人更有話說。困難模式下這樣做會直接出局。";
+  } else if (how === "help") {
     const [k, name] = G.help.shift();
     G.lastHelp = k === "you" ? "wan" : k;
     apply({h: 3, f: k === "ping" ? 2 : 0}, d);
@@ -1858,7 +1870,7 @@ function finish(reason, how) {
       <td><span class="ok">${best.t}</span>${q ? `<div class="q">${q}</div>` : ""}</td></tr>`;
   }).join("");
   $("endWrap").innerHTML = `
-    <div class="endhead ${won ? "win" : ["meh", "zhao", "taint", "f_meh", "f_taint", "f_xing"].includes(key) ? "" : "lose"}"><div><div class="kind">${E.kind}・第 ${G.m} 月</div><h1 class="gild">${E.t}</h1><p>${p}</p></div><img src="art/${feng ? "feng" : reason === "zhao" ? "zhao" : reason === "win" ? "tan_win" : reason === "meh" || reason === "taint" ? "tan" : "tan_lose"}.webp" alt=""></div>
+    <div class="endhead ${won ? "win" : ["meh", "zhao", "taint", "f_meh", "f_taint", "f_xing"].includes(key) ? "" : "lose"}"><div><div class="kind">${E.kind}・第 ${G.m} 月${!feng && HARD ? "・困難模式" : ""}</div><h1 class="gild">${E.t}</h1><p>${p}</p></div><img src="art/${feng ? "feng" : reason === "zhao" ? "zhao" : reason === "win" ? "tan_win" : reason === "meh" || reason === "taint" ? "tan" : "tan_lose"}.webp" alt=""></div>
     ${feng && G.dirtLog.length ? `<div class="sec frame taint"><h2>你的把柄</h2><p>帳可以補，這些事卻抹不掉：</p>
       <ul class="dirtlist">${G.dirtLog.map(x => `<li><b>${x.n}</b>${DIRT_NOTE[x.k] || ""}${G.dirt.some(y => y.k === x.k) ? "" : "（後來收手了）"}</li>`).join("")}</ul>
       <div class="quote"><cite>原文・第5回〈聰明累〉</cite>機關算盡太聰明，反算了卿卿性命。</div>
@@ -2144,7 +2156,7 @@ const TOUR_TAN = [
   {sel: "[data-tour=adv]", t: "找誰支援：請教顧問", x: "<b>李紈</b>幫你算哪個最划算，<b>寶釵</b>提醒哪個有後患，<b>平兒</b>告訴你下人服不服氣，各能問 2 次；<b>黛玉</b>隨時能問，她會預測三個月後的庫銀。寶玉、王熙鳳也常不請自來出主意──可別全信。"},
   {sel: ".sidebtns", t: "人物關係圖與說明", x: "忘了誰是誰，按「人物關係圖」；想再看一次這份說明，按「操作說明」。"},
   {sel: "#snd", t: "聲音", x: "背景音樂和音效的開關在這裡。"},
-  {sel: "", t: "最後提醒", x: "生母<b>趙姨娘</b>隨時會殺到！倒數結束前一定要處理，<b>派人去請李紈、平兒來勸</b>最穩當，跟她吵就直接出局。<br><br><b>通關條件</b>：撐過 12 個月，年終庫銀不少於 150 兩，體面和人心都在 50 以上。"}
+  {sel: "", t: "最後提醒", get x() { return (HARD ? "生母<b>趙姨娘</b>隨時會殺到！倒數結束前一定要處理，<b>派人去請李紈、平兒來勸</b>最穩當，跟她吵就直接出局。" : "第一個月，生母<b>趙姨娘</b>會來鬧一次（不限時）。<b>派人去請李紈、平兒來勸</b>最穩當。") + "<br><br><b>通關條件</b>：撐過 12 個月，年終庫銀不少於 150 兩，體面和人心都在 50 以上。"; }}
 ];
 const TOUR_FENG = [
   {sel: ".ev", t: "事件卡", x: "這個月要處理的事，寫著是誰來找你、出自原著第幾回。每個月有 2 件事。有些事一旦做了，後面會接二連三地找上門。"},
@@ -2308,7 +2320,7 @@ function renderStory() {
       <div class="pcard frame">${av("dai")}<div><b>黛玉・表妹</b><small>不管事，但帳算得很清楚。她的警告很準，對策嘛……</small></div></div>
       <div class="pcard frame">${av("yu")}<div><b>寶玉・同父異母的哥哥</b><small>最怕女孩子受委屈。他的建議，聽聽就好。</small></div></div>
       <div class="pcard frame">${av("feng")}<div><b>王熙鳳・原本的當家</b><small>病中也會派人傳話。手段高明，但往往太狠。</small></div></div>
-      <div class="pcard frame">${av("zhao")}<div><b>趙姨娘・生母（賈政的妾）</b><small>隨時會殺到。請人來勸最穩當，正面吵回去就完了。</small></div></div>
+      <div class="pcard frame">${av("zhao")}<div><b>趙姨娘・生母（賈政的妾）</b><small>${HARD ? "隨時會殺到。請人來勸最穩當，正面吵回去就完了。" : "第一個月會來鬧一次。請人來勸最穩當。"}</small></div></div>
     </div>` : `<div class="num">${s.n}</div><h2>${s.h}</h2><p>${s.p}</p>${s.note ? `<p class="defn">${s.note}</p>` : ""}
     ${s.img ? `<div class="scene frame"><img src="art/${s.img}.webp" alt="" onerror="this.parentNode.remove()"></div>` : ""}
     ${s.duo && MODE === "feng" ? `<div class="duo"><figure><img src="art/feng.webp" alt="王熙鳳"><figcaption>王熙鳳（你）</figcaption></figure><span class="vs">VS</span><figure><img src="art/xingf.webp" alt="邢夫人"><figcaption>婆婆邢夫人</figcaption></figure></div>` : ""}
@@ -2544,7 +2556,7 @@ $("say").onclick = e => { if (e.target.id === "say") closeSay(); };
 const sndLabel = () => { $("snd").textContent = AU.isOn() ? "♪ 聲音：開" : "♪ 聲音：關"; };
 $("snd").onclick = () => { AU.toggle(); sndLabel(); };
 sndLabel();
-$("startTan").onclick = () => startGame(true, "tan");
+$("startTan").onclick = () => { HARD = $("hardTan").checked; startGame(true, "tan"); };
 renderHome();
 // 預先載入立繪；飄動的金色光點
 ART.forEach(k => { const im = new Image(); im.src = `art/${k}.webp`; });
