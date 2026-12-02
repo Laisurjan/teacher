@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地科天文期刊導讀 第 6 期</title>
+<meta name="description" content="本期四篇：一條閒置的電信光纖照出紐西蘭阿爾卑斯斷層深處的構造（附花蓮米崙斷層）、硫磺島海底火山堆出一塊新海灘（附 2021 年漂到台灣的浮石）、高空飛機撈到來自古柏帶的塵埃、用密碼學的幾何方法找脈衝星。英文原文為主，中文導讀為輔。">
+<meta property="og:title" content="地科天文期刊導讀 第 6 期">
+<meta property="og:description" content="光纖照出斷層裡的六條核｜硫磺島長出新海灘｜12 顆來自古柏帶的塵埃｜把找脈衝星變成幾何題">
+<meta property="og:type" content="article">
+<style>
+:root{
+  --bg:#f7f5ef;--card:#ffffff;--ink:#1d1d1b;--muted:#5c5a54;--line:#e3dfd3;
+  --geo:#1f6f5f;--geo-bg:#e3f1ec;--astro:#3b3f8f;--astro-bg:#e7e8f6;
+  --adv:#9a4a12;--adv-bg:#f8e8d8;--quote:#f3efe3;--link:#1a5bb5;--tw:#b03a3a;--tw-bg:#fbeaea;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15161a;--card:#1f2127;--ink:#ececea;--muted:#b4b3ad;--line:#33363e;
+    --geo:#7fd1b9;--geo-bg:#1d332d;--astro:#a9adf0;--astro-bg:#272a4a;
+    --adv:#f0b07a;--adv-bg:#3d2a1a;--quote:#262830;--link:#8ab8ff;--tw:#ff9c9c;--tw-bg:#3a2222;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15161a;--card:#1f2127;--ink:#ececea;--muted:#b4b3ad;--line:#33363e;
+  --geo:#7fd1b9;--geo-bg:#1d332d;--astro:#a9adf0;--astro-bg:#272a4a;
+  --adv:#f0b07a;--adv-bg:#3d2a1a;--quote:#262830;--link:#8ab8ff;--tw:#ff9c9c;--tw-bg:#3a2222;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;font-weight:600;line-height:1.75;font-size:17px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header.top{padding:40px 0 16px}
+header.top .brand{font-size:14px;letter-spacing:.12em;color:var(--muted)}
+header.top h1{font-size:30px;line-height:1.3;margin:6px 0 8px}
+header.top p{margin:0;color:var(--muted)}
+nav.issues{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav.issues a{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+nav.issues a:hover{border-color:var(--link)}
+nav.issues a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.issues a small{font-weight:600;color:inherit;opacity:.75;margin-left:4px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 28px}
+nav.toc ol{margin:0;padding-left:22px}
+nav.toc li{margin:4px 0}
+nav.toc a{text-decoration:none}
+nav.toc .tag{font-size:12px;margin-right:6px}
+.how{border-left:4px solid var(--line);padding:4px 16px;color:var(--muted);font-size:15px;margin:0 0 32px}
+.how p{margin:6px 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 10px;margin:0 0 36px}
+@media(min-width:640px){article{padding:30px 32px 16px}}
+.kicker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:12px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.6}
+.tag.geo{background:var(--geo-bg);color:var(--geo)}
+.tag.astro{background:var(--astro-bg);color:var(--astro)}
+.tag.adv{background:var(--adv-bg);color:var(--adv)}
+.tag.base{background:var(--quote);color:var(--muted)}
+article h2{font-size:25px;line-height:1.35;margin:0 0 4px}
+article h3.en{font-size:17px;font-weight:600;font-style:italic;color:var(--muted);margin:0 0 14px;font-family:Georgia,"Times New Roman",serif}
+.src{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:10px 0;margin:0 0 18px}
+.src .go{display:inline-block;margin-top:4px;margin-right:10px;font-weight:700}
+figure{margin:0 0 20px}
+figure img{width:100%;height:auto;border-radius:10px;display:block;background:#000}
+figure .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){figure .two{grid-template-columns:1fr}}
+figcaption{font-size:13px;color:var(--muted);line-height:1.6;margin-top:8px}
+h4{font-size:15px;letter-spacing:.08em;color:var(--muted);margin:26px 0 8px;text-transform:uppercase}
+h4::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--muted);margin-right:8px;vertical-align:1px}
+article.geo h4::before{background:var(--geo)}
+article.astro h4::before{background:var(--astro)}
+ol.sum{padding-left:22px;margin:0}
+ol.sum li{margin:8px 0}
+blockquote.en{background:var(--quote);border-radius:12px;padding:16px 18px;margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.7}
+blockquote.en p{margin:0 0 10px}
+blockquote.en p:last-child{margin:0}
+.zh{padding:0 6px;color:var(--ink)}
+.zh p{margin:0 0 10px}
+dl.terms{margin:0;display:grid;grid-template-columns:1fr;gap:6px 0}
+dl.terms div{display:grid;grid-template-columns:minmax(120px,36%) 1fr;gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
+dl.terms dt{margin:0;font-weight:700}
+dl.terms dt small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+dl.terms dd{margin:0;color:var(--ink);font-size:15.5px}
+ul.open{padding-left:22px;margin:0}
+ul.open li{margin:6px 0}
+ul.open li.warn{color:var(--tw)}
+.tw{background:var(--tw-bg);border-radius:12px;padding:14px 16px}
+.tw h4{margin-top:0;color:var(--tw)}
+.tw h4::before{background:var(--tw)}
+.tw p{margin:0 0 10px}
+.tw p:last-child{margin:0}
+.ask{border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0 0}
+.ask b{display:block;margin-bottom:4px}
+.adv-note{font-size:14.5px;color:var(--muted);margin:14px 0 0}
+details.check{margin:22px -4px 10px;border-top:1px solid var(--line);padding-top:8px}
+details.check summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 4px}
+details.check table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+details.check th,details.check td{text-align:left;vertical-align:top;padding:6px 6px;border-bottom:1px solid var(--line)}
+details.check th{color:var(--muted);font-weight:700;white-space:nowrap}
+details.check td:first-child{width:38%}
+details.check .warn{color:var(--tw);font-weight:700}
+section.next{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 28px}
+section.next h2{font-size:22px;margin:0 0 6px}
+section.next p.lead{color:var(--muted);margin:0 0 12px}
+section.next ol{padding-left:24px;margin:0}
+section.next li{margin:10px 0}
+section.next li b{display:block}
+section.next li span{color:var(--muted);font-size:15px}
+footer{font-size:13.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:6px 0}
+.back{font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">地科天文期刊導讀 · EARTH &amp; SPACE READER</div>
+  <h1>第 6 期</h1>
+  <p>115 學年 11 月 28 日號（12 月 2 日補刊）· 地科 2 篇、天文 2 篇 · 原文全部可免費閱讀</p>
+</header>
+
+<nav class="issues" aria-label="期數">
+  <a href="../001/">第 1 期<small>10/25</small></a>
+  <a href="../002/">第 2 期<small>11/1</small></a>
+  <a href="../003/">第 3 期<small>11/7</small></a>
+  <a href="../004/">第 4 期<small>11/14</small></a>
+  <a href="../005/">第 5 期<small>11/21</small></a>
+  <a href="../006/" aria-current="page">第 6 期<small>11/28</small></a>
+</nav>
+
+<nav class="toc">
+  <ol>
+    <li><a href="#a1"><span class="tag geo">地科</span>一條閒置的電信光纖，照出阿爾卑斯斷層深處的六條「斷層核」（附：花蓮米崙斷層的光纖井）</a></li>
+    <li><a href="#a2"><span class="tag geo">地科</span>硫磺島長出一塊新海灘：海底火山兩週堆出 50 公頃，科學家猜它撐不過幾個月（附：2021 年漂到台灣的浮石）</a></li>
+    <li><a href="#a3"><span class="tag astro">天文</span>高空飛機撈到的 12 顆塵埃，帶著海王星外古老的冰留下的記號</a></li>
+    <li><a href="#a4"><span class="tag astro">天文</span><span class="tag adv">進階</span>把找脈衝星變成一道幾何題：算 600 年找不到的，10 小時找到了</a></li>
+  </ol>
+</nav>
+
+<div class="how">
+  <p><b>怎麼讀</b>：每篇先看「三句話」，再讀英文「關鍵段」，然後點「讀原文」去讀完整英文。中文只是導讀，不是全譯。</p>
+  <p>讀完看「還沒解決的問題」，那才是真正有趣的地方。最後的「校對紀錄」列出導讀裡每個數字出自原文哪一段，歡迎抓錯。這一期是補刊，文章都是 11 月 18 日到 25 日之間刊出的。兩篇地科都附了台灣連結。最短的是第 3 篇（約 250 個英文字，可以整篇讀完）；進階篇在第 4 篇。第 1、3 篇的論文都是開放取用，想挑戰的人可以直接打開論文對照新聞稿，本期的「找碴點」大多是這樣對出來的。</p>
+</div>
+
+<!-- ======================= A1 ======================= -->
+<article id="a1" class="geo">
+  <div class="kicker"><span class="tag geo">地科 · 地震與斷層</span><span class="tag base">基礎</span><span>原文約 880 字 · 6 分鐘（論文另計）</span></div>
+  <h2>一條閒置的電信光纖，照出阿爾卑斯斷層深處的六條「斷層核」</h2>
+  <h3 class="en">Deep Imaging Reveals Alpine Fault’s Internal Structure</h3>
+  <div class="src">
+    Eos（AGU）· 2026-11-25 · 作者 Gabrielle Dela Cruz · 論文：Lai 等人，<i>Science Advances</i>（2026-11-25），<a href="https://doi.org/10.1126/sciadv.aei3238" target="_blank" rel="noopener">doi:10.1126/sciadv.aei3238</a>（開放取用，CC BY）<br>
+    <a class="go" href="https://eos.org/articles/deep-imaging-reveals-alpine-faults-internal-structure" target="_blank" rel="noopener">讀原文 →</a>
+    <a class="go" href="https://europepmc.org/article/PMC/PMC13801718" target="_blank" rel="noopener">讀論文全文（免費）→</a>
+  </div>
+
+  <figure>
+    <img src="img/alpine_srtm.jpg" alt="紐西蘭南島的彩色地形圖：上方是深藍色的海，中間一條筆直的線把畫面橫切成兩半，線的上方是綠色的低地，下方是白色與土黃色、佈滿皺褶的高山" width="1200" height="392">
+    <figcaption>從地形就看得到的斷層。這是太空梭雷達測繪（SRTM）做出的紐西蘭南島地形圖，畫面寬約 495 公里，西北朝上；綠色是低處，白色是高處。把畫面橫切成兩半的那條直線就是阿爾卑斯斷層：線的上方（西北側）是海岸低地，下方（東南側）是南阿爾卑斯山。示意圖：這是 2000 年量的地表地形，不是這次研究的資料；研究用的光纖在哈斯特（Haast）附近，圖上沒有標示位置。圖：NASA／JPL／NGA，編號 PIA06661（公有領域）。Eos 原文的照片版權屬研究者，未轉載。</figcaption>
+  </figure>
+
+  <h4>三句話</h4>
+  <ol class="sum">
+    <li>阿爾卑斯斷層貫穿紐西蘭南島數百公里，是澳洲板塊與太平洋板塊互相錯動的邊界。它上一次破裂是 1717 年，估計規模 8.1；古地震研究重建了 8,000 年的紀錄，大約每 300 年左右發生一次規模 8 左右的地震，科學家估計未來 50 年內發生大地震的機率是 75%。下一次會多大，要看破裂能沿著斷層跑多遠，而這跟地底下的斷層形狀有關。</li>
+    <li>Voon Hui Lai 等人借用一條橫跨斷層、長 30 公里的電信光纜裡沒在使用的「暗光纖」，用分散式聲波感測（DAS）把它變成幾千個緊密排列的地震儀，記錄附近小地震的波。地震波在斷層核心的破碎岩石裡跑得比較慢，有些波會被「困」在裡面；比較被困住的波和直接到達的波的時間差，就能畫出高解析度的地下影像。</li>
+    <li>結果是：在一條約 200 公尺寬、破碎程度較輕的岩石帶裡，有六條各約 10 公尺寬的「斷層核」（變形最集中的地方）；主要的斷層核延伸 180 公里，而且穿過了兩個分段之間的邊界。先前的研究認為，地震如果能跨過這個邊界，規模會大得多。</li>
+  </ol>
+
+  <h4>原文關鍵段</h4>
+  <blockquote class="en" lang="en">
+    <p>DAS works by sending pulses of laser light through the cable and measuring how long it takes light that is backscattered by imperfections in the fiber cable’s glass to return. When seismic waves from small, nearby earthquakes cause the fiber to compress or stretch, these changes alter the light’s return time.</p>
+    <p>The team found six 10-meter-wide fault cores, or areas where most of the intense deformation takes place, within a less intensely fractured zone of rock about 200 meters wide. The principal fault cores stretch for 180 kilometers and persist across the boundary separating the two segments.</p>
+  </blockquote>
+  <div class="zh">
+    <p>DAS 的運作方式是把雷射光脈衝送進光纜，再測量被光纖玻璃裡的瑕疵往回散射的光要多久才回來。當附近小地震的地震波讓光纖壓縮或拉伸，這些變化就會改變光回來的時間。</p>
+    <p>團隊發現六條 10 公尺寬的斷層核，也就是大部分劇烈變形發生的區域，位在一條約 200 公尺寬、破碎程度較輕的岩石帶裡。主要的斷層核延伸 180 公里，並且持續穿過分隔兩個分段的邊界。</p>
+  </div>
+
+  <h4>術語表</h4>
+  <dl class="terms">
+    <div><dt>strike-slip fault<small>平移斷層（走向滑移斷層）</small></dt><dd>兩側岩層主要是水平錯開。課本三種斷層之一，最常舉的例子是美國聖安地列斯斷層；阿爾卑斯斷層是另一條，但 Eos 說它還帶「一點抬升分量」，所以東南側才有南阿爾卑斯山。</dd></div>
+    <div><dt>rupture<small>破裂</small></dt><dd>地震時斷層面滑動的範圍。破裂得越長、面積越大，規模越大。氣象署地震報告說的「斷層錯動」就是這件事。</dd></div>
+    <div><dt>paleoseismic research<small>古地震研究</small></dt><dd>從地層、沉積物裡找出沒有文字紀錄的古代地震。台灣的做法是在斷層上挖「槽溝」，看地層被錯開過幾次。</dd></div>
+    <div><dt>fault core / damage zone<small>斷層核／破碎帶（損傷帶）</small></dt><dd>斷層不是一個面，而是一個帶。最中間、滑動最集中的薄層是斷層核；外面包著一圈被震裂但沒有大量滑動的岩石，是破碎帶。</dd></div>
+    <div><dt>segment<small>斷層分段</small></dt><dd>一條長斷層依走向和滑動方式分成幾段。一次地震可能只破一段，也可能連破好幾段。</dd></div>
+    <div><dt>nucleate<small>成核、起始</small></dt><dd>地震從某一點開始破裂。原文 "nucleate or start in one section" 就是「從某一段開始」。</dd></div>
+    <div><dt>distributed acoustic sensing, DAS<small>分散式聲波感測（光纖地震儀）</small></dt><dd>把一整條光纖當成一長串感測器。量到的是光纖被拉長或壓短了多少（應變），不是地面搖了多少。</dd></div>
+    <div><dt>dark fiber<small>暗光纖</small></dt><dd>已經埋好、但還沒有通訊訊號在跑的備用光纖。「暗」是指裡面沒有光。</dd></div>
+    <div><dt>backscatter<small>後向散射</small></dt><dd>光碰到玻璃裡的微小瑕疵，一小部分會往回彈。DAS 就是靠這些回彈的光。</dd></div>
+    <div><dt>trapped waves<small>陷波（斷層帶導波）</small></dt><dd>被困在低速帶裡沿著斷層傳的地震波。論文叫它 fault-zone guided waves（FZGW）。原理像光纖本身：波在「慢」的夾層裡來回反射、跑不出去。</dd></div>
+  </dl>
+
+  <h4>為什麼重要</h4>
+  <p>課本講地震規模時會說它和斷層破裂的面積有關。這篇把那句話變成一個具體的問題：一條分了段的斷層，下一次是只破一段，還是一口氣連破兩段？答案決定規模，也決定幾十萬人要準備面對多大的搖晃。這篇也示範了現在的地球物理怎麼「省錢」：不用在山裡擺幾百台地震儀，而是借一條本來就埋在公路旁的電信光纖。最後注意科學家怎麼講風險：他們給的是機率（50 年內 75%），而且 Eos 明寫 DAS 不能預測地震什麼時候來。能做的是估計它可能多大，讓人先準備好。</p>
+
+  <h4>還沒解決的問題</h4>
+  <ul class="open">
+    <li>下一次破裂會不會真的跨過分段邊界？論文只說連通的主斷層核「允許」多段一起破裂；實際上會不會，還要看邊界附近的局部性質，以及前幾次地震留下來的應力。古地震紀錄裡，停在邊界的和衝過邊界的都發生過。</li>
+    <li>那幾條次要的斷層核往深處去變成什麼樣？論文列了幾種可能：消失、併進主核、癒合到看不出來，或者只是深處的地震不容易把它們「點亮」，並說需要更多觀測才能分辨。</li>
+    <li>地震什麼時候來，這個方法回答不了。原文："DAS technology won’t allow scientists to predict when the next quake will occur."</li>
+    <li class="warn"><b>找碴點一</b>：Eos 寫「六條」斷層核、「主要的斷層核（複數 cores）延伸 180 公里」。論文摘要寫的是 "up to six"（最多六條），而延伸約 180 公里的是單數的 "the principal fault core feature"。還有，光纖只有 30 公里長，180 公里是怎麼來的？論文的說法是：最遠到約 90 公里外的地震，傳來的波裡都看得到被困住的波，所以推論這條低速通道一路是連通的，但「不一定均勻」。這是「量到一條 180 公里長的斷層核」，還是「推論它在 180 公里範圍內沒有斷掉」？兩種說法的把握程度一樣嗎？</li>
+    <li class="warn"><b>找碴點二</b>：Eos 說規模 8 左右的地震「每 300 年左右」一次、未來 50 年機率「75%」。論文給的是：中段的再現週期 249 ± 58 年；50 年內發生規模 7 以上地震的機率「超過 75%」，但 95% 信賴區間是 29% 到 99%。從 1717 年到今年是幾年？「75%」和「29% 到 99% 之間」給你的感覺一樣嗎？另外，Eos 說斷層比「原先以為的」更連續；論文卻說，先前的電腦模擬本來就把它當成一個連續的面，新觀測是替這個假設補上證據。</li>
+  </ul>
+
+  <div class="tw">
+    <h4>台灣連結：花蓮七星潭底下，光纖直接穿過米崙斷層</h4>
+    <p>同一種技術，台灣用在花蓮。米崙斷層在 1951 年和 2018 年的花蓮地震都破裂過。2018 年地震之後，中研院地球所馬國鳳領導的團隊在七星潭啟動「米崙斷層鑽井與全方位感測計畫」（MiDAS），2021 年 5 月開鑽，在斷層兩側各鑽一口井，把光纖放進井裡、直接穿過斷層帶，光纖最深到地下 700 公尺。《報導者》說這是全球首度把光纖穿過斷層帶做監測。團隊 2024 年發表的結果是：井下光纖辨識出大約 20 公尺厚的米崙斷層帶，還有幾條不同深度的隱伏斷層。</p>
+    <p>兩邊可以對照著看。紐西蘭是把光纖「橫著」用：現成的電信光纜躺在地表，橫切過斷層，靠被困住的地震波推論深處的構造。花蓮是「直著」用：鑽井下去，讓光纖在地下約 500 公尺處親自碰到斷層帶。七星潭是風景區，地表那一段馬國鳳說也是借用電信公司的現成光纖，和紐西蘭的暗光纖是同一個想法。中研院的黃信樺在《報導者》的訪問裡還講了 Eos 沒提的限制：遇到規模 6 以上的地震，光纖訊號會「飽和」；光纖只量得到沿著纜線方向的形變，不像傳統地震儀有三個方向。</p>
+    <p>機率也可以對照：《報導者》引用台灣地震模型（TEM）2020 年的發震機率圖，米崙斷層構造未來 20 年、30 年、50 年發生大規模地震的機率是 57% 到 88%，是全台最高的地區。這個數字和阿爾卑斯斷層的 75% 長得很像，但兩邊算的規模門檻不一樣，不能直接比大小。順帶一提，2024 年曾有媒體說米崙斷層「恐有規模 8.7 超強地震」，馬國鳳出面駁斥；機率數字被轉述時很容易走樣，這也是為什麼要回頭查原始來源。</p>
+    <p>資料：<a href="https://www.twreporter.org/a/taiwan-earthquake-midas-project" target="_blank" rel="noopener">《報導者》〈世界首見光纖打入米崙斷層〉（2022-09）</a>、<a href="https://www.earth.sinica.edu.tw/research/fields/detail/67" target="_blank" rel="noopener">中研院地球所：Huang 等人（2024）論文摘要</a>、<a href="https://news.tvbs.com.tw/life/2466317" target="_blank" rel="noopener">TVBS 2024-04-24</a>。</p>
+  </div>
+
+  <div class="ask"><b>一個問題</b>你家附近的馬路底下，很可能就埋著電信光纖。假設全台灣的備用光纖都能借來當地震儀，你最想把它用在哪裡、回答什麼問題？反過來，有什麼事是它做不到，非得鑽井或擺傳統地震儀不可的？</div>
+
+  <details class="check">
+    <summary>校對紀錄：導讀裡的每個數字出自原文哪裡</summary>
+    <table>
+      <tr><th>導讀說法</th><th>原文依據</th></tr>
+      <tr><td>貫穿南島數百公里、澳洲與太平洋板塊錯動、帶一點抬升、1717 年、規模 8.1</td><td>Eos 第 1 段 "…slide past each other with a slight uplift component, last ruptured in 1717, when it produced an estimated magnitude 8.1 earthquake."</td></tr>
+      <tr><td>8,000 年紀錄、約每 300 年、規模 8 左右；規模取決於破裂跑多遠</td><td>Eos 第 2 段 "earthquakes of about magnitude 8 occur every 300 or so years."</td></tr>
+      <tr><td>30 公里光纜、全國電信網路的一部分、備用光纖</td><td>Eos 第 4 段。論文另寫資料是 2023 年 2–5 月與 10–11 月兩階段收的，共約 140 天（Materials and Methods）。</td></tr>
+      <tr><td>DAS 原理、每隔幾公尺一個量測點、等於幾千個地震儀</td><td>Eos "Mapping the Fault" 第 1 段（前半即關鍵段）。論文：量測點間距 4 公尺。</td></tr>
+      <tr><td>破碎岩石裡波速慢、困住的波與直達波的時間差</td><td>Eos "Mapping the Fault" 第 2 段。</td></tr>
+      <tr><td>哈斯特附近、南韋斯特蘭段與中段的邊界；跨過邊界規模大得多</td><td>Eos 同節第 3–4 段（Miller 的話）。</td></tr>
+      <tr><td>六條、各 10 公尺、200 公尺寬的帶、180 公里、穿過邊界</td><td>Eos 同節第 5 段（即關鍵段第二段）。</td></tr>
+      <tr><td>50 年內 75%；DAS 不能預測何時</td><td>Eos "Preparing for the Next Big One" 第 1 段。</td></tr>
+      <tr><td>"up to six"、單數 principal fault core、約 180 公里</td><td>論文摘要 "reveal up to six narrow (∼10 meters) fault cores embedded within a 200-meter-wide low-velocity zone… The principal fault core feature persists for ∼180 kilometers along strike".</td></tr>
+      <tr><td>最遠約 90 公里外的地震都看得到導波；連通但不一定均勻</td><td>論文 Discussion 第 3 段 "…consistently up to 10 Hz for events at distances of up to ∼90 km… sufficiently connected, although not necessarily uniform". <span class="warn">「兩側各約 90 公里所以是 180 公里」是導讀自己的猜測，論文沒有這樣寫。</span></td></tr>
+      <tr><td>249 ± 58 年；規模 7 以上、超過 75%、29%–99%</td><td>論文 Introduction 第 3 段 "recurrence interval of 249 ± 58 years… exceed 75% [29 to 99%, 95% confidence interval]". <span class="warn">Eos 的 300 年與論文的 249 年可能是在算不同的分段或不同的規模門檻，導讀沒有查到底。</span></td></tr>
+      <tr><td>先前模擬把斷層當單一平面、新觀測支持這個假設；「允許」多段破裂</td><td>論文 Discussion 倒數第 3 段 "the Alpine Fault was represented as a single plane… Our FZGW observations provide independent seismological evidence supporting the structural continuity… assumed in these models."</td></tr>
+      <tr><td>次要斷層核往深處的幾種可能</td><td>論文 Discussion 第 5 段 "may terminate or merge with depth, become less pronounced through fault healing, or are less efficiently excited by deeper earthquakes."</td></tr>
+      <tr><td>圖：寬約 495 公里、西北朝上、SRTM 2000 年</td><td>NASA Photojournal PIA06661 說明。</td></tr>
+      <tr><td>台灣：1951 與 2018 年破裂、2021 年底啟動、兩側各一口井、約 500 公尺深碰到斷層帶、20 公尺厚的斷層帶與隱伏斷層</td><td>Huang 等人（2024）摘要（中研院地球所網頁）。<span class="warn">只讀了摘要。摘要說計畫 "initiated in late 2021"，《報導者》說 2021 年 5 月開鑽，兩者說法不同，可能一個指鑽井、一個指光纖觀測開始。</span></td></tr>
+      <tr><td>台灣：全球首度、57%–88%、飽和、只量得到纜線方向</td><td>《報導者》2022 年 9 月報導（訪問馬國鳳、黃信樺）。<span class="warn">機率數字是記者轉述 TEM 2020，導讀沒有查 TEM 原始資料。</span></td></tr>
+      <tr><td>台灣：700 公尺、借用電信公司光纖、駁斥規模 8.7 說法</td><td>TVBS 2024-04-24 報導。<span class="warn">電視新聞轉述，不是論文。</span></td></tr>
+      <tr><td>聖安地列斯斷層、槽溝、「地震規模與破裂面積有關」</td><td><span class="warn">導讀補充的課本對照，不在原文裡。</span></td></tr>
+    </table>
+  </details>
+</article>
+
+<!-- ======================= A2 ======================= -->
+<article id="a2" class="geo">
+  <div class="kicker"><span class="tag geo">地科 · 火山與遙測</span><span class="tag base">基礎</span><span>原文約 680 字 · 5 分鐘</span></div>
+  <h2>硫磺島長出一塊新海灘：海底火山兩週堆出 50 公頃，科學家猜它撐不過幾個月</h2>
+  <h3 class="en">Eruption Extends Iwo Jima’s Beach</h3>
+  <div class="src">
+    NASA Earth Observatory（Image of the Day）· 2026-11-24 · 文 Adam Voiland，圖 Michala Garrison<br>
+    <a class="go" href="https://science.nasa.gov/earth/earth-observatory/eruption-extends-iwo-jimas-beach/" target="_blank" rel="noopener">讀原文 →</a>
+  </div>
+
+  <figure>
+    <div class="two">
+      <img src="img/iwo_1026.jpg" alt="10 月 26 日的硫磺島衛星影像：一座水滴形的島，中央有機場跑道，四周是深藍色的海和零星白雲，東南岸的海岸線平順" width="900" height="850">
+      <img src="img/iwo_1111.jpg" alt="11 月 11 日同一座島：東南岸多出一塊往海裡突出的深灰色陸地，尖端有一個橘紅色亮點，附近海水變成藍綠色" width="900" height="850">
+    </div>
+    <figcaption>硫磺島，Landsat 9 衛星拍攝。左：2026 年 10 月 26 日，噴發前。右：11 月 11 日。比較兩張圖的東南岸（右下）：右圖多出一塊往海裡伸出去的深灰色陸地，尖端的橘紅色亮點是短波紅外偵測到的高溫，附近海水被染成藍綠色。原圖範圍很大，這裡只裁出島的部分，所以原文提到的火山煙流和浮石帶不在畫面裡。圖：NASA Earth Observatory／Michala Garrison，使用 USGS 的 Landsat 資料（公有領域）。</figcaption>
+  </figure>
+
+  <h4>三句話</h4>
+  <ol class="sum">
+    <li>2026 年 10 月下旬，日本硫磺島近岸淺海的海底火山開始噴發：10 月 27 日地震活動急增，日本氣象廳的報告說當天拍到第一批噴發照片。Landsat 9 在 10 月 26 日拍到噴發前的海岸，11 月 11 日第一次清楚拍到新堆出來的陸地；日本海上保安廳 11 月 16 日確認新陸地已經和原來的海灘連在一起。</li>
+    <li>新陸地大約 50 公頃，相當於 90 個美式足球場，讓這座島大了約 1.7%。位置在東南岸外，和 2023 年 12 月噴發的是同一區；2025 年 8 月西岸外也噴過一次，所以科學家對地點並不意外。</li>
+    <li>它能留多久沒有人知道。NASA 的 Daniel Slayback 說 2023 年那次堆出的新陸地幾個星期就被浪打掉了，他猜這次會在幾個月內被沖走，「但要等著看」。James Garvin 解釋：這種以火山碎屑為主的噴發，堆出來的地很快會被海浪「攻擊」；除非同時有熔岩注入，把火山灰「膠結」成比較堅固的東西。</li>
+  </ol>
+
+  <h4>原文關鍵段</h4>
+  <blockquote class="en" lang="en">
+    <p>How long the new land will persist remains an open question. New land created by the 2023 eruption succumbed to wave action after just a few weeks, Slayback said.</p>
+    <p>Typically, tephra-dominated eruptions like this form new land that is quickly “attacked” by ocean waves and other hydrologic forces, Garvin explained. An exception is when the eruption also injects certain types of lava that “cement” the ash into stronger material. “If we do see injection of basaltic-andesitic lava within the new materials, then it’s possible the new land could follow a pattern different from what we monitored in 2023,” he said.</p>
+  </blockquote>
+  <div class="zh">
+    <p>新陸地能維持多久，仍然是個沒有答案的問題。Slayback 說，2023 年噴發造出的新陸地只過了幾個星期就敗給了海浪的作用。</p>
+    <p>Garvin 解釋，像這樣以火山碎屑為主的噴發，形成的新陸地通常很快就被海浪和其他水文作用力「攻擊」。例外是噴發同時注入某些類型的熔岩，把火山灰「膠結」成更堅固的物質。他說：「如果我們真的看到玄武岩質安山岩熔岩注入新的物質裡，那麼這塊新陸地就有可能走上和我們 2023 年監測到的不同的模式。」</p>
+  </div>
+
+  <h4>術語表</h4>
+  <dl class="terms">
+    <div><dt>submarine volcano<small>海底火山</small></dt><dd>火山口在海面下。噴發夠強、水夠淺時，噴出物會堆出海面變成新陸地。</dd></div>
+    <div><dt>tephra<small>火山碎屑物</small></dt><dd>噴到空中再落下的碎塊總稱，課本依大小分成火山灰、火山礫、火山彈（塊）。它們是鬆散堆著的，所以怕浪。</dd></div>
+    <div><dt>pumice<small>浮石</small></dt><dd>充滿氣孔、輕到能浮在水上的火山岩。成片漂在海上叫 pumice raft（浮石筏）。</dd></div>
+    <div><dt>basaltic-andesitic lava<small>玄武岩質安山岩熔岩</small></dt><dd>二氧化矽含量介於玄武岩和安山岩之間的熔岩。課本說隱沒帶的火山島弧多是安山岩質；大屯火山群和龜山島的岩石也以安山岩為主。</dd></div>
+    <div><dt>volcanic plume<small>火山煙流</small></dt><dd>火山噴出、順風飄走的氣體與火山灰。原文說 11 月 11 日的煙流往東南飄。</dd></div>
+    <div><dt>shortwave infrared<small>短波紅外</small></dt><dd>人眼看不到的波段，很熱的東西（熔岩、火）在這個波段特別亮。右圖的橘紅色點就是把這個波段疊上去的結果。</dd></div>
+    <div><dt>synthetic aperture radar, SAR<small>合成孔徑雷達</small></dt><dd>衛星自己發出微波、再接收地面彈回來的回波（backscatter）。微波能穿過雲，所以 10 月 28 日雲很厚的時候，是 NISAR 雷達衛星先看到海面的異狀。</dd></div>
+    <div><dt>interferometric<small>干涉（測量）的</small></dt><dd>比較兩次雷達回波的相位差，可以量出地表升降了幾公分。用來追蹤新陸地是在被侵蝕、下陷還是長大。</dd></div>
+    <div><dt>erode / subside<small>侵蝕／下陷</small></dt><dd>兩種讓陸地變小的方式：被浪從外面削掉，或是自己往下沉。</dd></div>
+    <div><dt>rilles, fractures<small>細溝、裂隙</small></dt><dd>地表的細微變形特徵。科學家要用解析度小於 1 公尺的商業衛星影像去找它們，判斷新陸地穩不穩。</dd></div>
+  </dl>
+
+  <h4>為什麼重要</h4>
+  <p>課本把造陸的「內營力」和削平的「外營力」分成兩章講，時間尺度通常是百萬年。這裡是兩種力量在幾個星期內直接對打：火山兩週堆出 50 公頃，海浪可能幾個月就拿回去。而決定勝負的是岩石的種類：鬆散的火山碎屑擋不住浪，熔岩才擋得住，這就是為什麼大部分海底火山噴發只留下「曇花一現」的島。另一個重點是觀測方法：光學衛星被雲擋住時靠雷達，一顆衛星沒拍到就換另一顆，原文一口氣提了 Landsat 9、NISAR、MODIS、VIIRS 和商業衛星。最後，原文開頭那句 "at least temporarily"（至少暫時是）值得學：連標題說「延伸了海灘」這件事，作者都先幫它加上期限。</p>
+
+  <h4>還沒解決的問題</h4>
+  <ul class="open">
+    <li>新陸地能撐多久？原文直接說這是 open question。Slayback 的「幾個月內」是 "I imagine"，是猜測。他舉了近代撐超過十年的少數例子：Capelinhos、Surtsey（敘爾特塞島）、McDonald Island、Home Reef。</li>
+    <li>會不會有熔岩注入？Garvin 用的是 "If we do see…"，寫稿時還沒看到。</li>
+    <li>噴發停了沒有？原文說 11 月初衛星還拍到「持續中的噴發」，但 11 月 24 日刊出時的狀況沒有寫。</li>
+    <li class="warn"><b>找碴點</b>：三個可以自己查的地方。①原文說新增「約 50 公頃」讓島「大了約 1.7%」。倒推回去，這座島原本應該是多大？去查硫磺島的面積，對得上嗎？（導讀沒有查。）②文末參考資料有一條寫 "NASA Worldview (2026, October 8) NISAR: October 28/November 14"：10 月 8 日的資料，怎麼會有 10 月 28 日的影像？而且內文說 NISAR 記錄的是「10 月 28 日到 11 月 11 日」的變化，參考資料卻寫 11 月 14 日。③Slayback 說 2023 年的新陸地「幾個星期」就消失了。原文參考資料裡有日本海上保安廳的硫磺島火山頁面，可以去查 2023 年那塊新陸地實際存在了多久，和他說的一不一樣。</li>
+  </ul>
+
+  <div class="tw">
+    <h4>台灣連結：2021 年，這一帶的浮石漂了三個多月到台灣</h4>
+    <p>原文提到噴發口外有「一道漂浮的浮石」。浮石能漂多遠，台灣領教過。2021 年 8 月 13 日，同屬小笠原群島的海底火山「福德岡之場」（在南硫磺島北方約 5 公里）大爆發，NASA 當時的報導說煙流衝到 16 公里高，海面留下大片浮石筏。</p>
+    <p>接下來的事，海洋委員會留下了一份很完整的紀錄。國家海洋研究院先用洋流數值模擬推估：浮石 10 月中旬接近沖繩，11 月中下旬接近菲律賓北部和台東。11 月 20 日，國海院、成功大學和 NASA 的科學家從 Sentinel-1 雷達衛星資料發現台灣東部海域有疑似浮石群；11 月 29 到 30 日，海巡署在屏東、台東、綠島、蘭嶼共 16 處岸邊和港區發現浮石，海委會說「與預估相符」。到 12 月 18 日，浮石已經出現在澎湖雙心石滬、新北卯澳漁港，以及花蓮石梯坪離岸 10 公尺的海面（約 300 平方公尺）。海委會提醒船隻注意航行安全；NASA 的報導解釋了原因：浮石會刮傷船殼和螺旋槳，還會堵住冷卻系統和引擎。</p>
+    <p>從噴發到漂抵台灣，大約三個半月，而且是先用模擬預測、再用雷達衛星找到、最後在岸邊撿到，三種方法互相對上。至於這一次硫磺島的浮石有多少、會不會漂過來，原文沒有說，導讀也沒有查到任何單位的預測；想知道的話，可以留意海洋委員會有沒有發布消息。</p>
+    <p>資料：<a href="https://www.cna.com.tw/news/ahel/202112010348.aspx" target="_blank" rel="noopener">中央社 2021-12-01</a>、<a href="https://www.cna.com.tw/news/ahel/202112180112.aspx" target="_blank" rel="noopener">中央社 2021-12-18</a>、<a href="https://science.nasa.gov/earth/earth-observatory/fukutoku-okanoba-explodes-148750/" target="_blank" rel="noopener">NASA Earth Observatory〈Fukutoku-Okanoba Explodes〉（2021）</a>。</p>
+  </div>
+
+  <div class="ask"><b>一個問題</b>假設這塊新陸地三個月後就被海浪沖光了。它算不算「曾經是陸地」？地圖要不要把它畫上去，又該多久改一次？上一期問過「冰薄到不會流動，還算不算冰河」，這裡是同一類問題：一個東西要存在多久，才值得我們替它改地圖、取名字？</div>
+
+  <details class="check">
+    <summary>校對紀錄：導讀裡的每個數字出自原文哪裡</summary>
+    <table>
+      <tr><th>導讀說法</th><th>原文依據</th></tr>
+      <tr><td>近岸淺海、延伸了黑沙灘、至少暫時</td><td>第 1 段 "A volcanic eruption in the shallows near Iwo Jima has extended the Japanese island’s famed black sand beaches, at least temporarily."</td></tr>
+      <tr><td>10 月下旬開始、10/27 地震活動急增、氣象廳報告拍到第一批照片</td><td>第 2 段。</td></tr>
+      <tr><td>Landsat 9 的 OLI、10/26 與 11/11、短波紅外顯示為橘色、煙流與浮石往東南</td><td>第 3 段。</td></tr>
+      <tr><td>NISAR 10/28 穿雲看到海面異狀、與 2023 年 12 月同一區；MODIS、VIIRS</td><td>第 4 段。</td></tr>
+      <tr><td>海上保安廳 11/16 確認相連、約 50 公頃（125 英畝）、約 90 個美式足球場、約 1.7%</td><td>第 5 段。同段還寫新陸地緊鄰 1945 年 2 月 19 日美軍登陸的東南海灘。</td></tr>
+      <tr><td>2025 年 8 月西岸外噴發、地點不意外</td><td>第 6 段（Slayback）。</td></tr>
+      <tr><td>open question、2023 年幾週消失、近代撐過十年的四個例子、幾個月內沖走、等著看</td><td>第 7 段（前兩句即關鍵段第一段）。</td></tr>
+      <tr><td>火山碎屑為主、被浪攻擊、熔岩膠結、玄武岩質安山岩</td><td>第 9 段（即關鍵段第二段）。</td></tr>
+      <tr><td>NISAR 干涉觀測、侵蝕下陷或長大；10/28 到 11/11 已有重大變化</td><td>第 10 段。</td></tr>
+      <tr><td>解析度小於 1 公尺的商業衛星影像、細溝與裂隙</td><td>第 11 段。</td></tr>
+      <tr><td>參考資料的日期矛盾（10/8、11/14）</td><td>文末 References &amp; Resources 第 9 條，原文照錄。<span class="warn">導讀判斷是筆誤，但沒有向 NASA 求證。</span></td></tr>
+      <tr><td>「2023 年新陸地實際撐多久，值得去查」</td><td><span class="warn">導讀沒有查到答案，只是指出這句話可以查證；不代表 Slayback 說錯。</span></td></tr>
+      <tr><td>台灣：福德岡之場、南硫磺島北方約 5 公里、2021/8/13、煙流 16 公里、浮石傷船</td><td>NASA EO〈Fukutoku-Okanoba Explodes〉內文："about 5 kilometers (3 miles) north of South Iwo Jima island"、"On August 13, 2021"、"as high as 16 kilometers"、"clog cooling systems and engines"。</td></tr>
+      <tr><td>台灣：模擬推估的時程、11/20 Sentinel-1、11/29–30 共 16 處、與預估相符</td><td>中央社 2021-12-01 引海洋委員會新聞稿。</td></tr>
+      <tr><td>台灣：12/18 澎湖雙心石滬（約 30 平方公尺）、卯澳漁港（約 125 平方公尺）、石梯坪距岸 10 公尺（約 300 平方公尺）</td><td>中央社 2021-12-18 引海洋委員會新聞稿。</td></tr>
+      <tr><td>「約三個半月」</td><td>導讀換算：8 月 13 日到 11 月 29 日是 108 天。</td></tr>
+      <tr><td>福德岡之場與硫磺島「同屬小笠原群島」</td><td>中央社寫「日本小笠原群島海底火山」。<span class="warn">它離這次噴發的硫磺島多遠，兩份來源都沒寫，導讀也沒有量。</span></td></tr>
+      <tr><td>內營力／外營力、火山碎屑的分類、大屯與龜山島是安山岩</td><td><span class="warn">導讀補充的課本對照，不在原文裡。</span></td></tr>
+    </table>
+  </details>
+</article>
+
+<!-- ======================= A3 ======================= -->
+<article id="a3" class="astro">
+  <div class="kicker"><span class="tag astro">天文 · 太陽系起源</span><span class="tag base">基礎</span><span>原文約 250 字 · 2 分鐘（論文另計）</span></div>
+  <h2>高空飛機撈到的 12 顆塵埃，帶著海王星外古老的冰留下的記號</h2>
+  <h3 class="en">NASA Scientists Find Clues to Ancient Ice Beyond Neptune</h3>
+  <div class="src">
+    NASA Science News · 2026-11-18 · 作者 Victoria Segovia · 論文：Keller 等人，<i>Science Advances</i>（2026-11），<a href="https://doi.org/10.1126/sciadv.aeg1602" target="_blank" rel="noopener">doi:10.1126/sciadv.aeg1602</a>（開放取用，CC BY-NC）<br>
+    <a class="go" href="https://science.nasa.gov/blogs/science-news/2026/11/18/nasa-scientists-find-clues-to-ancient-ice-beyond-neptune/" target="_blank" rel="noopener">讀原文 →</a>
+    <a class="go" href="https://europepmc.org/article/PMC/PMC13753991" target="_blank" rel="noopener">讀論文全文（免費）→</a>
+  </div>
+
+  <figure>
+    <img src="img/kbo.jpg" alt="藝術家想像圖：前景左下是一塊灰色、坑坑洞洞的不規則岩石天體，遠方中央有一團黃色的光，光的周圍有幾個小亮點，背景是佈滿星星的深色天空" width="1200" height="900">
+    <figcaption>從一顆古柏帶天體看回太陽系的樣子：太陽只是遠方一團光，四顆最大的行星是旁邊的亮點，更內側的行星離太陽太近、看不到。這是藝術家的想像圖，不是照片，也不是這次研究的對象；研究的塵埃只有 10 到 30 微米大，電子顯微鏡下的樣子在論文的圖 1。圖：NASA, ESA, and G. Bacon (STScI)（公有領域）。</figcaption>
+  </figure>
+
+  <h4>三句話</h4>
+  <ol class="sum">
+    <li>NASA 詹森太空中心的研究者分析了 12 顆太空塵埃。它們是 NASA 的 ER-2 高空研究機在地球的平流層收集到的；顆粒裡有高濃度的「太陽高能粒子軌跡」，科學家靠這一點把它們的來源追到古柏帶，也就是海王星之外的區域。</li>
+    <li>團隊用 NASA 的電子顯微鏡和加州大學洛杉磯分校（UCLA）的離子微探針，分析塵埃的礦物和氧同位素。他們找到太陽系早期「水和塵埃起反應」之後才會形成的礦物，而這些礦物的化學特徵顯示：當年那些水，含有比較多的重的氧同位素。</li>
+    <li>幾十年來，科學家一直懷疑外太陽系存在這種「重氧」的冰，但隕石和小行星帶回的樣本只給過零星的線索。類似的訊號在隕石裡很少見，這暗示巨行星可能擋住了外太陽系和內太陽系之間的物質交流。</li>
+  </ol>
+
+  <h4>原文關鍵段</h4>
+  <blockquote class="en" lang="en">
+    <p>Researchers at NASA’s Johnson Space Center in Houston analyzed 12 dust particles collected from Earth’s stratosphere by the agency’s ER-2 high-altitude research aircraft. High concentrations of solar energetic particle tracks helped scientists trace their origins to the Kuiper Belt.</p>
+    <p>The researchers identified minerals that formed when water interacted with dust early in the solar system’s history. Their chemical signatures indicate that the ancient water was enriched with heavier oxygen isotopes.</p>
+    <p>Measurements from NASA’s Genesis mission provide a reference for comparing oxygen isotopes, while the scarcity of similar signatures in meteorites suggests giant planets may have limited mixing between the outer and inner solar system.</p>
+  </blockquote>
+  <div class="zh">
+    <p>位於休士頓的 NASA 詹森太空中心的研究人員，分析了 12 顆由該署 ER-2 高空研究機從地球平流層收集到的塵埃顆粒。高濃度的太陽高能粒子軌跡，幫助科學家把它們的來源追溯到古柏帶。</p>
+    <p>研究人員辨識出在太陽系歷史早期、水與塵埃交互作用時形成的礦物。它們的化學特徵顯示，那些古老的水富含較重的氧同位素。</p>
+    <p>NASA 起源號（Genesis）任務的測量提供了比較氧同位素的參考基準，而類似特徵在隕石中的稀少，暗示巨行星可能限制了外太陽系與內太陽系之間的混合。</p>
+  </div>
+
+  <h4>術語表</h4>
+  <dl class="terms">
+    <div><dt>Kuiper Belt<small>古柏帶（柯伊伯帶）</small></dt><dd>海王星軌道外面、由冰質小天體組成的環帶，冥王星也在裡面。論文用全名 Edgeworth-Kuiper belt。</dd></div>
+    <div><dt>interplanetary dust particle, IDP<small>行星際塵埃</small></dt><dd>彗星、小行星等小天體掉出來的微小顆粒。論文說它們會慢慢往太陽螺旋掉落，途中有些被地球攔到；因為又小又輕，有不少穿過大氣層時沒有熔掉。</dd></div>
+    <div><dt>stratosphere<small>平流層</small></dt><dd>對流層上面那一層，高度大約十幾到五十公里。那裡沒有雲雨，地面揚起的灰塵也少，所以適合撈太空塵埃。</dd></div>
+    <div><dt>isotope<small>同位素</small></dt><dd>同一種元素、中子數不同的原子。氧有 ¹⁶O、¹⁷O、¹⁸O 三種穩定同位素，¹⁶O 最多。「重的氧同位素」指後兩種。</dd></div>
+    <div><dt>solar energetic particle tracks<small>太陽高能粒子軌跡</small></dt><dd>太陽噴出的高能粒子打穿礦物晶體留下的細微傷痕。塵埃在太空中飄得越久，傷痕越密，所以能當成「里程表」。</dd></div>
+    <div><dt>minerals formed when water interacted with dust<small>含水礦物（水質換質作用的產物）</small></dt><dd>論文說主要是黏土礦物（皂石）。地球上岩石泡水風化也會變成黏土；在小天體裡，是冰融化後的水把原本不含水的塵埃「泡」成黏土。</dd></div>
+    <div><dt>ion microprobe<small>離子微探針</small></dt><dd>用一束離子把樣本表面的原子打出來、再一顆顆秤重的儀器。可以量一顆只有幾十微米的塵埃裡三種氧各占多少。</dd></div>
+    <div><dt>Genesis mission<small>起源號任務</small></dt><dd>NASA 收集太陽風帶回地球的任務。論文說它量出太陽本身的氧「偏輕」（¹⁶O 比較多），所以成了比較的基準。</dd></div>
+    <div><dt>reservoir<small>儲庫</small></dt><dd>論文標題用的詞（部落格的說法是 "ancient reservoir of ice"）。和碳循環裡說的「碳庫」是同一個概念：一大批成分相近、自成一區的物質。</dd></div>
+    <div><dt>giant planets<small>巨行星</small></dt><dd>木星、土星（氣體巨行星）和天王星、海王星（冰質巨行星）的合稱。</dd></div>
+  </dl>
+
+  <h4>為什麼重要</h4>
+  <p>要拿到古柏帶的樣本，不一定要飛過去；有些自己會掉下來，只要用飛機到平流層去接。這篇也讓「同位素」多了一種用法：地科課本用冰芯的氧同位素當古代的溫度計，這裡則是拿氧同位素當「產地標籤」，判斷一批物質來自太陽系的哪一區。更大的圖像是行星形成：如果外太陽系有一大批成分獨特的冰，而內太陽系的隕石裡幾乎找不到它的痕跡，就表示太陽系很早就被「隔間」了，而隔間的牆很可能是巨行星。還有一個讀法上的提醒：這篇部落格只有 250 個英文字，背後的論文有七千多字。新聞稿寫的是結論，「怎麼知道的」幾乎全被省掉了，例如論文是用質量平衡倒推的：反應產物裡大約每八個氧原子只有一個來自水，所以要讓整顆塵埃的氧變重這麼多，當初的水必須重得非常多。</p>
+
+  <h4>還沒解決的問題</h4>
+  <ul class="open">
+    <li>擋住物質交流的是哪一顆行星？部落格只說 giant planets。論文說得比較具體，也比較保留：「最可能（most likely）是土星，或者土星加上冰質巨行星」。</li>
+    <li>這 12 顆塵埃各自來自哪一個天體？不知道。軌跡密度只能說它們在太空裡待得夠久、來自夠遠的地方，沒辦法指認是哪一顆。</li>
+    <li>倒推出來的「水的成分」有多可靠？論文自己承認，反應前那種不含水的塵埃，氧同位素成分「只有大致的限制」（only broadly constrained）；整個推論的前提也寫成假設句："If the anhydrous and hydrated IDP compositions are related as we propose…"。</li>
+    <li class="warn"><b>找碴點</b>：①部落格的標題說 "Ancient Ice"，論文的標題卻是 "A primordial <i>heavy water</i> reservoir"。化學課說的「重水」是氫被換成氘的 D₂O；這篇論文的「重」指的是氧（¹⁷O、¹⁸O 比較多）。同一個詞，兩個意思，只看論文標題很容易想錯。②部落格說的是「巨行星」，論文說的是「最可能是土星」，哪一個說法比較精確？哪一個比較安全？③部落格說這些塵埃是 ER-2 飛機收集的；論文的方法段只說這 12 顆是從詹森太空中心的宇宙塵目錄裡「隨機取樣」挑出來的，沒有寫是哪一年、哪一種飛機收集的。12 顆算多還是算少？你會想知道目錄裡總共有幾顆嗎？</li>
+  </ul>
+
+  <div class="ask"><b>一個問題</b>這些塵埃是在地球的平流層撿到的。如果有人懷疑：「你怎麼知道它們不是火山灰、飛機排出來的東西，或是普通隕石的碎屑？」你會怎麼回答？論文其實用了好幾種互相獨立的證據（粒子軌跡的密度、礦物種類、碳的含量、氧同位素）。你覺得哪一種最有說服力？少了哪一種，整個說法就站不住？</div>
+
+  <details class="check">
+    <summary>校對紀錄：導讀裡的每個數字出自原文哪裡</summary>
+    <table>
+      <tr><th>導讀說法</th><th>原文依據</th></tr>
+      <tr><td>有力的證據、古柏帶、海王星之外、早期太陽系物質如何分布</td><td>部落格第 1 段 "compelling evidence of an ancient reservoir of ice in the Kuiper Belt, a distant region of the solar system beyond Neptune."</td></tr>
+      <tr><td>幾十年的懷疑、隕石與富碳小行星樣本只有有限證據</td><td>部落格第 2 段。</td></tr>
+      <tr><td>12 顆、ER-2、平流層、粒子軌跡、電子顯微鏡、UCLA 離子微探針</td><td>部落格第 3 段（前兩句即關鍵段第一段）。</td></tr>
+      <tr><td>水與塵埃作用形成的礦物、水富含重氧同位素</td><td>部落格第 4 段（即關鍵段第二段）。</td></tr>
+      <tr><td>起源號當基準、隕石裡少見、巨行星限制混合</td><td>部落格第 5 段（即關鍵段第三段）。</td></tr>
+      <tr><td>塵埃 10–30 微米、隨機取樣、取自詹森太空中心宇宙塵目錄</td><td>論文 Materials and Methods 第 1 段 "The 12 IDPs in this study reflect a random sampling of 10- to 30-μm C-type IDPs… selected from cosmic dust catalogs".</td></tr>
+      <tr><td>塵埃往太陽螺旋掉落、沒熔掉的被高空飛機收集</td><td>論文 Introduction 第 3 段 "spiral in toward the Sun under the influence of Poynting-Robertson drag forces… collected in the stratosphere by high-altitude NASA aircraft".</td></tr>
+      <tr><td>軌跡越密代表來自越遠</td><td>論文同段：軌跡密度比來自小行星帶或木星族彗星的預期值高約兩個數量級，"thus requiring an origin from the outer solar system"。<span class="warn">「里程表」是導讀的比喻。</span></td></tr>
+      <tr><td>主要是黏土礦物（皂石）</td><td>論文 Results 第 1 段 "dominated by hydrous clay minerals, mainly saponite with minor serpentine".</td></tr>
+      <tr><td>每八個氧原子只有一個來自水、用質量平衡倒推</td><td>論文 Discussion 第 2–3 段 "only one of every eight O atoms in the products of the reaction is inherited from the fluid phase (H₂O). Using mass balance, we can estimate…"</td></tr>
+      <tr><td>only broadly constrained；If… as we propose</td><td>論文 Discussion 同段，原句照錄。</td></tr>
+      <tr><td>最可能是土星，或加上冰質巨行星</td><td>論文最後一節 "isolated from the inner regions, most likely by Saturn or in combination with the ice giants."</td></tr>
+      <tr><td>太陽的氧偏輕</td><td>論文 Introduction 第 1 段 "the Sun is ¹⁶O rich relative to the terrestrial planets and bulk meteorites".</td></tr>
+      <tr><td>論文約七千多字</td><td>導讀自己數的（Europe PMC 全文正文約 7,500 個英文字，含圖說與方法）。<span class="warn">論文正文讀了引言、結果第一段、討論與方法；同位素圖表與補充資料沒有細讀。</span></td></tr>
+      <tr><td>平流層高度、冥王星在古柏帶、D₂O、冰芯氧同位素當溫度計、黏土是風化產物</td><td><span class="warn">導讀補充的課本知識，不在原文裡。</span></td></tr>
+      <tr><td>圖說</td><td>部落格題圖圖說 "An artist’s illustration of the view from a Kuiper Belt object. Our solar system’s four largest planets appear as bright dots, but inner planets are too close to the Sun to be seen."</td></tr>
+    </table>
+  </details>
+</article>
+
+<!-- ======================= A4 ======================= -->
+<article id="a4" class="astro">
+  <div class="kicker"><span class="tag astro">天文 · 脈衝星與資料科學</span><span class="tag adv">進階</span><span>原文約 860 字 · 6 分鐘</span></div>
+  <h2>把找脈衝星變成一道幾何題：算 600 年找不到的，10 小時找到了</h2>
+  <h3 class="en">NASA Science Data Powers New Method to Discover Hard-to-Find Pulsars</h3>
+  <div class="src">
+    NASA Science（Open Science）· 2026-11-19 · 作者 Amanda Moon Adams · 論文：Pook-Kolb 等人，<i>Physical Review Letters</i>（2026-11-19），<a href="https://doi.org/10.1103/vlt2-xzgk" target="_blank" rel="noopener">doi:10.1103/vlt2-xzgk</a><br>
+    <a class="go" href="https://science.nasa.gov/open-science/fermi-data-pulsar-discovery/" target="_blank" rel="noopener">讀原文 →</a>
+  </div>
+
+  <figure>
+    <img src="img/fermi_sky.jpg" alt="橢圓形的全天圖：深藍色背景上，一條明亮的黃紅色橫帶貫穿中央，橫帶以外散布著許多橘紅色小亮點" width="1200" height="628">
+    <figcaption>費米伽瑪射線太空望遠鏡看到的整片天空，用一年的觀測資料合成。顏色越亮，代表那個方向收到的伽瑪射線越多；這些伽瑪射線的能量在 3 億電子伏特以上，大約是可見光的 1.2 億倍。中間的亮帶是銀河盤面，四散的亮點有些就是脈衝星。示意圖：這是任務早期的圖（影像庫標註 2009 年），不是這次研究用的 15 年資料，圖上也沒有標出新發現的那顆脈衝星。左下角是費米任務的標誌。圖：NASA／DOE／Fermi LAT Collaboration（公有領域）。</figcaption>
+  </figure>
+
+  <h4>三句話</h4>
+  <ol class="sum">
+    <li>脈衝星是高速自轉的中子星，像燈塔一樣把輻射束掃過地球。要在伽瑪射線資料裡找到它非常難：費米望遠鏡從一顆脈衝星只收得到極少數的光子，還混在背景雜訊裡；研究者得同時猜對好幾個未知數（它轉多快、轉速減慢得多快、在天空的精確位置）。論文第一作者說，這是一個四維的網格，每個方向都有幾百萬種可能，「地球上沒有足夠的運算能力」。</li>
+    <li>以色列魏茲曼科學研究院的 Dotan Gazith 和 Barak Zackay 發現，這個搜尋可以改寫成一道幾何題：在高維度的「晶格」（規則排列的點陣）裡找出最短的向量。解這種題的演算法，原本是密碼學家為了破解「能抵抗量子電腦」的加密系統而發展的。</li>
+    <li>團隊把新方法用在費米望遠鏡 15 年的公開資料上，只花了相當於一顆普通處理器跑 10 小時的運算，就找到一顆孤立的脈衝星 PSR J1622−7204，每秒自轉 261 圈。先前最好的方法用掉相當於 600 年的運算，還是沒找到它。NASA 說新方法大約快了一百萬倍；下一個目標是更難的雙星系統裡的脈衝星。</li>
+  </ol>
+
+  <h4>原文關鍵段</h4>
+  <blockquote class="en" lang="en">
+    <p>To find the signal, researchers must accurately guess several unknowns at once: how fast the star spins, how quickly the spin is slowing down, and precisely where it sits in the sky. Searching every possible combination would require an impossible number of computations.</p>
+    <p>Gazith and Zackay realized that the search could be transformed into a geometry problem: finding the shortest vector in a high-dimensional lattice, or a regularly spaced array of points. This lattice technique draws on algorithms developed by cryptographers trying to break encryption systems designed to resist code-breaking by future quantum computers.</p>
+  </blockquote>
+  <div class="zh">
+    <p>要找到訊號，研究者必須同時準確猜中幾個未知數：這顆星轉得多快、自轉減慢得多快，以及它在天空中的精確位置。把每一種可能的組合都搜過一遍，需要的計算量大到不可能。</p>
+    <p>Gazith 和 Zackay 發現，這個搜尋可以轉換成一個幾何問題：在高維度的晶格（也就是規則間隔排列的點陣）中找出最短的向量。這種晶格技術借用了密碼學家發展的演算法，那些密碼學家試圖破解的，是設計來抵抗未來量子電腦破譯的加密系統。</p>
+  </div>
+
+  <h4>術語表</h4>
+  <dl class="terms">
+    <div><dt>pulsar<small>脈衝星（波霎）</small></dt><dd>會規律閃爍的中子星。其實它不是在閃，而是輻射束隨著自轉掃過我們，像燈塔。</dd></div>
+    <div><dt>neutron star<small>中子星</small></dt><dd>大質量恆星爆炸後留下的核心，NASA 的圖說叫它 "dense remnants of exploded stars"。課本在恆星演化的結局會提到。</dd></div>
+    <div><dt>gamma rays<small>伽瑪射線（γ 射線）</small></dt><dd>能量最高的光。能量高，但數量少：論文摘要說，平均要等脈衝星轉大約一億圈，費米才收到它的一顆光子。</dd></div>
+    <div><dt>photon<small>光子</small></dt><dd>光的最小單位。伽瑪射線望遠鏡不是「拍照」，而是一顆一顆記下光子到達的時間和方向。</dd></div>
+    <div><dt>isolated pulsar / binary system<small>孤立脈衝星／雙星系統</small></dt><dd>前者自己一顆；後者繞著另一顆星轉。伴星的重力會讓訊號忽快忽慢，未知數更多，傳統方法幾乎找不到。</dd></div>
+    <div><dt>lattice<small>晶格、格（點陣）</small></dt><dd>空間中規則排列的點。二維的例子是方格紙上所有的格子點；這裡是很多維的版本。化學課的「晶格」是同一個字。</dd></div>
+    <div><dt>shortest vector<small>最短向量</small></dt><dd>在點陣裡找出離原點最近的那個點（原點自己不算）。二維用眼睛看就知道，維度一高就變成出名的難題。</dd></div>
+    <div><dt>cryptography<small>密碼學</small></dt><dd>研究怎麼加密、怎麼破解的學問。有一類新的加密法，安全性就建立在「高維晶格的最短向量很難找」上面。</dd></div>
+    <div><dt>crowdsourcing computing power<small>群眾運算（志願運算）</small></dt><dd>請全世界的志願者貢獻自己電腦閒置的時間。原文提到的 Einstein@Home 就是這類計畫。</dd></div>
+    <div><dt>open data<small>開放資料</small></dt><dd>任何人都能下載的資料。費米的資料在第一年校準期之後全部公開，所以任務以外的人也能拿去試新方法。</dd></div>
+  </dl>
+
+  <h4>為什麼重要</h4>
+  <p>這次的進展不是靠更大的望遠鏡，也不是靠更快的電腦，而是靠「換一個問法」。同一份資料躺在那裡十幾年，舊方法是把所有可能一個一個試；新方法把題目改寫成另一個領域已經研究很久的問題，然後直接借用人家的工具。高中數學學的向量和格子點，在這裡是真的拿來找星星的。第二個重點是開放資料：提出新方法的人原本不在費米任務裡，是因為資料公開，他們才進得來；費米的計畫科學家說，任何一個團隊做的搜尋，別的團隊都可以重做一遍來檢查。不過也要留意這篇文章是誰寫的：作者是 NASA「首席科學資料長辦公室」的宣傳主管，這個單位的工作就是推廣開放資料，文章自然會把功勞記在開放政策上。這不代表它說錯，但讀的時候要知道寫的人站在哪裡。</p>
+
+  <h4>還沒解決的問題</h4>
+  <ul class="open">
+    <li>雙星系統裡的脈衝星找不找得到？這是團隊自己說的下一個目標。Colin Clark 認為資料裡「大概有幾十顆，甚至可能幾百顆」還沒被找到，他用的詞是 probably、maybe、hopefully。</li>
+    <li>目前只報告了一顆。新方法會不會漏掉某些類型的脈衝星、有什麼限制，NASA 的文章完全沒有談。</li>
+    <li>這顆星為什麼用舊方法找不到？文章只說舊方法「失敗了」，沒有解釋原因。</li>
+    <li class="warn"><b>找碴點一</b>：NASA 說新方法「大約快了一百萬倍」。用它自己給的數字算算看：600 年等於幾小時？除以 10 小時是多少？（導讀算出來大約是五十多萬。）更根本的問題是：舊方法跑了 600 年的份量還是「沒找到」。拿一個沒有成功的搜尋當分母，「快了幾倍」這句話該怎麼理解？</li>
+    <li class="warn"><b>找碴點二</b>：文章說每次試跑大約 5 分鐘、總共相當於 10 小時，那就是大約試了幾次？文章沒有說。另外，這次用的是「15 年」的資料，但 Clark 在文中說「18 年的費米資料全都公開了」；為什麼不用 18 年？文章也沒有說。再對一下論文摘要：平均每轉約 10⁸ 圈才收到一顆光子。一秒 261 圈、15 年總共轉了幾圈？所以這 15 年裡，費米從這顆星一共收到大約幾顆光子？算出來的數字會讓你重新理解「極少數的光子」是什麼意思。</li>
+  </ul>
+
+  <div class="ask"><b>一個問題</b>密碼學家發展這套演算法，是為了「破解」別人的加密；天文學家把它拿來「發現」新的星星。Gazith 說：「我們的分析和密碼學毫無關係，但那些演算法能幫我們解決問題。」你學過的數學或程式技巧裡，有沒有哪一個，原本的用途和地科、天文毫不相干，但你覺得可以拿來處理地震、天氣或星空的資料？</div>
+  <p class="adv-note">進階讀法：先讀 "A pulsar is a rapidly spinning neutron star…" 和下一段 Pook-Kolb 的話，弄懂「為什麼難」（四個未知數、每個幾百萬種可能，乘起來是多少？）。再讀 "Gazith and Zackay realized…" 那一段。想親手體會的話，拿一張方格紙試二維的版本：給你兩個又長又斜的向量，例如 (7, 5) 和 (10, 7)，它們的整數倍相加可以湊出一整片點陣；請找出這片點陣裡離原點最近的點。你會發現答案比這兩個向量短得多，而且不太容易一眼看出來。維度從 2 變成幾十、幾百的時候，這就是密碼學家在對付的問題。（這個小練習是導讀出的，原文沒有。）</p>
+
+  <details class="check">
+    <summary>校對紀錄：導讀裡的每個數字出自原文哪裡</summary>
+    <table>
+      <tr><th>導讀說法</th><th>原文依據</th></tr>
+      <tr><td>約快一百萬倍、論文刊在 <i>Physical Review Letters</i></td><td>第 1 段 "about a million times faster than before".</td></tr>
+      <tr><td>15 年費米資料、Gazith 與 Zackay（魏茲曼科學研究院）、PSR J1622−7204、孤立、每秒 261 圈、相當於普通處理器 10 小時</td><td>第 2 段。</td></tr>
+      <tr><td>舊方法用了相當於 600 年仍失敗</td><td>第 3 段 "the previous best method failed to find the pulsar, despite using enough computing power that a standard processor would take 600 years".</td></tr>
+      <tr><td>燈塔、光子極少、背景雜訊、三類未知數</td><td>第 4 段（後半即關鍵段第一段）。</td></tr>
+      <tr><td>四維網格、每個方向幾百萬次嘗試、地球上運算能力不夠</td><td>第 5 段，Daniel Pook-Kolb（德國馬克斯普朗克重力物理研究所）。</td></tr>
+      <tr><td>傳統做法：切小塊、群眾運算、找一顆通常要幾百個電腦年</td><td>第 6 段。</td></tr>
+      <tr><td>幾何題、高維晶格最短向量、密碼學、抗量子加密；也用在衛星導航</td><td>第 7 段（即關鍵段第二段）。</td></tr>
+      <tr><td>Gazith：「和密碼學毫無關係」</td><td>第 8 段 "We have nothing to do with cryptography in our analysis here, but those algorithms can help us solve the problem".</td></tr>
+      <tr><td>每次試跑約 5 分鐘、單核心；用完整資料確認</td><td>第 9 段。</td></tr>
+      <tr><td>下一步雙星；幾十甚至幾百顆；Einstein@Home</td><td>第 10–11 段（Colin Clark）。</td></tr>
+      <tr><td>2008 年發射、每三小時掃全天、一年校準後全部公開、18 年</td><td>"The discovery would not have happened…" 一段與 Clark 的下一句話。</td></tr>
+      <tr><td>任務外的團隊、別人可以重做檢查</td><td>"That openness allowed researchers from outside the Fermi mission…" 一段與 Elizabeth Hays 的話 "Any search that one team is doing, another team can just go and do that and check the search."</td></tr>
+      <tr><td>作者是首席科學資料長辦公室的宣傳主管</td><td>文末署名 "Amanda Moon Adams, Communications Lead for the Office of the Chief Science Data Officer"。「立場」的提醒是<span class="warn">導讀的判斷</span>。</td></tr>
+      <tr><td>每約 10⁸ 圈一顆光子；10 CPU 小時；約 600 CPU 年；舊方法叫 semicoherent search</td><td>論文摘要（Crossref 收錄）"typically only one photon is observed per ∼10⁸ rotations… using about ten CPU hours… failed after ∼600 CPU years". <span class="warn">只讀了摘要，未讀全文；arXiv 上有沒有免費版，導讀沒有查到。</span></td></tr>
+      <tr><td>600 年 ÷ 10 小時 ≈ 五十多萬</td><td><span class="warn">導讀自己算的：600 × 365.25 × 24 ≈ 5,260,000 小時，除以 10 約 526,000。NASA 沒有列算式，「一百萬倍」可能另有算法。</span></td></tr>
+      <tr><td>10 小時 ÷ 5 分鐘 = 約 120 次；15 年轉約 1.2 × 10¹¹ 圈、約一千多顆光子</td><td><span class="warn">導讀自己的推算（261 × 15 × 3.16 × 10⁷ 秒 ≈ 1.24 × 10¹¹ 圈，除以 10⁸ 約 1,200），原文與摘要都沒有這些數字；摘要的 10⁸ 是 "typically"，不一定是這顆星的值。</span></td></tr>
+      <tr><td>方格紙練習、「有一類加密法建立在最短向量很難找上面」</td><td><span class="warn">導讀補充，不在原文裡。</span></td></tr>
+      <tr><td>圖：一年資料、3 億電子伏特以上、約可見光的 1.2 億倍</td><td>原文第三張圖的圖說；NASA 影像庫 GSFC_20171208_Archive_e002215 的 metadata（DateTaken 2009-10-27）。</td></tr>
+    </table>
+  </details>
+</article>
+
+<!-- ======================= NEXT ======================= -->
+<section class="next">
+  <h2>下期候選：你想讀哪一篇？</h2>
+  <p class="lead">五個都是最近一週的新文章。挑一到兩個編號，或者說「都不要，我想看 ○○」。上一期候選裡還沒做的三篇（阿他加馬沙漠開花、莫三比克的泥炭礁、火星峽谷底下的斷層）也還可以點。進階篇會另外挑。</p>
+  <ol>
+    <li><b>超強聖嬰之下，海裡的動物成批死亡</b><span>Nature 新聞，12/2。哥斯大黎加的海灘沖上幾千隻螃蟹、加州的海鳥挨餓、秘魯死了幾千隻海獅，生態學家把這些都連到今年的聖嬰。地科／海洋與聖嬰，接第 1 期的線。</span></li>
+    <li><b>全球海洋都在缺氧，為什麼熱帶有些海域反而變多氧？</b><span>Eos，12/2。熱帶次表層有些「陰影區」預估含氧量會增加，新研究說原因在幾千公里外的高緯度海洋。地科／海洋化學，很短。</span></li>
+    <li><b>天王星的平流層，三十年來好像都沒變</b><span>Eos，11/30。1996 年以來第一次觀測天王星的平流層，結果它不隨季節變、也不隨經度變，科學家說「沒看過這樣運作的東西」。天文／行星大氣。</span></li>
+    <li><b>一顆恆星鑽進另一顆恆星裡：第一次看到這種合併</b><span>NASA／Nature，11/18。仙女座星系外圍，一顆比太陽小一點的星螺旋掉進一顆蓬鬆的超巨星，只繞了七圈就合而為一；韋伯望遠鏡在爆發高峰後 47 天就去看了。天文／恆星演化。</span></li>
+    <li><b>飛了八年，BepiColombo 終於開始繞行水星</b><span>Eos，11/21。歐洲和日本合作的任務，一次帶兩艘軌道器，是史上第三個造訪水星的任務。天文／太空探測，短。</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>關於這份導讀</b>：文章由編者挑選，中文導讀、翻譯與術語表由 AI（Claude）協助撰寫，編者讀過但不是科學專業。科學內容一律以英文原文和論文為準；發現導讀講錯、講淺的地方，就是最好的閱讀成果。</p>
+  <p><b>授權</b>：原文只做短篇引用並附連結；圖片僅使用公有領域（NASA、JPL、USGS）的影像，授權資訊見各圖說。Eos 文章依 CC BY-NC-ND 3.0 引用；NASA 文字為公有領域；<i>Science Advances</i> 兩篇論文（CC BY 與 CC BY-NC）、<i>Physical Review Letters</i> 論文摘要、中研院地球所網頁、《報導者》、TVBS 與中央社僅引用短句並附連結。</p>
+  <p class="back"><a href="../">← 所有期數</a></p>
+</footer>
+
+</div>
+</body>
+</html>
