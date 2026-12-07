@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>原因與高山｜第 5 幕後半</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.pill{fill:#fffdf8;stroke:var(--line);stroke-width:2}
+.gl{stroke:var(--line);stroke-width:1}
+.zl{font-size:24px;font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:5px;stroke-linejoin:round}
+.emo{font-size:150px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="chartWrap"><svg id="svg" viewBox="0 0 1040 860"></svg></div>
+  <aside id="side">
+    <div id="prog"><span id="pn"></span><span id="score"></span></div>
+    <div id="name"></div>
+    <ul id="clue"></ul>
+    <div id="ctl"></div>
+    <div id="read"></div>
+    <div id="btns"><button id="back">上一個</button><button id="go">揭曉</button></div>
+    <div id="mini"><button id="rs">重來</button></div>
+  </aside>
+</div>
+<script>
+const PREV='biome.html';
+function pill(g,x,y,s,o){o=o||{};const fs=o.fs||26,w=[...s].reduce((a,c)=>a+(c.charCodeAt(0)>255?fs:fs*.6),0)+30,h=fs+22;
+  el('rect',{class:'pill',x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2},g);
+  const t=txt(g,x,y+fs*.36,s,'t','middle');t.style.fontSize=fs+'px';if(o.color)t.style.fill=o.color;return t}
+function pic(g,file,x,y,s){const id='c'+file+x;const cp=el('clipPath',{id},g);el('rect',{x,y,width:s,height:s,rx:24},cp);
+  el('image',{href:`img/${file}.jpg`,x,y,width:s,height:s,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#${id})`},g)}
+function one(g,file,cap){el('rect',{x:0,y:0,width:1040,height:860,fill:'#fffdf8'},g);pic(g,file,170,40,700);pill(g,520,790,cap,{fs:34})}
+const OPTS=['升溫造成','人類直接開發造成','兩者都有'];
+
+// ---- 合歡山林帶（概略值，依蘇鴻傑 1984 的山地植群帶；各地界線不同） ----
+const PEAK=3417,LAPSE=0.6; // 每上升 100 公尺約下降 0.6°C
+const ZONES=[{n:'榕楠林帶',lo:0,c:'#86c66a'},{n:'楠櫧林帶',lo:500,c:'#4fa64a'},{n:'櫟林帶',lo:1500,c:'#2f7f4f'},{n:'鐵杉雲杉林帶',lo:2500,c:'#1f6f78'},{n:'冷杉林帶',lo:3100,c:'#3b4f8a'}];
+const ya=a=>790-a/3700*700, up=dT=>dT/LAPSE*100;
+const MT=[[130,790],[230,690],[320,600],[400,470],[470,330],[520,230],[560,ya(PEAK)],[605,240],[660,340],[740,480],[820,610],[900,710],[950,790]];
+function mountain(g,shift,note){
+  el('rect',{x:0,y:0,width:1040,height:860,fill:'#eaf3fb'},g);
+  for(let a=0;a<=3500;a+=500){el('line',{class:'gl',x1:110,x2:1000,y1:ya(a),y2:ya(a)},g);txt(g,100,ya(a)+7,a.toLocaleString(),'sm','end')}
+  txt(g,20,40,'海拔（公尺）','sm');
+  const cp=el('clipPath',{id:'mt'},g);el('path',{d:'M'+MT.map(p=>p.join(' ')).join('L')+'Z'},cp);
+  const G=el('g',{'clip-path':'url(#mt)'},g);
+  ZONES.forEach((z,k)=>{const lo=k===0?-2000:z.lo+shift,hi=k<ZONES.length-1?ZONES[k+1].lo+shift:9999;
+    el('rect',{x:0,y:ya(hi),width:1040,height:Math.max(0,ya(lo)-ya(hi)),fill:z.c},G)});
+  el('path',{d:'M'+MT.map(p=>p.join(' ')).join('L')+'Z',fill:'none',stroke:'#1d2a26','stroke-width':3},g);
+  ZONES.forEach((z,k)=>{const lo=Math.max(0,k===0?0:z.lo+shift),hi=Math.min(PEAK,k<ZONES.length-1?ZONES[k+1].lo+shift:PEAK);
+    if(hi-lo>=120)txt(g,k===ZONES.length-1?560:540,ya((lo+hi)/2)+9,z.n,'zl','middle');
+    if(k>0&&shift>0){el('line',{x1:110,x2:1000,y1:ya(z.lo),y2:ya(z.lo),stroke:'#5c6b66','stroke-width':2,'stroke-dasharray':'8 8'},g)}});
+  pill(g,560,ya(PEAK)-34,'合歡山主峰　3,417 公尺',{fs:24});
+  if(shift>0){const lo=ZONES[4].lo+shift;pill(g,875,Math.max(132,ya(lo)),`冷杉林帶下緣　${Math.round(lo).toLocaleString()} 公尺`,{fs:22,color:lo>PEAK?'#b4451f':null});
+    txt(g,1000,ya(500)-8,'虛線：原來的界線','sm','end')}
+  txt(g,1020,845,note||'林帶界線為概略值，各地不同（依蘇鴻傑 1984 的山地植群帶）','sm','end')}
+const FREE={min:0,max:4,step:.5,init:2,label:'升溫',fmt:v=>v+'°C'};
+
+const STEPS=[
+{type:'choice',tag:'第 5 幕　原因判斷　1／4',name:'草原變沙漠',opts:OPTS,ans:2,ask:'點選一個答案。',
+ clue:['溫帶草原逐漸變成沙漠','預測：主要原因是哪一種？'],
+ hint:v=>v===0?'升溫確實會讓草原變乾（上一段第 3 題）。課本第 51 頁還提到另一個和放牧有關的原因。':'過度放牧和耕作是原因之一（課本第 51 頁）。上一段第 3 題還看到另一個原因。',
+ reveal:'兩者都有。課本第 51 頁：乾草原容易因為過度放牧或耕作而沙漠化。上一段第 3 題：升溫讓蒸發增加，同樣的雨量也會變乾。',
+ draw(g){el('rect',{x:0,y:0,width:1040,height:860,fill:'#fffdf8'},g);pic(g,'grassland',40,190,440);pic(g,'desert',560,190,440);
+   el('path',{d:'M492 410L530 410L530 392L552 410L530 428L530 410',fill:'#1d2a26',stroke:'#1d2a26','stroke-width':8,'stroke-linejoin':'round'},g);
+   pill(g,260,680,'溫帶草原',{fs:30});pill(g,780,680,'沙漠',{fs:30})}},
+{type:'choice',tag:'第 5 幕　原因判斷　2／4',name:'雨林變少',opts:OPTS,ans:1,ask:'點選一個答案。',
+ clue:['熱帶雨林的面積持續減少','預測：目前最主要的原因是哪一種？'],
+ hint:v=>v===0?'熱帶雨林的氣候目前仍然高溫多雨。大片森林在幾年之內消失，原因來自地面。':'雨量減少確實有影響，但目前最主要的原因只有一個（課本第 54 頁）。',
+ reveal:'人類直接開發。課本第 54 頁：為了發展農牧業而大量砍伐熱帶雨林。氣候變乾會讓情況更糟，但砍伐是目前的主因。',
+ draw(g){one(g,'rainforest','熱帶雨林面積減少')}},
+{type:'choice',tag:'第 5 幕　原因判斷　3／4',name:'凍土融化',opts:OPTS,ans:0,ask:'點選一個答案。',
+ clue:['苔原地下的凍土開始融化','預測：主要原因是哪一種？'],
+ hint:()=>'苔原人口稀少，幾乎沒有農田和城市，直接開發的影響很小。',
+ reveal:'升溫造成。高緯度地區升溫的速度比全球平均更快。凍土融化後釋出甲烷和二氧化碳，又讓升溫加快。',
+ draw(g){one(g,'tundra','苔原的凍土融化')}},
+{type:'choice',tag:'第 5 幕　原因判斷　4／4',name:'珊瑚白化',opts:OPTS,ans:2,ask:'點選一個答案。',
+ clue:['小琉球海域的珊瑚出現白化','預測：主要原因是哪一種？'],
+ hint:v=>v===0?'海水高溫是原因之一。課本第 54 頁還提到小琉球海域的另一種壓力。':'汙染和廢棄物是原因之一。珊瑚對海水溫度也非常敏感。',
+ reveal:'兩者都有。課本第 54 頁：海洋的高溫，加上人類活動產生的汙染與廢棄物，一起破壞海洋生態。',
+ draw(g){one(g,'coral','小琉球海域的珊瑚白化')}},
+
+{type:'num',tag:'第 5 幕　花蓮的山　1／2',name:'林帶往上搬',
+ clue:['氣溫每上升 100 公尺，大約下降 0.6°C','假設升溫 2°C','預測：各林帶的界線要往上移多少公尺？'],
+ min:0,max:1000,step:10,fmt:v=>v+' 公尺',ask:'拖動滑桿，做出預測。',ok:v=>v>=300&&v<=370,free:FREE,
+ hint:v=>v<300?`預測太少。往上 ${v} 公尺，氣溫只下降 ${(v*LAPSE/100).toFixed(1)}°C，不足 2°C。`:`預測太多。往上 ${v} 公尺，氣溫下降 ${(v*LAPSE/100).toFixed(1)}°C，超過 2°C。`,
+ reveal:'2 ÷ 0.6 × 100 ≈ 333 公尺。林帶要往上移大約 333 公尺，才能回到原來的氣溫。拖動滑桿可以改變升溫幅度。',
+ draw(g,st){mountain(g,st.rev?up(st.free):(st.val||0))}},
+{type:'choice',tag:'第 5 幕　花蓮的山　2／2',name:'山頂的冷杉',
+ clue:['合歡山主峰海拔 3,417 公尺','冷杉林帶原本大約在 3,100 公尺以上','假設升溫 2°C','預測：合歡山主峰的冷杉林帶會怎樣？'],
+ opts:['往上移，範圍不變','範圍縮小，但還在','沒有地方可以去'],ans:2,ask:'點選一個答案。',
+ hint:v=>v===0?'山越往上越窄，而且山頂只有 3,417 公尺。':'冷杉林帶的下緣從 3,100 公尺往上移 333 公尺。請和山頂的 3,417 公尺比較。',
+ reveal:'下緣移到大約 3,433 公尺，比山頂的 3,417 公尺還高。合歡山主峰上，適合冷杉的氣溫消失了。樹木不會立刻死亡，但長期無法在原地更新。',
+ draw(g,st){mountain(g,st.rev?up(2):0)}},
+
+{type:'show',tag:'第 5 幕　小結',name:'平均值之外',
+ clue:['升溫讓景觀帶往高緯度、往高處移動','山頂和極地的物種沒有地方可以退','許多環境變化是升溫加上人類開發一起造成','年均溫和年雨量看不出豪雨和乾旱'],
+ note:'林帶界線是概略值，各地不同。以上是假設情境，用來看方向，不是預報。',draw(g){mountain(g,up(2))}}
+];
+// 結尾：把今天的細節連回學生自己的生活。只提問，不給標準答案
+const END={tag:'最後',name:'回到生活',
+ clue:['早餐、通勤、手機充電：哪一樣用到岩石圈的碳？','牛奶、白飯、垃圾袋：哪一樣和甲烷有關？','下大雨的日子和很久沒下雨的日子：生活各有什麼不同？','今天哪一個預測錯得最多？當時的想法是什麼？'],
+ note:'沒有標準答案。請選一題，和旁邊的同學說說看。',
+ next:{href:'index.html',label:'回到開頭'},
+ draw(g){el('image',{href:'img/earth.jpg',x:0,y:0,width:1040,height:860,preserveAspectRatio:'xMidYMid slice'},g);pill(g,520,120,'回到生活',{fs:54});pill(g,520,205,'碳、氣候、景觀帶，和每天的生活有什麼關係？',{fs:28})}};
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

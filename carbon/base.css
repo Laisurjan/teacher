@@ -1,0 +1,57 @@
+:root{
+  --bg:#f4f1ea; --ink:#1d2a26; --mute:#5c6b66; --line:#c9c3b6; --panel:#fffdf8;
+  --land:#e2ddd0; --accent:#b4451f; --ok:#1b7f3b; --blue:#2b6cb0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{position:fixed;inset:0;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-weight:600;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+#chartWrap{position:absolute;left:20px;top:20px;width:1040px;height:860px;border-radius:22px;overflow:hidden;background:#fff}
+svg{width:100%;height:100%;display:block;touch-action:none}
+
+#side{position:absolute;left:1080px;top:20px;width:500px;height:860px;background:var(--panel);
+  border:2px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column}
+#prog{font-size:22px;color:var(--mute);font-weight:700;display:flex;justify-content:space-between;flex:none}
+#name{margin-top:8px;font-size:46px;font-weight:900;line-height:1.15;flex:none}
+#clue{margin-top:8px;list-style:none;font-size:25px;line-height:1.35;font-weight:600;flex:none}
+#clue li{padding-left:26px;position:relative;margin-top:4px}
+#clue li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--mute)}
+#ctl{margin-top:14px;flex:none}
+#read{margin-top:auto;flex:0 1 auto;overflow:hidden;font-size:24px;font-weight:700;min-height:74px;padding:12px 14px;border-radius:14px;
+  background:var(--bg);font-variant-numeric:tabular-nums;line-height:1.3}
+#read.hit{background:#dff0e3;color:var(--ok)}
+#read.miss{background:#f7e3da;color:var(--accent)}
+#btns{margin-top:12px;display:grid;grid-template-columns:1fr 2fr;gap:10px;flex:none}
+button{font:inherit;font-weight:800;font-size:28px;border-radius:14px;border:2px solid var(--line);
+  background:#fff;color:var(--ink);min-height:68px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+#go{background:var(--ink);color:#fff;border-color:var(--ink)}
+#mini{margin-top:10px;display:flex;gap:10px;flex:none}
+#mini button{flex:1;font-size:21px;min-height:48px;font-weight:700}
+#src{position:absolute;left:24px;bottom:2px;font-size:14px;color:var(--mute);font-weight:600}
+
+/* 滑桿 */
+.val{font-size:26px;font-weight:700;color:var(--mute)}
+.val b{font-size:44px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.track{position:relative;height:64px;margin-top:4px;touch-action:none;cursor:pointer}
+.track::before{content:"";position:absolute;left:0;right:0;top:27px;height:10px;border-radius:5px;background:var(--line)}
+.thumb{position:absolute;top:10px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--accent);border:5px solid #fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none}
+.track.off .thumb{background:var(--mute)}
+.ends{display:flex;justify-content:space-between;font-size:19px;color:var(--mute);font-weight:700}
+/* 選項 */
+.chips{display:grid;gap:8px}
+.chips.two{grid-template-columns:1fr 1fr}
+.chip{font-size:24px;min-height:56px;padding:4px 8px;line-height:1.15}
+.chip.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip.right{background:#dff0e3;color:var(--ok);border-color:var(--ok)}
+.chip.right.sel{background:var(--ok);color:#fff}
+.chip:disabled{cursor:default;opacity:1}
+.chip.dim{opacity:.45}
+
+/* SVG 文字 */
+.t{font-size:24px;font-weight:800;fill:var(--ink)}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.big{font-size:40px;font-weight:900}
+.sm{font-size:19px;font-weight:700;fill:var(--mute)}

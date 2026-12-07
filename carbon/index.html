@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>一顆碳的去向｜第 1–3 幕</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.cell{stroke:#fff;stroke-width:2}
+.pill{fill:#fffdf8;stroke:var(--line);stroke-width:2}
+.ar{fill:none;stroke-linecap:round}
+.axis{stroke:var(--ink);stroke-width:2}
+.gl{stroke:var(--line);stroke-width:1}
+.emo{font-size:72px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="chartWrap"><svg id="svg" viewBox="0 0 1040 860"></svg></div>
+  <aside id="side">
+    <div id="prog"><span id="pn"></span><span id="score"></span></div>
+    <div id="name"></div>
+    <ul id="clue"></ul>
+    <div id="ctl"></div>
+    <div id="read"></div>
+    <div id="btns"><button id="back">上一個</button><button id="go">揭曉</button></div>
+    <div id="mini"><button id="rs">重來</button></div>
+  </aside>
+</div>
+<script>
+// NOAA 夏威夷 Mauna Loa 觀測站年平均二氧化碳（ppm），1959–2025
+// 來源：https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt
+const CO2=[315.98,316.91,317.64,318.45,318.99,319.62,320.04,321.37,322.18,323.05,324.62,325.68,326.32,327.46,329.68,330.19,331.13,332.03,333.84,335.41,336.84,338.76,340.12,341.48,343.15,344.87,346.35,347.61,349.31,351.69,353.20,354.45,355.70,356.54,357.21,358.96,360.97,362.74,363.88,366.84,368.54,369.71,371.32,373.45,375.98,377.70,379.98,382.09,384.02,385.83,387.64,390.10,391.85,394.06,396.74,398.81,401.01,404.41,406.76,408.72,411.65,414.21,416.41,418.53,421.08,424.61,427.35];
+// 南極 Law Dome 冰芯的二氧化碳（ppm，樣條平滑年值），西元 1000–1958
+// 來源：Etheridge 等 2010，https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/law/law2006.txt
+const ICE=[[1000,279.0],[1050,281.8],[1100,282.6],[1150,283.9],[1200,283.8],[1250,281.8],[1300,281.0],[1350,280.1],[1400,280.2],[1450,281.6],[1500,282.3],[1550,282.7],[1600,275.4],[1650,277.2],[1700,276.6],[1750,276.8],[1760,276.5],[1770,277.3],[1780,278.2],[1790,280.0],[1800,282.6],[1810,284.2],[1820,283.3],[1830,283.9],[1840,284.0],[1850,286.8],[1860,286.1],[1870,287.9],[1880,289.8],[1890,293.0],[1900,296.1],[1910,299.3],[1920,303.4],[1930,306.6],[1940,310.5],[1950,311.2],[1955,313.5],[1958,315.2]];
+const REAL=ICE.concat(CO2.map((p,i)=>[1959+i,p])),NOW=CO2[CO2.length-1],P0=276.8;
+const NP=56,LP=NP-1; // 預測線：1750–2025 年，每 5 年一點
+
+// ---- 繪圖小工具 ----
+// 底圖位置（SVG 座標）：天空、森林、大理岩峭壁、海面、地下岩層、煤層
+const A={sky:[520,110],forest:[175,430],cliff:[385,335],sea:[830,490],rock:[330,655],coal:[330,738],grass:[330,535]};
+function bg(g,dim){el('image',{href:'img/earth.jpg',x:0,y:0,width:1040,height:860,preserveAspectRatio:'xMidYMid slice'},g);
+  if(dim)el('rect',{x:0,y:0,width:1040,height:860,fill:'#fff',opacity:dim},g)}
+function pill(g,x,y,s,o){o=o||{};const fs=o.fs||26,w=(o.w||[...s].reduce((a,c)=>a+(c.charCodeAt(0)>255?fs:fs*.6),0))+30,h=fs+22;
+  el('rect',{class:'pill',x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2,fill:o.fill||'#fffdf8',stroke:o.stroke||'#c9c3b6'},g);
+  const t=txt(g,x,y+fs*.36,s,'t','middle');t.style.fontSize=fs+'px';if(o.color)t.style.fill=o.color;return t}
+function arrow(g,x1,y1,x2,y2,o){o=o||{};const c=o.color||'#1d2a26',w=o.w||8,a=Math.atan2(y2-y1,x2-x1),hl=w*2.6;
+  const bx=x2-Math.cos(a)*hl,by=y2-Math.sin(a)*hl;
+  el('line',{class:'ar',x1,y1,x2:bx,y2:by,stroke:'#fff','stroke-width':w+6,opacity:.9},g);
+  el('line',{class:'ar',x1,y1,x2:bx,y2:by,stroke:c,'stroke-width':w,'stroke-dasharray':o.dash||'none'},g);
+  el('path',{d:`M${x2} ${y2}L${bx-Math.sin(a)*hl*.7} ${by+Math.cos(a)*hl*.7}L${bx+Math.sin(a)*hl*.7} ${by-Math.cos(a)*hl*.7}Z`,fill:c,stroke:'#fff','stroke-width':2},g)}
+function grid(g,color,mark){const s=62,gap=6,x0=(1040-(10*s+9*gap))/2,y0=50;
+  for(let k=0;k<100;k++){const x=x0+(k%10)*(s+gap),y=y0+Math.floor(k/10)*(s+gap);
+    el('rect',{class:'cell',x,y,width:s,height:s,rx:8,fill:color(k)},g);
+    if(mark&&mark(k))el('rect',{x:x+3,y:y+3,width:s-6,height:s-6,rx:6,fill:'none',stroke:'#b4451f','stroke-width':6},g)}
+  return{x0,y0,s,gap}}
+function legend(g,items){let x=110;const y=790;items.forEach(([c,s])=>{el('rect',{x,y:y-22,width:30,height:30,rx:6,fill:c,stroke:'#8d8676','stroke-width':1.5},g);
+    const t=txt(g,x+40,y+2,s,'t');x+=40+[...s].length*24+36})}
+// 四條自然路徑
+function cycle(g,slowOn){
+  arrow(g,420,170,310,400,{color:'#1b7f3b'});pill(g,455,300,'光合作用',{fs:22});
+  arrow(g,190,400,300,170,{color:'#8a5a00'});pill(g,125,260,'呼吸與分解',{fs:22});
+  arrow(g,720,170,800,440,{color:'#2b6cb0'});arrow(g,870,440,790,170,{color:'#2b6cb0'});pill(g,860,300,'海洋的吸收與釋放',{fs:22});
+  arrow(g,560,640,600,190,{color:slowOn?'#b4451f':'#5c6b66',w:slowOn?8:5,dash:'4 14'});pill(g,600,590,'岩石的形成與風化',{fs:22})}
+const cx=yr=>120+(yr-1000)/1025*860, cy=p=>760-(p-240)/220*690;
+
+const STEPS=[
+{type:'show',tag:'開始之前',name:'一顆碳的去向',
+ clue:['每一題都先預測，再看答案','平板傳到手上時，兩人一組：一人操作，一人說出理由','其他同學舉手表態：同意，或不同意','猜錯沒有關係，猜錯的地方最值得討論'],
+ note:'今天全班一起追蹤一顆碳：從岩石、海洋、生物，一路到大氣。',
+ draw(g){bg(g);pill(g,520,120,'一顆碳的去向',{fs:54});pill(g,520,205,'先預測，再揭曉',{fs:30})}},
+
+{type:'show',tag:'第 1 幕　四圈',name:'地球的四個圈',
+ clue:['大氣圈：包圍地球的氣體層','水圈：海洋、河流、冰河、地下水','生物圈：所有生物和賴以生存的環境','岩石圈：地球表層的板塊與岩石'],
+ note:'四個圈互相影響，構成一個完整的環境系統（課本第 48 頁）。',
+ draw(g){bg(g);pill(g,A.sky[0],A.sky[1],'大氣圈',{fs:34});pill(g,A.forest[0],A.forest[1],'生物圈',{fs:34});pill(g,A.sea[0],A.sea[1],'水圈',{fs:34});pill(g,A.rock[0],A.rock[1]+40,'岩石圈',{fs:34})}},
+
+{type:'num',tag:'第 1 幕　四圈',name:'能直接用的水',
+ clue:['把地球上的水分成 100 格','預測：人類能直接使用的淡水占幾格？'],
+ min:0,max:100,step:1,fmt:v=>v+' 格',ask:'拖動滑桿，做出預測。',ok:v=>v>=1&&v<=2,
+ hint:v=>v===0?'人類有淡水可以用，不會是 0 格。':v>30?'地球上的水大約 97% 在海洋裡，是鹹水。':'扣掉海水之後，剩下的淡水大部分結成冰，在南北極和高山上。',
+ reveal:'海水約 97 格。冰山和冰河約 2 格，難以利用。人類能直接使用的淡水只有 1 格（課本第 48 頁）。',
+ draw(g,st){const n=st.val||0;
+   if(st.rev){grid(g,k=>k<97?'#1f5f99':k<99?'#eef6fb':'#35c3d6',k=>k>=100-n&&n>0);legend(g,[['#1f5f99','海水 97'],['#eef6fb','冰山冰河 2'],['#35c3d6','可用淡水 1']])}
+   else{grid(g,k=>k>=100-n?'#f0b79f':'#cfe0ee',k=>k>=100-n&&n>0);legend(g,[['#cfe0ee','地球上的水'],['#f0b79f','預測：可用淡水']])}}},
+
+{type:'num',tag:'第 1 幕　四圈',name:'空氣裡的二氧化碳',
+ clue:['把空氣分成 100 格','氮氣約 78 格，氧氣約 21 格','預測：二氧化碳占幾格？'],
+ min:0,max:30,step:1,fmt:v=>v===0?'不到 1 格':v+' 格',ask:'拖動滑桿，做出預測。',ok:v=>v===0,
+ hint:v=>v>1?'氮氣 78 格加上氧氣 21 格，已經占了 99 格。':'剩下的 1 格裡，大部分是氬氣。二氧化碳比 1 格更少。',
+ reveal:'二氧化碳大約占空氣的 0.04%，只有 1 格的二十五分之一。含量很少，卻能留住熱量，影響整個地球的氣溫。',
+ draw(g,st){const n=st.val||0,q=grid(g,k=>k<78?'#bcd4ea':k<99?'#bfe3c4':'#e3ded2',k=>!st.rev&&k>=100-n&&n>0);
+   if(st.rev){const x=q.x0+9*(q.s+q.gap),y=q.y0+9*(q.s+q.gap),d=q.s/5;el('rect',{x:x+q.s/2-d/2,y:y+q.s/2-d/2,width:d,height:d,fill:'#b4451f'},g);
+     arrow(g,x-70,y-40,x+q.s/2-10,y+q.s/2-10,{color:'#b4451f',w:4});pill(g,x-150,y-52,'二氧化碳',{fs:24,color:'#b4451f'})}
+   legend(g,[['#bcd4ea','氮氣 78'],['#bfe3c4','氧氣 21'],['#e3ded2','其他 1']])}},
+
+{type:'num',tag:'第 2 幕　碳循環',name:'碳藏在哪裡',
+ clue:['地球上的碳分散在四個圈裡','把全部的碳分成 100 顆','預測：岩石圈占幾顆？'],
+ min:0,max:100,step:1,fmt:v=>v>=100?'超過 99 顆':v+' 顆',ask:'拖動滑桿，做出預測。',ok:v=>v>=99,
+ hint:v=>v<50?'煤、石油、天然氣、石灰岩、大理岩，全部屬於岩石圈。':'太魯閣的大理岩，整座山都是含碳的岩石。岩石圈的碳比海洋多一千倍以上。',
+ reveal:'每 10 萬顆碳：岩石圈 99,945 顆、水圈 51 顆、生物圈 3 顆、大氣圈 1 顆。四個圈裡，大氣的碳最少。',
+ draw(g,st){bg(g);const r=st.rev,v=st.val;
+   pill(g,A.sky[0],A.sky[1],'大氣圈　'+(r?'1 顆':'？'),{fs:30});pill(g,A.forest[0]+20,A.forest[1],'生物圈　'+(r?'3 顆':'？'),{fs:30});
+   pill(g,A.sea[0],A.sea[1],'水圈　'+(r?'51 顆':'？'),{fs:30});
+   pill(g,A.rock[0]+60,A.rock[1]+40,'岩石圈　'+(r?'99,945 顆':v===null?'？':'預測 '+this.fmt(v)),{fs:34,color:r?'#b4451f':null});
+   if(r)txt(g,1020,845,'每 10 萬顆碳的分布。資料：Falkowski 等（2000），Science','sm halo','end')}},
+
+{type:'choice',tag:'第 2 幕　碳循環',name:'哪一條路最慢',
+ clue:['碳在四個圈之間不停移動','預測：哪一條路徑最慢？'],ask:'點選一個答案。',
+ opts:['光合作用','呼吸與分解','海洋的吸收與釋放','岩石的形成與風化'],ans:3,
+ hint:v=>['植物只要有陽光，每天都在進行光合作用。','生物隨時都在呼吸；落葉和遺體在幾年內就會分解。','海面和空氣隨時都在交換二氧化碳。'][v],
+ reveal:'生物和海面的交換，只要幾年到幾十年。碳要變成岩石、再回到大氣，需要幾百萬年以上。',
+ draw(g,st){bg(g,.25);cycle(g,st.rev);if(st.rev){pill(g,600,640,'幾百萬年以上',{fs:24,color:'#b4451f'});pill(g,520,60,'其他三條：幾年到幾十年',{fs:24})}}},
+
+{type:'choice',tag:'第 2 幕　碳循環',name:'沒有人類的時候',
+ clue:['進入大氣的碳和離開大氣的碳，數量大致相等','預測：工業革命前的一萬年，大氣的二氧化碳怎麼變化？'],ask:'點選一個答案。',
+ opts:['持續上升','大致持平','持續下降'],ans:1,
+ hint:v=>v===0?'進入大氣和離開大氣的碳數量相當，總量不容易增加。':'進入大氣和離開大氣的碳數量相當，總量不容易減少。',
+ reveal:'工業革命前的一萬年，大氣的二氧化碳大約維持在 260 到 280 ppm 之間，進出平衡。',
+ draw(g,st){bg(g,.25);cycle(g,false);pill(g,520,60,st.rev?'大氣二氧化碳　約 280 ppm，進出平衡':'大氣二氧化碳　？',{fs:28})}},
+
+{type:'draw',tag:'第 3 幕　人類開關',name:'打開化石燃料',
+ clue:['西元 1000 到 1750 年，大氣的二氧化碳大約維持在 280 ppm','1750 年前後工業革命開始，人類大量燃燒煤、石油、天然氣','預測：用手指畫出 1750 到 2025 年的曲線'],
+ ask:'從 1750 年的黑點開始，往右畫到 2025 年。',
+ demo:e=>Array.from({length:NP},(_,j)=>P0+(e-P0)*j/LP),
+ ready:v=>!!v&&v[LP]!==null,ok:v=>Math.abs(v[LP]-NOW)<=20,echo:v=>`預測 2025 年：${Math.round(v[LP])} ppm`,
+ hint:v=>v[LP]<=300?'工業革命之後，人類把岩石圈的碳燒進大氣，大氣裡的二氧化碳會明顯增加。':v[LP]<NOW?'預測太低。工業革命之後增加的幅度更大。':'預測太高。實際增加的幅度比較小。',
+ reveal:'工業革命前的 750 年，二氧化碳都在 272 到 284 ppm 之間。1750 年之後一路上升，2025 年是 427 ppm，而且越到後面上升越快。',
+ pointer(x,y,ph,st){if(st.rev)return;if(!st.val){st.val=Array(NP).fill(null);st.val[0]=P0;this._li=0}
+   const yr=1000+(x-120)/860*1025,i=Math.max(1,Math.min(LP,Math.round((yr-1750)/5))),p=Math.max(242,Math.min(458,240+(760-y)/690*220));
+   if(ph==='down'&&i<this._li){for(let k=i;k<NP;k++)st.val[k]=null;let q=i-1;while(q>0&&st.val[q]===null)q--;this._li=q}
+   const a=this._li,pa=st.val[a];if(i>a){for(let k=a+1;k<=i;k++)st.val[k]=pa+(p-pa)*(k-a)/(i-a);this._li=i}else if(i===a&&i>0)st.val[i]=p;
+   st.chk=null},
+ draw(g,st){el('rect',{x:0,y:0,width:1040,height:860,fill:'#fffdf8'},g);
+   el('rect',{x:cx(1750),y:70,width:cx(2025)-cx(1750),height:690,fill:'#f7e3da',opacity:.55},g);
+   for(let p=240;p<=440;p+=40){el('line',{class:'gl',x1:120,x2:980,y1:cy(p),y2:cy(p)},g);txt(g,108,cy(p)+8,p,'sm','end')}
+   [1000,1250,1500,1750,2025].forEach(yr=>{el('line',{class:'gl',x1:cx(yr),x2:cx(yr),y1:70,y2:760},g);txt(g,cx(yr),792,yr,'sm','middle')});
+   txt(g,120,48,'大氣二氧化碳（ppm）','t');txt(g,(cx(1000)+cx(1750))/2,110,'工業革命之前','t','middle');txt(g,(cx(1750)+cx(2025))/2,110,'工業革命之後','t','middle');
+   el('line',{x1:cx(1750),x2:cx(1750),y1:70,y2:760,stroke:'#b4451f','stroke-width':3,'stroke-dasharray':'8 8'},g);
+   const line=(pts,c,w,d)=>{if(pts.length>1)el('path',{d:'M'+pts.map(([yr,p])=>cx(yr).toFixed(1)+' '+cy(p).toFixed(1)).join('L'),fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':d||'none'},g)};
+   line(REAL.filter(q=>q[0]<=1750),'#1d2a26',7);
+   if(st.val){const pv=[];st.val.forEach((p,j)=>{if(p!==null)pv.push([1750+5*j,p])});line(pv,'#b4451f',st.rev?5:7,st.rev?'10 10':null)}
+   if(st.rev){line(REAL.filter(q=>q[0]>=1750),'#1d2a26',7);pill(g,cx(2025)-80,cy(NOW)-34,'2025　實測 427',{fs:24});
+     if(st.val&&st.val[LP]!==null)pill(g,cx(2025)-150,Math.min(735,Math.max(150,cy(st.val[LP])+(st.val[LP]>NOW?-36:44))),'預測 '+Math.round(st.val[LP]),{fs:24,color:'#b4451f'})}
+   txt(g,1020,845,'資料：Law Dome 冰芯（Etheridge 等 2010）、NOAA Mauna Loa 觀測站','sm','end');
+   el('circle',{cx:cx(1750),cy:cy(P0),r:12,fill:'#1d2a26',stroke:'#fff','stroke-width':4},g);pill(g,cx(1750)-75,cy(P0)+42,'1750　277',{fs:22})}},
+
+{type:'multi',tag:'第 3 幕　人類開關',name:'甲烷從哪裡來',
+ clue:['甲烷也含碳，同樣會留住熱量','預測：哪些會排放大量甲烷？（可複選）'],ask:'點選所有符合的答案。',
+ opts:[{t:'牛羊反芻',ok:1},{t:'水稻田',ok:1},{t:'垃圾掩埋場',ok:1},{t:'天然氣與煤礦開採',ok:1},{t:'冷氣的冷媒外洩'},{t:'汽車燃燒汽油'}],
+ hint(v){if(v.includes(4))return '冷媒是人工合成的含氟氣體，不是甲烷。';if(v.includes(5))return '汽油燃燒排出的主要是二氧化碳，不是甲烷。';
+   const n=this.opts.filter((o,j)=>o.ok&&!v.includes(j)).length;return `還有 ${n} 個來源沒有選到。甲烷來自缺氧環境裡的微生物，也是天然氣的主要成分。`},
+ reveal:'人類活動占全球甲烷排放的三分之二左右，其中農業約 40%、化石燃料約 34%、廢棄物約 19%。牛的胃、泡水的稻田、掩埋的垃圾都缺氧，微生物在裡面製造甲烷。',
+ draw(g,st){bg(g,.2);pill(g,520,90,'大氣圈',{fs:30});
+   [['🐄',230,530,'農業 40%'],['🌾',400,530,''],['🗑️',600,530,'廢棄物 19%'],['⛏️',470,720,'化石燃料 34%']].forEach(([e,x,y,s],j)=>{
+     txt(g,x,y,e,'emo','middle');if(st.rev){arrow(g,x,y-60,x+(520-x)*.5,190+j*14,{color:'#b4451f',w:5});if(s)pill(g,x+10,y+36,s,{fs:22})}});
+   if(st.rev)txt(g,1020,845,'資料：Global Methane Budget 2024','sm halo','end')}}
+];
+const END={tag:'第 1–3 幕　小結',name:'碳搬了家',
+ clue:['碳的總量沒有變，改變的是位置','岩石圈的碳經由燃燒化石燃料進入大氣','生物圈也排放甲烷，人類把排放量放大','進入大氣很快，回到岩石很慢'],
+ note:'資料：課本第 48–49 頁、Law Dome 冰芯、NOAA、Global Methane Budget 2024、Falkowski 等（2000）。',
+ next:{href:'biome.html',label:'下一幕：景觀帶 →'},
+ draw(g){bg(g,.15);arrow(g,A.coal[0]-120,A.coal[1]-10,250,170,{color:'#1d2a26'});arrow(g,300,480,420,190,{color:'#b4451f',w:5});arrow(g,720,170,800,440,{color:'#2b6cb0',w:5});arrow(g,620,190,580,640,{color:'#5c6b66',w:4,dash:'4 14'});
+   pill(g,520,90,'大氣二氧化碳　280 → 427 ppm',{fs:30,color:'#b4451f'});pill(g,150,470,'化石燃料',{fs:24});pill(g,300,520,'甲烷',{fs:24});pill(g,640,600,'回到岩石：幾百萬年',{fs:22})}};
+</script>
+<script src="engine.js"></script>
+</body>
+</html>
