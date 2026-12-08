@@ -126,7 +126,15 @@ body.boom #campus,body.boom #fin{animation:quake .75s}
 body.fin #brand,body.fin #hud{opacity:0;pointer-events:none}
 body.shot #fin *{transition:none!important}
 #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2vw;background:#cfeeff;z-index:20;transition:opacity .6s}
+#cine{position:absolute;inset:0;pointer-events:none}
+#cine i{position:absolute;left:0;right:0;height:0;background:#000;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+#cine i.t{top:0}#cine i.b{bottom:0}
+body.intro #cine i{height:11vh}
+#go{position:absolute;left:0;right:0;bottom:15vh;text-align:center;font-size:1.7vw;font-weight:900;letter-spacing:.3em;color:#fff;text-shadow:0 .15vw .8vw rgba(20,33,61,.7);opacity:0;transition:opacity .4s}
+body.wait #go{opacity:1;animation:blink 2.2s infinite}
+#brand{transition:color 1s}body.intro #brand{color:#fff}
 @media (max-aspect-ratio:1/1){
+  #go{font-size:3.8vw}
   #panel,#panel.center{left:4vw;right:4vw;width:auto;top:auto;bottom:14vw;transform:none;max-height:56vh;overflow:auto;padding:4vw}
   #panel.hide,#panel.center.hide{transform:translateY(8vw)}
   #tag{font-size:3.2vw}#panel h1{font-size:6.4vw}#body{font-size:4.2vw}#body small{font-size:2.8vw}
@@ -140,6 +148,7 @@ body.shot #fin *{transition:none!important}
 </head>
 <body>
 <canvas id="gl"></canvas>
+<div id="cine"><i class="t"></i><i class="b"></i><b id="go">▶ 按空白鍵或點一下畫面開始</b></div>
 <iframe id="campus" title="花蓮高商校園 3D" tabindex="-1"></iframe>
 <div id="fin"><div id="vig"></div><canvas id="fx"></canvas><div class="cn a"></div><div class="cn b"></div><div class="cn c"></div><div class="cn d"></div><div id="scan"></div><div id="hudL"></div><div id="pct">0%</div><div id="prog"><i></i></div><div id="title"><small>NATIONAL HUALIEN COMMERCIAL HIGH SCHOOL</small><h2></h2><p>▶ 你的下一關，從這裡開始</p></div><div id="flare"></div><div id="flash"></div><div class="lb t"></div><div class="lb b"></div></div>
 <div id="brand"></div>
@@ -277,7 +286,7 @@ for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){ if(Math.abs(q+r)>2)continue;
   const topC=TOP[role]||[0x9bd67a,0x86cf74,0xb4e08a,0xe9d8a6][Math.floor(rnd()*4)];
   g.add(mesh(new THREE.CylinderGeometry(R,R,.5,6),M(topC),0,h-.25,0));
   g.add(mesh(new THREE.CylinderGeometry(R,R*.93,h+2.5,6),M(role==='deco'?0xc9a777:0xdcc39a),0,(h-.5)/2-1.5,0));
-  g.userData={role,h,ring,y0:-9-ring*2,delay:.25+ring*.28+rnd()*.25,bob:rnd()*6.28};
+  g.userData={role,h,ring,y0:-9-ring*2,by:-9-ring*2,hop:0,delay:.25+ring*.28+rnd()*.25,bob:rnd()*6.28};
   g.position.y=g.userData.y0; scene.add(g); tiles.push(g); byKey[role]=byKey[role]||g;
   if(role==='deco'||role==='park') decorate(g,h,role==='park'?9:3+Math.floor(rnd()*4));
 }
@@ -407,7 +416,7 @@ const conf=new THREE.Points(cGeo,new THREE.PointsMaterial({size:.42,vertexColors
 const walkers=[]; tiles.filter(g=>g.userData.role==='deco'||g.userData.role==='park').forEach((g,i)=>{ if(i%2&&g.userData.role!=='park')return; for(let k=0;k<2;k++){const o=person(); o.scale.setScalar(.85); g.add(o); o.userData={r:1.2+rnd()*2.4,a:rnd()*6.28,v:(.25+rnd()*.35)*(rnd()<.5?-1:1),h:g.userData.h}; walkers.push(o)}});
 const boats=[]; for(let i=0;i<4;i++){const b=new THREE.Group(); b.add(mesh(new THREE.BoxGeometry(2.6,.55,1),M([0xef4444,0x1d4ed8,0xf59e0b,0x10b981][i]),0,.1,0)); b.add(mesh(new THREE.CylinderGeometry(.05,.05,2.6,6),M(0x7c4a12),0,1.5,0));
   const sail=mesh(new THREE.ConeGeometry(1.1,2.1,3),M(0xffffff),.1,1.75,0); sail.scale.z=.12; b.add(sail); b.userData={r:27+i*3.4,a:i*1.7,v:(.05+i*.012)*(i%2?-1:1)}; scene.add(b); boats.push(b)}
-tiles.forEach(g=>{ if(g.userData.role==='school')return; const f=new THREE.Mesh(new THREE.CylinderGeometry(R*1.06,R*1.06,.05,6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5})); f.position.set(g.position.x,-.92,g.position.z); scene.add(f)});
+tiles.forEach(g=>{ if(g.userData.role==='school')return; const f=new THREE.Mesh(new THREE.CylinderGeometry(R*1.06,R*1.06,.05,6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5})); f.position.set(g.position.x,-.92,g.position.z); scene.add(f); g.userData.foam=f});
 let heroDrop=0, shake=0, splashed=false; const drops=[];
 function splash(){const g=byKey.hub,h=g.userData.h; shake=.9;
   for(let i=0;i<40;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.14+rnd()*.16,0),M(i%2?0xffffff:0x8fd3ff)); m.position.set(0,h+.4,0); const a=rnd()*6.28,sp=3+rnd()*6; m.userData.v=new THREE.Vector3(Math.cos(a)*sp,7+rnd()*8,Math.sin(a)*sp); g.add(m); drops.push(m)}
@@ -424,7 +433,59 @@ function view(role,center){const g=byKey[role], p=new THREE.Vector3(g.position.x
   const out=new THREE.Vector3(p.x,0,p.z).normalize(), right=new THREE.Vector3(out.z,0,-out.x);
   const d=portrait?26:18.5; goP.copy(p).addScaledVector(out,d).add(new THREE.Vector3(0,h+6.5,0)).addScaledVector(right,portrait?0:-2);
   goT.set(p.x,h+3.3,p.z).addScaledVector(right,portrait?0:-4.6); if(portrait) goT.y-=3.5}
-function rise(){tiles.forEach(g=>{const u=g.userData; if(u.hold)return; tween(1.5,e=>{g.position.y=u.y0*(1-e)},u.delay,elastic)})}
+function rise(){tiles.forEach(g=>{const u=g.userData; if(u.hold)return; tween(1.5,e=>{u.by=u.y0*(1-e)},u.delay,elastic)})}
+
+/* ───────── 音效：木琴般的短音，全部落在同一組五聲音階上 ───────── */
+const SC=[392,440,523.3,587.3,659.3,784,880,1046.5,1174.7,1318.5,1568,1760,2093,2349];
+const mar=(f,d=0,v=.09,dur=.34)=>{tone('sine',f,f,dur,v,d); tone('triangle',f*2,f*2,dur*.4,v*.3,d); tone('sine',f*4,f*4,.06,v*.2,d)};
+const pop=(f,d=0,v=.08)=>tone('sine',f*.55,f,.09,v,d);
+const blip=()=>tone('sine',880,880,.06,.05), ding=(d=0)=>{mar(1318.5,d,.06,.25); mar(1760,d+.12,.06,.3)};
+function whoosh(d=0,v=.06,dur=.8){ if(!AC)return; const t=AC.currentTime+d,n=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain(); n.buffer=nbuf; n.loop=true; fl.type='bandpass'; fl.Q.value=.9;
+  fl.frequency.setValueAtTime(250,t); fl.frequency.exponentialRampToValueAtTime(2200,t+dur*.55); fl.frequency.exponentialRampToValueAtTime(500,t+dur);
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+dur*.5); g.gain.exponentialRampToValueAtTime(.0001,t+dur); n.connect(fl).connect(g).connect(bus||master); n.start(t); n.stop(t+dur+.05)}
+const SFX={
+  trade(){tone('sine',1300,420,2,.045); drum(2.15,.3); tone('square',160,90,.08,.1,2.7); noise(.06,.08,'lowpass',1200,300,2.7); mar(784,2.85,.07)},
+  cost(){[2,4,5].forEach((k,i)=>mar(SC[k],.1+i*.35,.08))},
+  money(){[0,1,2].forEach(i=>{tone('sine',1760,1760,.12,.05,.1+i*.22); tone('sine',2637,2637,.2,.04,.15+i*.22)})},
+  queue(){for(let i=0;i<12;i++)pop(300+i*35,i*.14,.05)},
+  design(){whoosh(0,.04,.8); [1568,2093,2637].forEach((f,i)=>tone('sine',f,f,.25,.035,.8+i*.06))},
+  collab(){mar(659.3,.05,.09); mar(987.8,.17,.09,.5)},
+  ai(){ding(.3)},
+  school(){voice('sine',55,.3,1.9,.22,.9,.5); whoosh(.3,.05,1.6); [261.6,329.6,392,523.3].forEach((f,i)=>mar(f,1.25+i*.11,.09,.5))},
+  sign(){[523.3,659.3,784,1046.5].forEach((f,i)=>mar(f,i*.07,.08,.9)); [2093,2637,3136].forEach((f,i)=>tone('sine',f,f,.3,.03,.4+i*.07))}
+};
+
+/* ───────── 開場：平靜的海 → 島一塊塊冒出來 → 主角從天而降 ───────── */
+const IN={wait:false,on:false,t:0,END:6.9}, lin=e=>e;
+const at=(d,fn)=>tween(.001,e=>{if(e>=1)fn()},d,lin);
+// 鏡頭關鍵格：[秒, 環繞角, 水平距離, 高度, 注視高度]。貼著海面慢推 → 邊升邊繞 → 落地後收到定位
+const KEYS=[[0,-1.05,46,1,1],[1.5,-.95,42,1.8,1.5],[5.2,.2,39,21,3.2],[5.9,.18,38,20.5,3],[6.9,0,31,17.2,2.7]];
+function introCam(t){const K=KEYS; let i=0; while(i<K.length-2&&t>=K[i+1][0])i++; const a=K[i],b=K[i+1],dt=b[0]-a[0],u=Math.max(0,Math.min(1,(t-a[0])/dt)),u2=u*u,u3=u2*u,o=[];
+  for(let c=1;c<5;c++){const m0=i>0?(b[c]-K[i-1][c])/(b[0]-K[i-1][0])*dt:b[c]-a[c], m1=i<K.length-2?(K[i+2][c]-a[c])/(K[i+2][0]-a[0])*dt:0;
+    o.push((2*u3-3*u2+1)*a[c]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[c]+(u3-u2)*m1)}
+  const th=o[0]+Math.sin(tt*.2)*.05*Math.max(0,1-t/2), r=o[1]*(innerWidth<innerHeight?1.42:1);
+  camP.set(Math.sin(th)*r,o[2],Math.cos(th)*r); camT.set(0,o[3],0)}
+const dG=new THREE.IcosahedronGeometry(.16,0), dM=[M(0xffffff),M(0x8fd3ff)];
+function spray(x,z,n){for(let i=0;i<n;i++){const m=new THREE.Mesh(dG,dM[i%2]), a=rnd()*6.28, d=R*(.5+rnd()*.5), sp=1.5+rnd()*3; m.position.set(x+Math.cos(a)*d,-1,z+Math.sin(a)*d); m.scale.setScalar(.7+rnd());
+  m.userData={v:new THREE.Vector3(Math.cos(a)*sp,6+rnd()*7,Math.sin(a)*sp),fl:-1.6}; scene.add(m); drops.push(m)}}
+function introPrep(){IN.wait=true; document.body.classList.add('intro','wait'); heroDrop=45;
+  tiles.forEach(g=>{const u=g.userData; if(u.hold)return; u.foam.scale.setScalar(.001); u.pop=g.children.slice(2); u.pop.forEach(o=>{o.userData.s0=o.scale.clone(); o.scale.setScalar(.001)})}); introCam(0)}
+function introPlay(){ if(!IN.wait)return; IN.wait=false; IN.on=true; IN.t=0; document.body.classList.remove('wait');
+  const ang=g=>Math.atan2(g.position.z,g.position.x), list=tiles.filter(g=>!g.userData.hold).sort((a,b)=>a.userData.ring-b.userData.ring||ang(a)-ang(b)); let n1=0,n2=0;
+  list.forEach(g=>{const u=g.userData, ring=u.ring, d=ring===0?1.5:ring===1?2.5+(n1++)*.2:3.5+(n2++)*.1, f=ring===0?261.6:ring===1?SC[n1-1]:SC[n2+1], v=ring===2?.045:.08;
+    tween(.9,e=>{u.by=u.y0*(1-e)},d,e=>1+3.2*Math.pow(e-1,3)+2.2*Math.pow(e-1,2)); // 衝出水面略過頭再落回
+    at(d+.1,()=>{spray(g.position.x,g.position.z,ring?7:16); tween(.5,e=>u.foam.scale.setScalar(Math.max(.001,e)))});
+    u.pop.forEach((o,k)=>tween(.6,e=>o.scale.copy(o.userData.s0).multiplyScalar(Math.max(.001,e)),d+.45+k*.04,elastic));
+    pop(f,d+.05,v); mar(f,d+.12,v)});
+  // 海面先起一陣低鳴和氣泡，中央島破水而出
+  voice('sine',60,0,1.6,.2,1.2,.3); whoosh(0,.04,1.6); [.5,.75,.95,1.1,1.22,1.32,1.4].forEach((d,i)=>tone('sine',260+i*60,(260+i*60)*1.7,.08,.055,d));
+  drum(1.52,.32); noise(.45,.09,'highpass',700,2500,1.55);
+  // 主角從天而降：落地一震，整座島由內而外跳一下
+  tone('sine',1500,380,.75,.05,5.15);
+  tween(.75,e=>{heroDrop=45*(1-e); if(e>=1&&!splashed){splashed=true; splash();
+    tiles.forEach(g=>{const u=g.userData; if(u.hold)return; const dd=Math.hypot(g.position.x,g.position.z); tween(.45,e=>{u.hop=Math.sin(e*Math.PI)*(1.2-dd*.03)},.05+dd*.02,lin)})}},5.15,e=>e*e);
+  drum(5.9,.55); noise(.5,.12,'highpass',600,2600,5.92); [523.3,659.3,784,1046.5].forEach((f,i)=>mar(f,6.02+i*.08,.09,i===3?.9:.5));
+  at(6.1,()=>document.body.classList.remove('intro')); mar(SC[2],6.95,.07); mar(SC[5],7.05,.07)}
 
 const ACT={
   cost(){P.cost.userData.bands.forEach((m,i)=>tween(1.2,e=>{m.material.color.lerpColors(m.userData.from,m.userData.to,e); m.position.y=m.userData.y+e*i*.09},i*.35))},
@@ -461,20 +522,22 @@ function drawPhone(){const [drink,why]=T.ai[ai.w][ai.t]; const {x,c}=scrT.userDa
 let campusReady=false; const campusShow=()=>{const f=cur>=0&&flat[cur]; finale(!!(f&&f.st.act==='campus'))};
 const flat=[]; T.stops.forEach((s,si)=>s.steps.forEach((st,ki)=>flat.push({s,si,st,ki})));
 let cur=-1; const done=new Set();
-const panel=$('#panel'), dots=$('#dots'); T.stops.forEach((s,i)=>{const d=document.createElement('i'); d.onclick=e=>{e.stopPropagation(); go(flat.findIndex(f=>f.si===i))}; dots.appendChild(d)});
-function go(n){ if(n<0||n>=flat.length)return; const first=cur<0, prevStop=cur>=0?flat[cur].si:-1; cur=n; const {s,si,st}=flat[n];
+const panel=$('#panel'), dots=$('#dots'); T.stops.forEach((s,i)=>{const d=document.createElement('i'); d.onclick=e=>{e.stopPropagation(); audio(); go(flat.findIndex(f=>f.si===i))}; dots.appendChild(d)});
+function go(n){ if(IN.wait){introPlay(); n=0} if(n<0||n>=flat.length)return; const first=cur<0, prevCur=cur, prevStop=cur>=0?flat[cur].si:-1; cur=n; const {s,si,st}=flat[n];
+  if(IN.on&&!first){IN.on=false; document.body.classList.remove('intro')}
+  if(!first&&!instant&&AC){ if(si!==prevStop){whoosh(0,.06,.85); mar(SC[2],.9,.07); mar(SC[5],1,.07)} else if(st.act!=='campus'){ if(n>prevCur)mar(SC[Math.min(flat[n].ki,7)],0,.07); else mar(329.6,0,.055)} }
   const swap=()=>{ if(cur!==n)return; document.documentElement.style.setProperty('--acc',s.acc||T.acc); panel.classList.toggle('center',!!s.center); panel.classList.toggle('low',!!(s.center&&!st.full&&st.pos!=='top')); panel.classList.toggle('topbar',st.pos==='top');
     $('#tag').textContent=s.tag; $('#ttl').innerHTML=st.h; $('#ttl').style.display=st.h?'':'none'; $('#body').innerHTML=st.b||''; panel.classList.toggle('hide',!!st.nopanel);
     requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w*.55+'%'));
-    if(st.act&&!done.has(st.act+si)){done.add(st.act+si); ACT[st.act]()} else if(st.act==='ai')drawPhone(); else if(st.act==='lang0')setLang(0,false);
+    if(st.act&&!done.has(st.act+si)){done.add(st.act+si); ACT[st.act](); if(!instant&&SFX[st.act])SFX[st.act]()} else if(st.act==='ai')drawPhone(); else if(st.act==='lang0')setLang(0,false);
     const r=$('#rule'); if(r)r.textContent=ai.rule||''; wire(); fit()};
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===si)); campusShow(); if(st.act!=='collab'&&P.collab.visible){P.collab.visible=false; P.bub.forEach(b=>b.visible=true)} else if(st.act==='collab'&&done.has('collab'+si)){P.collab.visible=true; P.bub.forEach(b=>b.visible=false)}
-  if(si!==prevStop&&!instant){view(s.tile,s.center); panel.classList.add('hide'); setTimeout(swap,first?3700:900)} else {view(s.tile,s.center); swap()}
+  if(si!==prevStop&&!instant){view(s.tile,s.center); panel.classList.add('hide'); first?at(7,swap):setTimeout(swap,900)} else {view(s.tile,s.center); swap()}
   $('#next').textContent=n===flat.length-1?'完':'下一步 →'}
 function wire(){
-  document.querySelectorAll('[data-lang]').forEach(o=>o.onclick=e=>{e.stopPropagation(); setLang(+o.dataset.lang)});
+  document.querySelectorAll('[data-lang]').forEach(o=>o.onclick=e=>{e.stopPropagation(); audio(); blip(); setLang(+o.dataset.lang)});
   document.querySelectorAll('[data-w],.opt[data-t]').forEach(o=>o.onclick=e=>{e.stopPropagation(); const k=o.dataset.w?'w':'t'; ai[k]=o.dataset[k];
-    o.parentNode.querySelectorAll('.opt').forEach(p=>p.classList.toggle('sel',p===o)); drawPhone()});
+    o.parentNode.querySelectorAll('.opt').forEach(p=>p.classList.toggle('sel',p===o)); audio(); ding(); drawPhone()});
   const ol=$('#openLot'); if(ol)ol.onclick=e=>{e.stopPropagation(); lot(true)};
   if(flat[cur].st.act==='cost'){} // 揭曉答案
   const prev=cur>0&&flat[cur-1]; if(flat[cur].st.act==='cost'){}
@@ -590,14 +653,15 @@ function size(){const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); c
 const clock=new THREE.Clock(); let tt=0;
 function sim(dt){tt+=dt;
   for(let i=anims.length-1;i>=0;i--){const a=anims[i]; a.t+=dt; if(a.t<0)continue; const e=Math.min(1,a.t/a.dur); a.fn(a.ease(e)); if(e>=1)anims.splice(i,1)}
-  const k=1-Math.pow(.02,dt); camP.lerp(goP,k*.75); camT.lerp(goT,k*.75);
+  tiles.forEach(g=>{const u=g.userData; if(!u.hold)g.position.y=u.by+u.hop});
+  if(IN.wait||IN.on){ if(IN.on&&(IN.t+=dt)>=IN.END)IN.on=false; introCam(Math.min(IN.t,IN.END))} else {const k=1-Math.pow(.02,dt); camP.lerp(goP,k*.75); camT.lerp(goT,k*.75)}
   cam.position.set(camP.x+Math.sin(tt*.25)*.5+(Math.random()-.5)*shake,camP.y+Math.sin(tt*.33)*.25+(Math.random()-.5)*shake,camP.z+Math.cos(tt*.25)*.5); cam.lookAt(camT);
   const pa=seaG.attributes.position.array; for(let i=0;i<pa.length;i+=3)pa[i+1]=Math.sin(seaBase[i]*.22+tt*1.1)*.22+Math.cos(seaBase[i+2]*.2+tt*.9)*.22-1.2; seaG.attributes.position.needsUpdate=true; seaG.computeVertexNormals();
   clouds.forEach(c=>{c.position.x+=c.userData.v*dt; if(c.position.x>60)c.position.x=-60});
   P.hero.rotation.y=Math.sin(tt*.5)*.35; P.hero.position.y=byKey.hub.userData.h+.25+Math.sin(tt*1.3)*.15+heroDrop;
   walkers.forEach(o=>{const u=o.userData; u.a+=u.v*dt; o.position.set(Math.cos(u.a)*u.r,u.h+Math.abs(Math.sin(tt*7+u.r*3))*.09,Math.sin(u.a)*u.r); o.rotation.y=-u.a+(u.v>0?0:Math.PI)});
   boats.forEach((b,i)=>{const u=b.userData; u.a+=u.v*dt; b.position.set(Math.cos(u.a)*u.r,-1+Math.sin(tt*1.2+i)*.12,Math.sin(u.a)*u.r); b.rotation.y=-u.a+(u.v>0?-1.57:1.57); b.rotation.z=Math.sin(tt*1.5+i)*.08});
-  for(let i=drops.length-1;i>=0;i--){const d=drops[i]; d.userData.v.y-=22*dt; d.position.addScaledVector(d.userData.v,dt); if(d.position.y<byKey.hub.userData.h-.5){d.parent.remove(d); drops.splice(i,1)}}
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i]; d.userData.v.y-=22*dt; d.position.addScaledVector(d.userData.v,dt); if(d.position.y<(d.userData.fl??byKey.hub.userData.h-.5)){d.parent.remove(d); drops.splice(i,1)}}
   shake*=Math.pow(.02,dt);
   P.bub.forEach((b,i)=>b.position.y=b.userData.y+Math.sin(tt*1.4+i*2)*.2); P.bits.forEach(c=>{c.rotation.x+=dt;c.rotation.y+=dt*1.3;c.position.y+=Math.sin(tt*1.5+c.userData.f)*.004});
   if(conf.visible){for(let i=0;i<CN;i++){cPos[i*3+1]-=cV[i]*dt; cPos[i*3]+=Math.sin(tt*2+i)*dt*.6; if(cPos[i*3+1]<1)cPos[i*3+1]=21} cGeo.attributes.position.needsUpdate=true}
@@ -610,11 +674,10 @@ const start=()=>{$('#load').remove();
     const S=Math.max(0,Math.min(flat.length-1,parseInt(SHOT)||0)); document.body.classList.add('shot'); instant=true; rise();
     for(let i=flat.findIndex(f=>f.si===flat[S].si);i<=S;i++)go(i);
     for(let k=0;k<600;k++)sim(.05); loop(); return}
-  heroDrop=45; tween(.9,e=>{heroDrop=45*(1-e); if(e>=1&&!splashed){splashed=true; splash()}},2.2,e=>e*e);
-  rise(); loop(); go(0)};
+  introPrep(); loop()}; // 停在平靜的海面，等第一個按鍵（瀏覽器要有操作才能出聲）
 (document.fonts?.ready||Promise.resolve()).then(()=>{ // 字型載入後重畫貼圖
   P.hero.userData.setLabel(LABELS.main); P.dA.userData.setLabel(LABELS.A); P.dB.userData.setLabel(LABELS.B); P.lang.userData.setLabel(LABELS.lang(0)); start()});
-window.__dbg={go,flat,P,byKey,THREE,scene,audio,buildMusic,fanfare,boomSound,get ac(){return AC},get cur(){return cur}};
+window.__dbg={go,flat,P,byKey,THREE,scene,audio,IN,sim,cam,buildMusic,fanfare,boomSound,get ac(){return AC},get cur(){return cur}};
 </script>
 </body>
 </html>
