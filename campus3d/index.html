@@ -1525,6 +1525,7 @@ const BEATS = [   // [x0, z0, x1, z1]：區內高於 1 m 的物件跟這一拍�
   [234, 104, 262, 138]  // 女生宿舍
 ];
 const MINOR0 = BEATS.length * BEAT - .2, GROW_END = Math.max((BEATS.length - 1) * BEAT + MAJOR_DUR, MINOR0 + .7 + MINOR_DUR);
+window.__grow = GROW; window.__growEnd = GROW_END; window.__growBeat = BEAT;   // 供外部頁面（shop 片尾）控制長樓進度
 function growInject(sh){
   sh.uniforms.uGrow = GROW;
   sh.vertexShader = 'attribute vec2 grow;\nuniform float uGrow;\n' + sh.vertexShader.replace('#include <project_vertex>', `
