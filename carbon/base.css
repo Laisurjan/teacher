@@ -13,6 +13,9 @@ svg{width:100%;height:100%;display:block;touch-action:none}
 #side{position:absolute;left:1080px;top:20px;width:500px;height:860px;background:var(--panel);
   border:2px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column}
 #prog{font-size:22px;color:var(--mute);font-weight:700;display:flex;justify-content:space-between;flex:none}
+#pn,#score{white-space:nowrap}
+/* 對應的課本頁數（概略）。「延伸」＝課本沒有直接寫，相關內容在該頁 */
+.pg{margin-left:8px;font-size:18px;font-weight:800;color:var(--accent);background:#f7e3da;border-radius:8px;padding:2px 7px}
 #name{margin-top:8px;font-size:46px;font-weight:900;line-height:1.15;flex:none}
 #clue{margin-top:8px;list-style:none;font-size:25px;line-height:1.35;font-weight:600;flex:none}
 #clue li{padding-left:26px;position:relative;margin-top:4px}

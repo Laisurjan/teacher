@@ -53,6 +53,8 @@ function buildCtl(s,st){
       b.classList.toggle('sel',sel);b.classList.toggle('right',st.rev&&right);b.classList.toggle('dim',st.rev&&!right&&!sel);b.disabled=st.rev})}
 }
 // 內容沒變就不重建 <li>，進場動畫才不會被拖曳時的重畫打斷
+// 頁籤文字後面接課本頁數的小標
+function setTag(tag,pg){const p=$('pn');p.textContent=tag;if(pg){const b=document.createElement('b');b.className='pg';b.textContent=pg;p.appendChild(b)}}
 const setClue=a=>{const h=(a||[]).map(c=>`<li>${c}</li>`).join(''),c=$('clue');if(c._h!==h){c._h=h;c.innerHTML=h}};
 function fitRead(){const rd=$('read');let f=24;rd.style.fontSize=f+'px';
   while(rd.scrollHeight>rd.clientHeight+1&&f>14){f--;rd.style.fontSize=f+'px'}}
@@ -65,10 +67,10 @@ function paint(){
   const done=cur>=STEPS.length,rd=$('read');rd.className='';gV.innerHTML='';
   const tried=STEPS.map((s,j)=>s.type!=='show'&&hasVal(s,ST[j].val)&&(ST[j].rev||ST[j].chk)?isOk(s,ST[j].val):null).filter(v=>v!==null);
   $('score').textContent=tried.length?`命中 ${tried.filter(Boolean).length}／${tried.length}`:'';
-  if(done){ctlKey='';$('ctl').innerHTML='';$('pn').textContent=END.tag;$('name').textContent=END.name;setClue(END.clue);
+  if(done){ctlKey='';$('ctl').innerHTML='';setTag(END.tag,END.pg);$('name').textContent=END.name;setClue(END.clue);
     rd.textContent=END.note||'';$('go').textContent=END.next?END.next.label:'從頭再來';if(END.draw)END.draw(gV);fitRead();return}
   const s=STEPS[cur],st=ST[cur];
-  $('pn').textContent=s.tag;$('name').textContent=s.name;setClue(typeof s.clue==='function'?s.clue(st):s.clue);
+  setTag(s.tag,s.pg);$('name').textContent=s.name;setClue(typeof s.clue==='function'?s.clue(st):s.clue);
   if(s.draw)s.draw(gV,st);
   buildCtl(s,st);
   if(s.type==='show'){rd.textContent=s.note||'';$('go').textContent='下一個'}
