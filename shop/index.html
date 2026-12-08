@@ -512,20 +512,34 @@ function micTick(){ if(!micOn||!an)return; an.getFloatTimeDomainData(buf); let s
 
 /* ───────── 片尾：花蓮高商歡迎你 ───────── */
 $('#title h2').innerHTML=[...'花蓮高商歡迎你'].map((c,i)=>'<span style="--i:'+i+'">'+c+'</span>').join('');
-let AC=null, master=null, muted=false, nbuf=null, riserN=null;
+let AC=null, master=null, muted=false, nbuf=null, riserN=null, bus=null;
+function voice(type,f,delay,dur,vol,att=.02,rel=.15,det=0,lp=0){ if(!AC)return; const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain(); o.type=type; o.frequency.value=f; o.detune.value=det;
+  g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(vol,t+att); g.gain.setValueAtTime(vol,t+Math.max(att,dur-rel)); g.gain.linearRampToValueAtTime(.0001,t+dur);
+  let n=o; if(lp){const fl=AC.createBiquadFilter(); fl.type='lowpass'; fl.frequency.value=lp; o.connect(fl); n=fl} n.connect(g).connect(bus||master); o.start(t); o.stop(t+dur+.05)}
+const drum=(d,v)=>{tone('sine',125,44,.38,v,d); noise(.13,v*.3,'lowpass',900,180,d)};
+/* 長樓配樂：戰鼓＋弦樂和弦（Am→F→C→G），最後一段滾奏推向片名 */
+function buildMusic(len){ if(!AC)return; const bar=len/4, CH=[[110,164.8,220,261.6],[87.3,130.8,174.6,220],[130.8,196,261.6,329.6],[98,146.8,196,246.9]];
+  CH.forEach((ch,i)=>{const v=.028+i*.007, lp=900+i*450; ch.forEach(f=>{voice('sawtooth',f,i*bar,bar+.25,v,.45,.5,-7,lp); voice('sawtooth',f,i*bar,bar+.25,v,.45,.5,7,lp)}); voice('triangle',ch[3]*2,i*bar,bar+.2,v*.9,.6,.5)});
+  const step=bar/4; for(let i=0;i<16;i++){drum(i*step,.42+i*.022); if(i>=8)drum(i*step+step/2,.26+i*.01); if(i>=4&&i%2)noise(.07,.05+i*.004,'highpass',2500,4000,i*step+step/2)}
+  for(let j=0;j<18;j++)noise(.07,.04+j*.012,'highpass',1600,3200,len-1.75+j*.095)}
+/* 片名：勝利號角（自編旋律）＋過關音效 */
+function fanfare(){ if(!AC)return; const brass=(f,d,dur,v)=>{voice('sawtooth',f,d,dur,v,.03,.18,-5,2600); voice('sawtooth',f,d,dur,v,.03,.18,5,2600); voice('square',f/2,d,dur,v*.45,.03,.18,0,1500)};
+  [[392,.12,.17],[523.3,.29,.17],[659.3,.46,.17],[784,.63,.5],[659.3,1.13,.17],[784,1.3,.17],[1046.5,1.47,2.1]].forEach(([f,d,dur])=>brass(f,d,dur,.1));
+  brass(659.3,1.47,2.1,.06); brass(784,1.47,2.1,.06); [.12,.63,1.47].forEach(d=>drum(d,.6));
+  [1046.5,1318.5,1568,2093,2637,3136].forEach((f,i)=>voice('square',f,3.75+i*.085,.12,.05)); voice('square',4186,4.26,.5,.045,.01,.3)}
 function audio(){ try{ if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=muted?0:.8; master.connect(AC.destination);
       nbuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate); const d=nbuf.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
     if(AC.state==='suspended')AC.resume() }catch(e){AC=null} return AC}
 function env(g,t,pts){g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(pts[0][1],t+pts[0][0]); for(let i=1;i<pts.length;i++)g.gain.exponentialRampToValueAtTime(Math.max(.0001,pts[i][1]),t+pts[i][0])}
-function tone(type,f0,f1,dur,vol,delay=0){ if(!AC)return; const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur); env(g,t,[[0,.0001],[.02,vol],[dur,.0001]]); o.connect(g).connect(master); o.start(t); o.stop(t+dur+.05)}
-function noise(dur,vol,type,f0,f1,delay=0){ if(!AC)return; const t=AC.currentTime+delay,n=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain(); n.buffer=nbuf; n.loop=true; fl.type=type; fl.frequency.setValueAtTime(f0,t); fl.frequency.exponentialRampToValueAtTime(f1,t+dur); env(g,t,[[0,.0001],[.01,vol],[dur,.0001]]); n.connect(fl).connect(g).connect(master); n.start(t); n.stop(t+dur+.05)}
+function tone(type,f0,f1,dur,vol,delay=0){ if(!AC)return; const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(f0,t); if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur); env(g,t,[[0,.0001],[.02,vol],[dur,.0001]]); o.connect(g).connect(bus||master); o.start(t); o.stop(t+dur+.05)}
+function noise(dur,vol,type,f0,f1,delay=0){ if(!AC)return; const t=AC.currentTime+delay,n=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain(); n.buffer=nbuf; n.loop=true; fl.type=type; fl.frequency.setValueAtTime(f0,t); fl.frequency.exponentialRampToValueAtTime(f1,t+dur); env(g,t,[[0,.0001],[.01,vol],[dur,.0001]]); n.connect(fl).connect(g).connect(bus||master); n.start(t); n.stop(t+dur+.05)}
 function riserStart(){ if(!AC||riserN)return; const t=AC.currentTime,n=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain(),o=AC.createOscillator(),og=AC.createGain(); n.buffer=nbuf; n.loop=true; fl.type='bandpass'; fl.Q.value=1.4; fl.frequency.setValueAtTime(140,t); fl.frequency.exponentialRampToValueAtTime(3200,t+21);
   g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.14,t+21); o.type='sawtooth'; o.frequency.setValueAtTime(45,t); o.frequency.exponentialRampToValueAtTime(180,t+21); og.gain.setValueAtTime(.0001,t); og.gain.exponentialRampToValueAtTime(.06,t+21);
   n.connect(fl).connect(g).connect(master); o.connect(og).connect(master); n.start(t); o.start(t); riserN={n,o,g,og}}
 function riserStop(){ if(!riserN||!AC)return; const t=AC.currentTime,{n,o,g,og}=riserN; riserN=null; try{g.gain.cancelScheduledValues(t); og.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(.0001,t,.03); og.gain.setTargetAtTime(.0001,t,.03); n.stop(t+.3); o.stop(t+.3)}catch(e){}}
 function boomSound(){ if(!AC)return; tone('sine',160,28,1.6,1); noise(1.1,.8,'lowpass',1800,90); noise(2.2,.18,'highpass',5000,2500,.02);
-  [261.6,329.6,392,523.3,659.3].forEach((f,i)=>{tone('sawtooth',f,f,3.6,.075,.06+i*.05); tone('triangle',f*2,f*2,3.2,.05,.1+i*.05)});
-  [1046.5,1318.5,1568,2093,2637].forEach((f,i)=>tone('triangle',f,f,.5,.07,.7+i*.11)); tone('sine',65.4,65.4,3.4,.35,.05)}
+  [261.6,329.6,392,523.3,659.3].forEach((f,i)=>{tone('sawtooth',f,f,3.6,.035,.06+i*.05)});
+  tone('sine',65.4,65.4,3.4,.35,.05)}
 const fin=$('#fin'), fxC=$('#fx'), fxX=fxC.getContext('2d'), fparts=[];
 let finOn=false, finT0=0, impacted=false, tImpact=0, nextBurst=0, nightC=null;
 function loadCampus(){const f=$('#campus'); if(f.dataset.l)return; f.dataset.l='1';
@@ -539,11 +553,12 @@ const HUDTXT=['> HLBH CAMPUS SYSTEM\n> 定位：花蓮市中山路 ……','> HL
 function camSet(r,phi,th){cwin.setView(125+r*Math.sin(phi)*Math.sin(th),r*Math.cos(phi),85+r*Math.sin(phi)*Math.cos(th),125,0,85)}
 function setProg(v){v=Math.round(Math.max(0,Math.min(100,v))); $('#prog i').style.width=v+'%'; $('#pct').textContent=v+'%'}
 function finale(on){ if(on===finOn)return; finOn=on; fin.classList.toggle('on',on); document.body.classList.toggle('fin',on);
-  if(!on){riserStop(); fin.classList.remove('hit'); fparts.length=0; fxX.clearRect(0,0,fxC.width,fxC.height); $('#campus').classList.remove('on'); return}
+  if(!on){riserStop(); try{if(bus){bus.gain.value=0; bus.disconnect()}}catch(e){} bus=null; fin.classList.remove('hit'); fparts.length=0; fxX.clearRect(0,0,fxC.width,fxC.height); $('#campus').classList.remove('on'); return}
   finT0=performance.now(); finPhase=0; impacted=false; lastBeat=-1; fin.classList.remove('hit'); setProg(0); $('#hudL').textContent=HUDTXT[0];
   if(instant){finPhase=3; impact(); return}
+  try{if(AC){bus=AC.createGain(); bus.connect(master)}}catch(e){bus=null}
   riserStart(); const g=byKey.school; goP.set(g.position.x,g.userData.h+11,g.position.z+10); goT.set(g.position.x,g.userData.h+1.5,g.position.z)}
-function impact(){ impacted=true; tImpact=performance.now(); nextBurst=tImpact+500; riserStop(); boomSound(); setProg(100);
+function impact(){ impacted=true; tImpact=performance.now(); nextBurst=tImpact+500; riserStop(); boomSound(); fanfare(); setProg(100);
   fin.classList.add('hit'); document.body.classList.add('boom'); setTimeout(()=>document.body.classList.remove('boom'),800)}
 function burst(x,y){const hue=Math.random()*360, n=80, k=fxC.height/620; for(let i=0;i<n;i++){const a=Math.random()*6.283, sp=(1.5+Math.random()*6.5)*k; fparts.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,dec:.008+Math.random()*.012,hue:hue+(Math.random()-.5)*40,w:(1.5+Math.random()*2)*k})}
   if(AC&&!muted&&Math.random()<.7)noise(.22,.07,'highpass',1800,900)}
@@ -556,10 +571,9 @@ function finTick(){ if(!finOn)return; const now=performance.now(), W=fxC.clientW
       if(ready&&el>T_PUSH){cwin.__grow.value=-1; growEnd=cwin.__growEnd||3; camSet(600,.06,-.5); $('#campus').classList.add('on'); finPhase=1; tPhase=now; $('#hudL').textContent=HUDTXT[1]; tone('square',880,880,.09,.06)}
       else if(!ready&&el>14){finPhase=3; impact()} }
     else if(finPhase===1){ const t=(now-tPhase)/1000/T_MAP, k=sm(t); cwin.__grow.value=-1; camSet(600-210*k,.06,-.5+.16*k); setProg(6+24*t);
-      if(t>=1){finPhase=2; tPhase=now; $('#hudL').textContent=HUDTXT[2]; tone('square',1100,1100,.09,.06)} }
+      if(t>=1){finPhase=2; tPhase=now; $('#hudL').textContent=HUDTXT[2]; tone('square',1100,1100,.09,.06); buildMusic(T_GROW)} }
     else if(finPhase===2){ const u=(now-tPhase)/1000/T_GROW, k=sm(Math.pow(Math.min(1,u),.75)); cwin.__grow.value=Math.min(1,u)*growEnd; camSet(390-140*k,.06+.9*k,-.34+.9*k); setProg(30+70*u);
-      const b=Math.floor(cwin.__grow.value/(cwin.__growBeat||.26)); if(b!==lastBeat&&b<9){lastBeat=b; tone('sine',95,48,.5,.5); noise(.18,.1,'lowpass',500,120)}
-      if(u>=1){cwin.__grow.value=1e3; finPhase=3; impact()} }
+            if(u>=1){cwin.__grow.value=1e3; finPhase=3; impact()} }
     else if(ready){ const e=(now-tImpact)/1000, k=sm(e/14); $('#campus').classList.add('on'); cwin.__grow.value=1e3; camSet(250-40*k,.96+.12*k,.56+.1*e*e/(e+3));
       if(!nightC){const sc=cwin.__scene, C=cwin.__THREE.Color; if(sc&&sc.background&&sc.background.isColor){nightC={bg0:sc.background.clone(),fog0:sc.fog.color.clone(),to:new C(0x0a1436),L:[]}; sc.traverse(o=>{if(o.isLight)nightC.L.push([o,o.intensity])})}}
       if(nightC){const nk=sm(e/5), sc=cwin.__scene; sc.background.copy(nightC.bg0).lerp(nightC.to,nk); sc.fog.color.copy(nightC.fog0).lerp(nightC.to,nk); nightC.L.forEach(([o,v])=>o.intensity=v*(1-.42*nk))} }
@@ -600,7 +614,7 @@ const start=()=>{$('#load').remove();
   rise(); loop(); go(0)};
 (document.fonts?.ready||Promise.resolve()).then(()=>{ // 字型載入後重畫貼圖
   P.hero.userData.setLabel(LABELS.main); P.dA.userData.setLabel(LABELS.A); P.dB.userData.setLabel(LABELS.B); P.lang.userData.setLabel(LABELS.lang(0)); start()});
-window.__dbg={go,flat,P,byKey,THREE,scene,get cur(){return cur}};
+window.__dbg={go,flat,P,byKey,THREE,scene,audio,buildMusic,fanfare,boomSound,get ac(){return AC},get cur(){return cur}};
 </script>
 </body>
 </html>
