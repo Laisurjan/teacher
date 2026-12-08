@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>一顆碳的去向｜第 1–3 幕</title>
 <link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="fx.css">
 <style>
 .cell{stroke:#fff;stroke-width:2}
 .pill{fill:#fffdf8;stroke:var(--line);stroke-width:2}
@@ -15,7 +16,7 @@
 .emo{font-size:72px}
 </style>
 </head>
-<body>
+<body data-fx="intro">
 <div id="stage">
   <div id="chartWrap"><svg id="svg" viewBox="0 0 1040 860"></svg></div>
   <aside id="side">
@@ -44,16 +45,17 @@ const A={sky:[520,110],forest:[175,430],cliff:[385,335],sea:[830,490],rock:[330,
 function bg(g,dim){el('image',{href:'img/earth.jpg',x:0,y:0,width:1040,height:860,preserveAspectRatio:'xMidYMid slice'},g);
   if(dim)el('rect',{x:0,y:0,width:1040,height:860,fill:'#fff',opacity:dim},g)}
 function pill(g,x,y,s,o){o=o||{};const fs=o.fs||26,w=(o.w||[...s].reduce((a,c)=>a+(c.charCodeAt(0)>255?fs:fs*.6),0))+30,h=fs+22;
-  el('rect',{class:'pill',x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2,fill:o.fill||'#fffdf8',stroke:o.stroke||'#c9c3b6'},g);
-  const t=txt(g,x,y+fs*.36,s,'t','middle');t.style.fontSize=fs+'px';if(o.color)t.style.fill=o.color;return t}
+  const G=el('g',{class:'pop',style:'--n:'+(o.n!=null?o.n:g.querySelectorAll('.pop').length)},g);
+  el('rect',{class:'pill',x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2,fill:o.fill||'#fffdf8',stroke:o.stroke||'#c9c3b6'},G);
+  const t=txt(G,x,y+fs*.36,s,'t','middle');t.style.fontSize=fs+'px';if(o.color)t.style.fill=o.color;return t}
 function arrow(g,x1,y1,x2,y2,o){o=o||{};const c=o.color||'#1d2a26',w=o.w||8,a=Math.atan2(y2-y1,x2-x1),hl=w*2.6;
-  const bx=x2-Math.cos(a)*hl,by=y2-Math.sin(a)*hl;
+  const bx=x2-Math.cos(a)*hl,by=y2-Math.sin(a)*hl;g=el('g',{class:'arw',style:'--n:'+g.querySelectorAll('.arw').length},g);
   el('line',{class:'ar',x1,y1,x2:bx,y2:by,stroke:'#fff','stroke-width':w+6,opacity:.9},g);
   el('line',{class:'ar',x1,y1,x2:bx,y2:by,stroke:c,'stroke-width':w,'stroke-dasharray':o.dash||'none'},g);
   el('path',{d:`M${x2} ${y2}L${bx-Math.sin(a)*hl*.7} ${by+Math.cos(a)*hl*.7}L${bx+Math.sin(a)*hl*.7} ${by-Math.cos(a)*hl*.7}Z`,fill:c,stroke:'#fff','stroke-width':2},g)}
 function grid(g,color,mark){const s=62,gap=6,x0=(1040-(10*s+9*gap))/2,y0=50;
   for(let k=0;k<100;k++){const x=x0+(k%10)*(s+gap),y=y0+Math.floor(k/10)*(s+gap);
-    el('rect',{class:'cell',x,y,width:s,height:s,rx:8,fill:color(k)},g);
+    el('rect',{class:'cell',style:'--i:'+k,x,y,width:s,height:s,rx:8,fill:color(k)},g);
     if(mark&&mark(k))el('rect',{x:x+3,y:y+3,width:s-6,height:s-6,rx:6,fill:'none',stroke:'#b4451f','stroke-width':6},g)}
   return{x0,y0,s,gap}}
 function legend(g,items){let x=110;const y=790;items.forEach(([c,s])=>{el('rect',{x,y:y-22,width:30,height:30,rx:6,fill:c,stroke:'#8d8676','stroke-width':1.5},g);
@@ -139,11 +141,11 @@ const STEPS=[
    [1000,1250,1500,1750,2025].forEach(yr=>{el('line',{class:'gl',x1:cx(yr),x2:cx(yr),y1:70,y2:760},g);txt(g,cx(yr),792,yr,'sm','middle')});
    txt(g,120,48,'大氣二氧化碳（ppm）','t');txt(g,(cx(1000)+cx(1750))/2,110,'工業革命之前','t','middle');txt(g,(cx(1750)+cx(2025))/2,110,'工業革命之後','t','middle');
    el('line',{x1:cx(1750),x2:cx(1750),y1:70,y2:760,stroke:'#b4451f','stroke-width':3,'stroke-dasharray':'8 8'},g);
-   const line=(pts,c,w,d)=>{if(pts.length>1)el('path',{d:'M'+pts.map(([yr,p])=>cx(yr).toFixed(1)+' '+cy(p).toFixed(1)).join('L'),fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':d||'none'},g)};
+   const line=(pts,c,w,d,cls)=>{if(pts.length>1)el('path',{...(cls?{class:cls,pathLength:1}:{}),d:'M'+pts.map(([yr,p])=>cx(yr).toFixed(1)+' '+cy(p).toFixed(1)).join('L'),fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':d||'none'},g)};
    line(REAL.filter(q=>q[0]<=1750),'#1d2a26',7);
    if(st.val){const pv=[];st.val.forEach((p,j)=>{if(p!==null)pv.push([1750+5*j,p])});line(pv,'#b4451f',st.rev?5:7,st.rev?'10 10':null)}
-   if(st.rev){line(REAL.filter(q=>q[0]>=1750),'#1d2a26',7);pill(g,cx(2025)-80,cy(NOW)-34,'2025　實測 427',{fs:24});
-     if(st.val&&st.val[LP]!==null)pill(g,cx(2025)-150,Math.min(735,Math.max(150,cy(st.val[LP])+(st.val[LP]>NOW?-36:44))),'預測 '+Math.round(st.val[LP]),{fs:24,color:'#b4451f'})}
+   if(st.rev){line(REAL.filter(q=>q[0]>=1750),'#1d2a26',7,'1','drawin');pill(g,cx(2025)-80,cy(NOW)-34,'2025　實測 427',{fs:24,n:21});
+     if(st.val&&st.val[LP]!==null)pill(g,cx(2025)-150,Math.min(735,Math.max(150,cy(st.val[LP])+(st.val[LP]>NOW?-36:44))),'預測 '+Math.round(st.val[LP]),{fs:24,color:'#b4451f',n:23})}
    txt(g,1020,845,'資料：Law Dome 冰芯（Etheridge 等 2010）、NOAA Mauna Loa 觀測站','sm','end');
    el('circle',{cx:cx(1750),cy:cy(P0),r:12,fill:'#1d2a26',stroke:'#fff','stroke-width':4},g);pill(g,cx(1750)-75,cy(P0)+42,'1750　277',{fs:22})}},
 
@@ -165,6 +167,7 @@ const END={tag:'第 1–3 幕　小結',name:'碳搬了家',
  draw(g){bg(g,.15);arrow(g,A.coal[0]-120,A.coal[1]-10,250,170,{color:'#1d2a26'});arrow(g,300,480,420,190,{color:'#b4451f',w:5});arrow(g,720,170,800,440,{color:'#2b6cb0',w:5});arrow(g,620,190,580,640,{color:'#5c6b66',w:4,dash:'4 14'});
    pill(g,520,90,'大氣二氧化碳　280 → 427 ppm',{fs:30,color:'#b4451f'});pill(g,150,470,'化石燃料',{fs:24});pill(g,300,520,'甲烷',{fs:24});pill(g,640,600,'回到岩石：幾百萬年',{fs:22})}};
 </script>
+<script src="fx.js"></script>
 <script src="engine.js"></script>
 </body>
 </html>

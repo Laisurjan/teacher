@@ -1,5 +1,6 @@
 // 共用流程：每一步都是「預測 → 檢查（答錯先說明原因、不揭曉）→ 揭曉」。
 // 頁面需先定義全域：STEPS（步驟陣列）、END（結尾頁）、PREV（上一頁網址，可省略）。
+// 需先載入 fx.js（動畫與音效）；本檔只在狀態改變的前後通知它。
 // 步驟型別：show（只展示）、num（滑桿）、choice（單選）、multi（複選）、draw（在圖上畫線）。
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', svg=$('svg');
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
@@ -28,6 +29,7 @@ function buildCtl(s,st){
       const trk=$('trk');let on=false;
       const set=e=>{const b=trk.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));
         const v=Math.round((r.min+f*(r.max-r.min))/r.step)*r.step;
+        if(v!==(st.rev?st.free:st.val))FX.tick(f);
         if(st.rev)st.free=v;else{st.val=v;st.chk=null}render()};
       trk.addEventListener('pointerdown',e=>{on=true;try{trk.setPointerCapture(e.pointerId)}catch(_){}set(e)});
       trk.addEventListener('pointermove',e=>{if(on)set(e)});
@@ -50,11 +52,16 @@ function buildCtl(s,st){
       const sel=s.type==='choice'?st.val===j:(st.val||[]).includes(j),right=s.type==='choice'?j===s.ans:!!s.opts[j].ok;
       b.classList.toggle('sel',sel);b.classList.toggle('right',st.rev&&right);b.classList.toggle('dim',st.rev&&!right&&!sel);b.disabled=st.rev})}
 }
-const setClue=a=>{$('clue').innerHTML=(a||[]).map(c=>`<li>${c}</li>`).join('')};
+// 內容沒變就不重建 <li>，進場動畫才不會被拖曳時的重畫打斷
+const setClue=a=>{const h=(a||[]).map(c=>`<li>${c}</li>`).join(''),c=$('clue');if(c._h!==h){c._h=h;c.innerHTML=h}};
 function fitRead(){const rd=$('read');let f=24;rd.style.fontSize=f+'px';
   while(rd.scrollHeight>rd.clientHeight+1&&f>14){f--;rd.style.fontSize=f+'px'}}
 
-function render(){
+FX.ghost=true; // 換步驟與揭曉時，用舊畫面的複本做交叉轉場
+function render(){const d=cur>=STEPS.length,s=STEPS[cur],st=ST[cur];
+  FX.begin({k:cur,ph:d?'end':s.type==='show'?'show':phase(st),tag:d?END.tag:s.tag,hit:!d&&st.rev&&hasVal(s,st.val)?isOk(s,st.val):null});
+  paint();FX.end()}
+function paint(){
   const done=cur>=STEPS.length,rd=$('read');rd.className='';gV.innerHTML='';
   const tried=STEPS.map((s,j)=>s.type!=='show'&&hasVal(s,ST[j].val)&&(ST[j].rev||ST[j].chk)?isOk(s,ST[j].val):null).filter(v=>v!==null);
   $('score').textContent=tried.length?`命中 ${tried.filter(Boolean).length}／${tried.length}`:'';
@@ -73,7 +80,7 @@ function render(){
   fitRead();
 }
 function go(){
-  if(cur>=STEPS.length){if(END.next)location.href=END.next.href;else reset();return}
+  if(cur>=STEPS.length){if(END.next)FX.go(END.next.href);else reset();return}
   const s=STEPS[cur],st=ST[cur];
   if(s.type==='show'||st.rev)cur++;
   else if(hasVal(s,st.val)&&!st.chk&&!isOk(s,st.val))st.chk=s.hint(st.val);
@@ -81,7 +88,7 @@ function go(){
   render()}
 function back(){
   if(cur>=STEPS.length)cur=STEPS.length-1;
-  else{const st=ST[cur];if(st.rev)st.rev=false;else if(cur>0)cur--;else if(typeof PREV==='string'){location.href=PREV;return}}
+  else{const st=ST[cur];if(st.rev)st.rev=false;else if(cur>0)cur--;else if(typeof PREV==='string'){FX.go(PREV);return}}
   render()}
 function reset(){cur=0;ST=blank();render()}
 $('go').onclick=go;$('back').onclick=back;$('rs').onclick=reset;
@@ -89,7 +96,7 @@ addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowRight'||e.key==='En
 
 // ---- 在圖上直接操作的步驟（draw 型） ----
 let dragging=false;
-function ptr(e,ph){const s=STEPS[cur];if(!s||!s.pointer)return;const r=svg.getBoundingClientRect();
+function ptr(e,ph){const s=STEPS[cur];if(!s||!s.pointer)return;if(ph==='down'&&!ST[cur].rev)FX.sfx('pin');const r=svg.getBoundingClientRect();
   s.pointer((e.clientX-r.left)/r.width*1040,(e.clientY-r.top)/r.height*860,ph,ST[cur]);render()}
 svg.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;dragging=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}ptr(e,'down')});
 svg.addEventListener('pointermove',e=>{if(dragging&&e.isPrimary)ptr(e,'move')});

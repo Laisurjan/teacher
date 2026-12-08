@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>原因與高山｜第 5 幕後半</title>
 <link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="fx.css">
 <style>
 .pill{fill:#fffdf8;stroke:var(--line);stroke-width:2}
 .gl{stroke:var(--line);stroke-width:1}
@@ -13,7 +14,7 @@
 .emo{font-size:150px}
 </style>
 </head>
-<body>
+<body data-fx="card" data-fx-a="第 5 幕" data-fx-t="原因與高山">
 <div id="stage">
   <div id="chartWrap"><svg id="svg" viewBox="0 0 1040 860"></svg></div>
   <aside id="side">
@@ -29,8 +30,9 @@
 <script>
 const PREV='biome.html';
 function pill(g,x,y,s,o){o=o||{};const fs=o.fs||26,w=[...s].reduce((a,c)=>a+(c.charCodeAt(0)>255?fs:fs*.6),0)+30,h=fs+22;
-  el('rect',{class:'pill',x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2},g);
-  const t=txt(g,x,y+fs*.36,s,'t','middle');t.style.fontSize=fs+'px';if(o.color)t.style.fill=o.color;return t}
+  const G=el('g',{class:'pop',style:'--n:'+(o.n!=null?o.n:g.querySelectorAll('.pop').length)},g);
+  el('rect',{class:'pill',x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2},G);
+  const t=txt(G,x,y+fs*.36,s,'t','middle');t.style.fontSize=fs+'px';if(o.color)t.style.fill=o.color;return t}
 function pic(g,file,x,y,s){const id='c'+file+x;const cp=el('clipPath',{id},g);el('rect',{x,y,width:s,height:s,rx:24},cp);
   el('image',{href:`img/${file}.jpg`,x,y,width:s,height:s,preserveAspectRatio:'xMidYMid slice','clip-path':`url(#${id})`},g)}
 function one(g,file,cap){el('rect',{x:0,y:0,width:1040,height:860,fill:'#fffdf8'},g);pic(g,file,170,40,700);pill(g,520,790,cap,{fs:34})}
@@ -107,6 +109,7 @@ const END={tag:'最後',name:'回到生活',
  next:{href:'index.html',label:'回到開頭'},
  draw(g){el('image',{href:'img/earth.jpg',x:0,y:0,width:1040,height:860,preserveAspectRatio:'xMidYMid slice'},g);pill(g,520,120,'回到生活',{fs:54});pill(g,520,205,'碳、氣候、景觀帶，和每天的生活有什麼關係？',{fs:28})}};
 </script>
+<script src="fx.js"></script>
 <script src="engine.js"></script>
 </body>
 </html>
