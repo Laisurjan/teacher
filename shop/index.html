@@ -20,6 +20,9 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #panel.center.hide{transform:translate(-50%,-40%)}
 #panel.low{top:auto;bottom:9vh;transform:translateX(-50%);width:56vw;padding:1.4vw 2.4vw 1.6vw}
 #panel.low.hide{transform:translate(-50%,6vh)}
+#panel.topbar{top:3vh;bottom:auto;transform:translateX(-50%);width:auto;min-width:38vw;max-width:70vw;padding:.9vw 2.6vw 1vw}
+#panel.topbar.hide{transform:translate(-50%,-8vh)}
+#panel.topbar #tag{display:none}#panel.topbar .school{font-size:3.6vw;margin:0;line-height:1.2}#panel.topbar p{margin:0;font-size:1.5vw}
 #panel.low h1{font-size:3.2vw;margin-bottom:.4vw}#panel.low #tag{margin-bottom:.5vw}
 #tag{display:inline-block;font-size:1.3vw;font-weight:900;letter-spacing:.2em;color:#fff;background:var(--acc);padding:.3vw 1vw;border-radius:99px;margin-bottom:1vw}
 #panel h1{font-size:3.5vw;line-height:1.25;font-weight:900;margin-bottom:1vw}
@@ -78,6 +81,11 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #mic p{font-size:1.1vw;opacity:.75;font-weight:600}
 body.shot #hud{display:none}
 body.shot *{transition:none!important;animation:none!important}
+.cmp{display:flex;gap:2vw;justify-content:center;margin:1vw 0 .4vw}.cmp figure{flex:1;max-width:21vw}.cmp img{width:100%;height:17vw;object-fit:cover;border-radius:1.2vw;border:.35vw solid #d9dee8;display:block;background:#eee}.cmp figcaption{font-size:2.4vw;font-weight:900;text-align:center}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.7vw;margin-bottom:.8vw}.strip img{width:100%;height:8.6vw;object-fit:cover;border-radius:.8vw;display:block}
+#body small.credit{font-size:.95vw}
+#campus{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .7s;pointer-events:none;background:#cfeeff}
+#campus.on{opacity:1}
 #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2vw;background:#cfeeff;z-index:20;transition:opacity .6s}
 @media (max-aspect-ratio:1/1){
   #panel,#panel.center{left:4vw;right:4vw;width:auto;top:auto;bottom:14vw;transform:none;max-height:56vh;overflow:auto;padding:4vw}
@@ -93,6 +101,7 @@ body.shot *{transition:none!important;animation:none!important}
 </head>
 <body>
 <canvas id="gl"></canvas>
+<iframe id="campus" title="花蓮高商校園 3D" tabindex="-1"></iframe>
 <div id="brand"></div>
 <div id="panel" class="hide"><span id="tag"></span><h1 id="ttl"></h1><div id="body"></div></div>
 <div id="mic"><div class="m"><span>A</span><div><i id="mA"></i><u id="pA"></u></div></div><div class="m"><span>B</span><div><i id="mB"></i><u id="pB"></u></div></div><p id="micmsg">按 1 收 A 的聲音、按 2 收 B 的聲音（各 3 秒），M 關閉</p></div>
@@ -110,35 +119,45 @@ const SCHOOL = {
   depts:[['商業經營科','行銷・門市・創業'],['會計事務科','記帳・報稅・理財'],['國際貿易科','跨境電商・報關'],['多媒體設計科','繪圖・攝影・動畫'],
          ['應用英語科','商務英語・接待'],['應用日語科','日語・日本文化'],['資料處理科','程式・AI 實驗班']]
 };
+const chip=(...n)=>'<div class="chips">'+n.map(x=>'<span class="chip">'+x+'</span>').join('')+'</div>';
+const cmp=c=>'<div class="cmp"><figure><img src="'+c.a+'" alt="A"><figcaption>A</figcaption></figure><figure><img src="'+c.b+'" alt="B"><figcaption>B</figcaption></figure></div><small class="credit">'+c.credit+'</small>';
+const THINK='<p>心裡選一個，不用舉手。</p>';
+const TRADE='<p>東西要進台灣，得先<em>報關</em>、繳<em>關稅</em>；匯率一變，成本就跟著變。</p>';
+const DES3={h:'讓人<em>願意多付</em>，<br>是一種專業。', b:chip('多媒體設計科')+'<p style="font-size:1.6vw;margin-top:.8vw">電腦繪圖、攝影剪輯、文創設計。<br>教室裡有攝影棚和 Mac 設計教室。</p>'};
+const ENG={h:'花蓮的客人，<br>來自<em>全世界</em>。', b:'<p>外國客人看不懂菜單，十秒後就走了。</p><p>會說英文，就能把他留下來。</p>'+chip('應用英語科')+'<p style="font-size:1.6vw;margin-top:.8vw">商務英語、接待外國客人。有語言教室和 Podcast 錄音室。</p>'};
+const LANGBTN='<div class="opts"><div class="opt sel" data-lang="0">中文</div><div class="opt" data-lang="1">English</div><div class="opt" data-lang="2">日本語</div></div><p>點一下，聽聽看。</p>';
 const THEMES = {
   tea:{
     title:'一杯飲料裡的四堂課', brand:'一杯飲料裡的四堂課', hero:'cup', acc:'#1d4ed8', biz:'bands',
     label:{glyph:'茶',en:'OOLONG',sub:'TEA  ·  HUALIEN',color:'#1d4ed8',bg:'#ffffff'}, labelA:['超好喝!!!','買一送一','★新鮮現泡★','烏龍茶 紅茶 綠茶'],
-    bub:['茶','TEA','お茶'], aiHead:'🔔 現在推薦你', aiTag:'限時 30 分鐘', aiBtn:'立刻下單',
+    bub:['茶','TEA','お茶'], trade:['樹薯粉','THAILAND','已報關 ✓'], aiHead:'🔔 現在推薦你', aiTag:'限時 30 分鐘', aiBtn:'立刻下單',
     stops:[
       {tile:'hub', center:true, tag:'START', steps:[
         {h:'你手上這一杯，<br><em>裡面裝了什麼？</em>', b:'<p>不是問茶和冰塊。</p>'},
         {h:'這一杯裡，<br>其實裝了<em>四堂課</em>。', b:'<p>今天不介紹學校。<br>我們把一杯飲料拆開來看。</p>'}]},
       {tile:'biz', tag:'第一層　錢', acc:'#d97706', steps:[
-        {h:'一杯 <em>60 元</em>的手搖飲，<br>茶和料值多少錢？', b:'<div class="opts"><div class="opt">10 元</div><div class="opt">22 元</div><div class="opt">40 元</div></div><p>心裡選一個，不用舉手。</p>'},
-        {h:'答案：大約 <em>22 元</em>。', act:'cost', b:'<div class="bars"><div class="bar"><i style="background:#b45309" data-w="37"></i><span>茶、料、杯子　約 22 元</span></div><div class="bar"><i style="background:#0ea5e9" data-w="50"></i><span>房租、人事、水電、行銷　約 30 元</span></div><div class="bar"><i style="background:#16a34a" data-w="13"></i><span>老闆真正賺到　約 8 元</span></div></div><small>業界概估，各店不同。資料來源：財經媒體整理（毛利約 55–65%、淨利約 8–15%）。</small>'},
-        {h:'一杯只賺 8 元，<br>那<em>一天要賣幾杯</em>？', b:'<p>會算這一題的人，開店不會倒。</p><div class="chips"><span class="chip">商業經營科</span><span class="chip">會計事務科</span><span class="chip">國際貿易科</span></div><p style="font-size:1.6vw;margin-top:.8vw">行銷和開店、記帳和理財、把東西賣到國外。</p>'}]},
+        {h:'這一杯裡，有一樣東西<br><em>台灣幾乎不產</em>。', b:'<div class="opts"><div class="opt">茶葉</div><div class="opt">珍珠</div><div class="opt">冰塊</div></div>'+THINK},
+        {h:'答案：<em>珍珠</em>。', act:'trade', b:'<p>珍珠是樹薯粉做的，台灣用的樹薯粉大多從泰國進口。</p>'+TRADE+chip('國際貿易科')+'<small>依一般產業資料，實際比例逐年不同。</small>'},
+        {h:'一杯 <em>60 元</em>，<br>老闆真正賺多少？', b:'<div class="opts"><div class="opt">8 元</div><div class="opt">22 元</div><div class="opt">40 元</div></div>'+THINK},
+        {h:'答案：大約 <em>8 元</em>。', act:'cost', b:'<div class="bars"><div class="bar"><i style="background:#b45309" data-w="37"></i><span>茶、料、杯子　約 22 元</span></div><div class="bar"><i style="background:#0ea5e9" data-w="50"></i><span>房租、人事、水電、行銷　約 30 元</span></div><div class="bar"><i style="background:#16a34a" data-w="13"></i><span>真正賺到　約 8 元</span></div></div><p style="font-size:1.7vw">賺不賺錢，要算了才知道。</p>'+chip('會計事務科')+'<small>業界概估，各店不同。資料來源：財經媒體整理（毛利約 55–65%、淨利約 8–15%）。</small>'},
+        {h:'一杯只賺 8 元，<br>怎麼讓<em>更多人來買</em>？', act:'queue', b:'<p>第二杯半價、集點、限定口味、聯名。</p><p>讓人想買、願意排隊，這叫行銷。</p>'+chip('商業經營科')}]},
       {tile:'des', tag:'第二層　樣子', acc:'#e11d48', steps:[
-        {h:'同一種茶，<br>哪一杯你願意<em>多付 10 元</em>？', b:'<div class="opts"><div class="opt">左邊<b>A</b></div><div class="opt">右邊<b>B</b></div></div><p>心裡選一個。</p>'},
-        {h:'裡面的茶<em>一模一樣</em>。', act:'design', b:'<p>差別只有顏色、字體、留白。</p><p>你在路上一眼認得出某家店的藍白杯子，是因為有人把它設計成那樣。</p>'},
-        {h:'讓人<em>願意多付錢</em>，<br>是一種專業。', b:'<div class="chips"><span class="chip">多媒體設計科</span></div><p style="font-size:1.6vw;margin-top:.8vw">電腦繪圖、攝影剪輯、文創設計。<br>教室裡有攝影棚和 Mac 設計教室。</p>'}]},
+        {h:'哪一杯，你<em>一眼就認得</em><br>是哪家店？', full:true, b:cmp({a:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/QXFQ_bubble_tea_20230513_023013.jpg/500px-QXFQ_bubble_tea_20230513_023013.jpg',b:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Pearl_Milktea.jpg/500px-Pearl_Milktea.jpg',credit:'照片取自 Wikimedia Commons：Anas1712（CC BY 2.0）、Richy（CC BY-SA 3.0）'})},
+        {h:'認得出來，是因為<br><em>有人設計過</em>。', act:'design', b:'<p>顏色、字體、留白，都是決定。</p><p>同一種茶換個杯子，你願意付的錢就不一樣。</p>'},
+        DES3]},
       {tile:'lang', tag:'第三層　名字', acc:'#0d9488', steps:[
-        {h:'菜單上的英文和日文，<br>是寫給<em>誰</em>看的？', act:'lang0', b:'<div class="opts"><div class="opt sel" data-lang="0">中文</div><div class="opt" data-lang="1">English</div><div class="opt" data-lang="2">日本語</div></div><p>點一下，聽聽看。</p>'},
-        {h:'花蓮的客人，<br>來自<em>全世界</em>。', b:'<p>外國客人站在店門口看不懂菜單，十秒後就走了。</p><p>會多一種語言，就多一群客人。</p>'},
-        {h:'語言不是考試科目，<br>是<em>做生意的工具</em>。', b:'<div class="chips"><span class="chip">應用英語科</span><span class="chip">應用日語科</span></div><p style="font-size:1.6vw;margin-top:.8vw">商務英語、日語和日本文化。<br>有語言教室和 Podcast 錄音室。</p>'}]},
+        {h:'菜單上的英文和日文，<br>是寫給<em>誰</em>看的？', act:'lang0', b:LANGBTN},
+        ENG,
+        {h:'和<em>日本品牌聯名</em>，<br>誰去談？', act:'collab', b:'<p>台灣的手搖飲品牌，和日本選物店 BEAMS 推過聯名商品。</p><p>要談聯名，得有人懂日文，也懂日本人做事的方式。</p>'+chip('應用日語科')+'<small>聯名案例依媒體報導。</small>'}]},
       {tile:'ai', tag:'第四層　手機', acc:'#6d28d9', steps:[
         {h:'為什麼優惠券總在<br>你<em>想喝的時候</em>跳出來？', b:'<p>選一個天氣和時間，看手機推什麼。</p><div class="opts"><div class="opt sel" data-w="hot">☀️ 熱</div><div class="opt" data-w="cold">❄️ 冷</div><div class="opt" data-w="rain">🌧 雨</div></div><div class="opts"><div class="opt sel" data-t="noon">中午</div><div class="opt" data-t="after">放學</div><div class="opt" data-t="night">晚上</div></div><small>示範用的假想畫面，不是店家的實際系統。</small>', act:'ai'},
         {h:'它不是在猜，<br>是在<em>算</em>。', b:'<div class="rule" id="rule"></div><p>規則是人寫的叫程式；讓機器自己從資料找規則，叫 AI。</p>'},
         {h:'順便說：這個網頁，<br>是今天早上<em>和 AI 一起做的</em>。', b:'<div class="chips"><span class="chip">資料處理科</span><span class="chip g">AI 實驗班</span></div><p style="font-size:1.6vw;margin-top:.8vw">程式設計、AI 應用、物聯網。<br>有創客教室、3D 列印和雷雕機。</p>'}]},
       {tile:'school', center:true, tag:'一杯飲料・四堂課', steps:[
         {h:'錢、樣子、名字、手機。', b:'<p class="big">你剛剛看懂的四件事，</p><p>有人每天在教，而且就在花蓮。</p>', act:'school'},
-        {h:'', full:true, act:'sign', b:'<p>這四堂課，是這間學校每天的課表</p><p class="school">'+SCHOOL.name+'</p><div class="seven">'+SCHOOL.depts.map(d=>`<div>${d[0]}<b>${d[1]}</b></div>`).join('')+'<div style="background:var(--acc);color:#fff">7 科<b style="opacity:.9">選你想當的那種人</b></div></div><div class="qr"><img src="qr.png" alt="學校網站 QR"><span>想多看一點再掃。<br>不想掃也沒關係，<br>祝你會考順利。</span></div>'},
-        {h:'在這裡三年，<em>你會用到</em>', full:true, b:'<div class="seven hl"><div>🎬 藍幕攝影棚<b>Podcast 錄音室</b></div><div>🛠 創客 IoT 教室<b>3D 列印・雷雕機</b></div><div>💻 8 間電腦教室<b>Mac 設計教室</b></div><div>📱 每人一台 iPad<b>116 學年入學起</b></div><div>🤖 AI 實驗班<b>資料處理科</b></div><div>🏆 全國技藝競賽<b>簡報・程式・英文・會計</b></div><div>🎺 社團和校隊<b>管樂・國樂・原舞・儀隊・熱舞</b></div><div>✈ 國際交流<b>姊妹校・教育旅行</b></div></div><small>內容取自花蓮高商 115 學年度學校簡報。</small>'},
+        {h:'', act:'campus', pos:'top', b:'<p class="school">'+SCHOOL.name+'</p><p>這四堂課，是這間學校每天的課表</p>'},
+        {h:'<em>七個科</em>，選你想當的那種人', full:true, b:'<div class="seven">'+SCHOOL.depts.map(d=>`<div>${d[0]}<b>${d[1]}</b></div>`).join('')+'<div style="background:var(--acc);color:#fff">7 科<b style="opacity:.9">選你想當的那種人</b></div></div><div class="qr"><img src="qr.png" alt="學校網站 QR"><span>想多看一點再掃。<br>不想掃也沒關係，<br>祝你會考順利。</span></div>'},
+        {h:'在這裡三年，<em>你會用到</em>', full:true, b:'<div class="strip"><img src="img/p1.jpg" alt="攝影棚"><img src="img/p2.jpg" alt="門市實作"><img src="img/p3.jpg" alt="外師課程"><img src="img/p4.jpg" alt="資訊課程"></div><div class="seven hl"><div>🎬 藍幕攝影棚<b>Podcast 錄音室</b></div><div>🛠 創客 IoT 教室<b>3D 列印・雷雕機</b></div><div>💻 8 間電腦教室<b>Mac 設計教室</b></div><div>📱 每人一台 iPad<b>116 學年入學起</b></div><div>🤖 AI 實驗班<b>資料處理科</b></div><div>🏆 全國技藝競賽<b>簡報・程式・英文・會計</b></div><div>🎺 社團和校隊<b>管樂・國樂・原舞・儀隊・熱舞</b></div><div>✈ 國際交流<b>姊妹校・教育旅行</b></div></div><small>內容取自花蓮高商 115 學年度學校簡報。</small>'},
         {h:'🎁 最後，抽獎。', b:'<p>抽到的人不用上台、不用回答。</p><div class="opts c"><div class="opt" id="openLot" style="flex:0 1 20vw">開始抽</div></div>'}]}
     ],
     lang:[['烏龍|鮮奶茶','zh-TW','烏龍鮮奶茶'],['Oolong|Milk Tea','en-US','Oolong Milk Tea'],['烏龍|ミルクティー','ja-JP','ウーロンミルクティー']],
@@ -151,20 +170,25 @@ const THEMES = {
 THEMES.bakery={
   title:'一家店裡的四堂課', brand:'一家店裡的四堂課', hero:'bag', acc:'#9a3412', biz:'queue',
   label:{glyph:'頌',en:'CROISSANT',sub:'BAKERY  ·  HUALIEN',color:'#7c2d12',bg:'#f3e3c3'}, labelA:['超好吃!!!','買五送一','★現烤出爐★','可頌 蛋塔 司康'],
-  bub:['可頌','Croissant','クロワッサン'], aiHead:'🔔 麵包店通知', aiTag:'每天數量有限', aiBtn:'我要預訂',
+  bub:['可頌','Croissant','クロワッサン'], trade:['小麥','U.S.A.','已報關 ✓'], aiHead:'🔔 麵包店通知', aiTag:'每天數量有限', aiBtn:'我要預訂',
   stops:[
     {tile:'hub', center:true, tag:'START', steps:[
       {h:'花蓮有一家可頌店，<br><em>藏在巷子裡</em>。', b:'<p>車開不進去。店名就叫「找到了」。</p>'},
       {h:'一天只賣 <em>3.5 小時</em>，<br>還要排隊才買得到。', b:'<p>今天不介紹學校。<br>把這家店拆開，裡面有四堂課。</p><small>店家資訊依網路公開報導，實際以店家公告為準。</small>'}]},
     {tile:'biz', tag:'第一層　錢', acc:'#d97706', steps:[
-      {h:'生意這麼好，為什麼<br><em>不開久一點</em>？', b:'<div class="opts"><div class="opt" style="font-size:1.9vw">老闆想休息</div><div class="opt" style="font-size:1.9vw">做不出來</div><div class="opt" style="font-size:1.9vw">故意的</div></div><p>心裡選一個，不用舉手。</p>'},
-      {h:'賣完就收，<br>是<em>算過的</em>。', act:'queue', b:'<p>・不剩貨，就不用打折、不浪費</p><p>・每一個都是剛出爐的</p><p>・排隊的人，就是免費的廣告</p><small>這是一般的經營原理，不是店家本人的說法。</small>'},
-      {h:'賣多少、賣多久，<br>都是<em>算出來的</em>。', b:'<p>會算這一題的人，開店不會倒。</p><div class="chips"><span class="chip">商業經營科</span><span class="chip">會計事務科</span><span class="chip">國際貿易科</span></div><p style="font-size:1.6vw;margin-top:.8vw">行銷和開店、記帳和理財、把東西賣到國外。</p>'}]},
-    sub(tea.stops[2],[['同一種茶','同一個可頌'],['哪一杯','哪一袋'],['裡面的茶','裡面的可頌'],['藍白杯子','紙袋']]),
+      {h:'可頌的原料，哪一樣<br><em>台灣幾乎不產</em>？', b:'<div class="opts"><div class="opt">雞蛋</div><div class="opt">小麥</div><div class="opt">糖</div></div>'+THINK},
+      {h:'答案：<em>小麥</em>。', act:'trade', b:'<p>台灣幾乎不種小麥，做麵粉的小麥絕大多數靠進口。</p>'+TRADE+chip('國際貿易科')+'<small>依一般產業資料。</small>'},
+      {h:'一天只賣 3.5 小時，<br>這樣<em>賺得到錢</em>嗎？', b:'<div class="opts"><div class="opt" style="font-size:1.9vw">賺得到</div><div class="opt" style="font-size:1.9vw">賺不到</div><div class="opt" style="font-size:1.9vw">要算才知道</div></div>'+THINK},
+      {h:'<em>要算才知道</em>。', act:'money', b:'<p>・賣完就收，不剩貨、不用打折</p><p>・開得短，水電和人事也省</p><p>收入減掉成本，才是賺到的。</p>'+chip('會計事務科')+'<small>這是一般的經營原理，不是店家本人的說法。</small>'},
+      {h:'藏在巷子裡，為什麼<br>大家還是<em>找得到</em>？', act:'queue', b:'<p>限量、排隊、店名叫「找到了」，每一樣都讓人想拍照分享。</p><p>讓人想買、願意排隊，這叫行銷。</p>'+chip('商業經營科')}]},
+    {tile:'des', tag:'第二層　樣子', acc:'#e11d48', steps:[
+      {h:'同樣是可頌，<br>哪一張<em>比較想買</em>？', full:true, b:cmp({a:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Croissant-Petr_Kratochvil.jpg/500px-Croissant-Petr_Kratochvil.jpg',b:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Chocolate_Croissant_in_the_paper_bag.jpg/500px-Chocolate_Croissant_in_the_paper_bag.jpg',credit:'照片取自 Wikimedia Commons：Petr Kratochvil（公有領域）、KKPCW（CC BY-SA 4.0）'})},
+      {h:'差別不在可頌，<br>在<em>怎麼被看見</em>。', act:'design', b:'<p>紙袋、顏色、字體、拍照的角度，都是決定。</p><p>同一個可頌換個袋子，你願意付的錢就不一樣。</p>'},
+      DES3]},
     {tile:'lang', tag:'第三層　名字', acc:'#0d9488', steps:[
-      {h:'店名「小<em>売</em>所」，<br>中間那個字你認得嗎？', act:'lang0', b:'<div class="opts"><div class="opt sel" data-lang="0">中文</div><div class="opt" data-lang="1">English</div><div class="opt" data-lang="2">日本語</div></div><p>點一下，聽聽看。</p>'},
-      {h:'「売」是日文的<em>賣</em>。', b:'<p>「小売」在日文是零售的意思。</p><p>只換一個字，整家店就有了日本麵包店的感覺。</p>'},
-      tea.stops[3].steps[2]]},
+      {h:'店名「小<em>売</em>所」，<br>中間那個字你認得嗎？', act:'lang0', b:LANGBTN},
+      {h:'「売」是日文的<em>賣</em>。', act:'collab', b:'<p>「小売」是零售的意思。只換一個字，整家店就像日本的麵包店。</p><p>引進日本商品、和日本品牌談聯名，都得有人懂日文。</p>'+chip('應用日語科')},
+      ENG]},
     {tile:'ai', tag:'第四層　手機', acc:'#6d28d9', steps:[
       {h:'還沒出門，怎麼知道<br><em>今天還有沒有</em>？', b:'<p>選一個天氣和時間，看手機收到什麼。</p><div class="opts"><div class="opt sel" data-w="hot">☀️ 晴</div><div class="opt" data-w="cold">❄️ 冷</div><div class="opt" data-w="rain">🌧 雨</div></div><div class="opts"><div class="opt sel" data-t="noon">中午</div><div class="opt" data-t="after">放學</div><div class="opt" data-t="night">晚上</div></div><small>示範用的假想畫面，不是店家的實際系統。</small>', act:'ai'},
       tea.stops[4].steps[1], tea.stops[4].steps[2]]},
@@ -288,9 +312,16 @@ const P={};
 P.hero=put('hub',makeItem({s:2.1}),0,0);
 for(let i=0;i<7;i++){const a=i/7*6.28+.4; const o=tree(1.1+rnd()*.6); put('hub',o,Math.cos(a)*3.9,Math.sin(a)*3.9)}
 // 商業
-if(T.biz==='bands'){P.cost=put('biz',makeCup({paper:false,s:1.5}),-.6,.6); addBands(P.cost,[[.37,0xb45309],[.5,0x0ea5e9],[.13,0x16a34a]]); P.cost.children[3].visible=false;
-  put('biz',coins(9),2.3,1.4); put('biz',coins(5),3,.5); put('biz',coins(13),1.6,-.6)}
-else{P.cost=put('biz',makeItem({s:1.5}),-1.4,.2); P.queue=[]; for(let i=0;i<12;i++){const o=person(); put('biz',o,.4+(i%6)*.58,i<6?.9:1.75); o.scale.setScalar(.001); P.queue.push(o)}}
+if(T.biz==='bands'){P.cost=put('biz',makeCup({paper:false,s:1.5}),-1.3,0); addBands(P.cost,[[.37,0xb45309],[.5,0x0ea5e9],[.13,0x16a34a]]); P.cost.children[3].visible=false}
+else P.cost=put('biz',makeItem({s:1.5}),-1.3,0);
+P.coins=[put('biz',coins(9),2.3,-1.5),put('biz',coins(5),3.1,-.8),put('biz',coins(13),1.4,-2.1)]; if(T.biz!=='bands')P.coins.forEach(c=>c.scale.setScalar(.001));
+P.queue=[]; for(let i=0;i<12;i++){const o=person(); put('biz',o,-2.1+(i%6)*.8,i<6?2:2.8); o.scale.setScalar(.001); P.queue.push(o)}
+{const crate=new THREE.Group(); const crT=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#b7791f';x.fillRect(0,0,w,h);x.strokeStyle='#7c4a12';x.lineWidth=14;x.strokeRect(7,7,w-14,h-14);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='900 60px '+FONT;x.fillText(T.trade[0],w/2,96);x.font='900 38px '+FONT;x.fillText(T.trade[1],w/2,172)});
+  crate.add(mesh(new THREE.BoxGeometry(1.3,1.3,1.3),new THREE.MeshStandardMaterial({map:crT,roughness:.8}),0,.65,0));
+  const chute=new THREE.Group(); chute.add(mesh(new THREE.SphereGeometry(1.5,10,6,0,6.283,0,1.57),M(0xef4444,{side:THREE.DoubleSide}),0,3.1,0));
+  [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>{const l=mesh(new THREE.CylinderGeometry(.02,.02,2.3,4),M(0xffffff),a*.62,2.25,b*.62); l.rotation.z=a*.42; l.rotation.x=-b*.42; chute.add(l)}); crate.add(chute);
+  P.crate=put('biz',crate,1.5,.3); P.crate.position.y+=30; P.crate.visible=false; P.chute=chute;
+  P.stamp=sign(T.trade[2],'#dc2626','#fff',.9); put('biz',P.stamp,1.5,.3); P.stamp.position.y+=2.6; P.stamp.visible=false}
 [1.2,2,2.9,3.9].forEach((h,i)=>put('biz',mesh(new THREE.BoxGeometry(.6,h,.6),M([0xfb923c,0xf97316,0xea580c,0xc2410c][i]),0,h/2,0),-3.3+i*.75,-1.8));
 // 設計
 P.dA=put('des',makeItem({label:'A',s:1.35}),-1.5,.8); P.dA.children[0].material.color.set(0xfde047); if(T.hero==='cup')P.dA.children[1].material.color.set(0xef4444); P.dB=put('des',makeItem({label:'B',s:1.35}),1.5,.8);
@@ -299,6 +330,7 @@ pencil.rotation.z=.35; put('des',pencil,3.2,-1.6);
 [0xef4444,0xf59e0b,0x10b981,0x3b82f6,0x8b5cf6].forEach((c,i)=>put('des',mesh(new THREE.BoxGeometry(.7,.25+i*.12,.7),M(c),0,.15+i*.06,0),-3.4+i*.8,-2.2));
 // 語言
 P.lang=put('lang',makeItem({s:1.6}),0,.6); P.lang.userData.setLabel(LABELS.lang(0));
+P.collab=sign('台灣 × 日本','#e11d48','#fff',1.17); put('lang',P.collab,0,.6); P.collab.position.y+=5.7; P.collab.visible=false;
 P.bub=[[T.bub[0],'#0d9488',-3.3,2.4],[T.bub[1],'#1d4ed8',3.3,3],[T.bub[2],'#e11d48',3,4.6]].map(([t,c,x,y])=>{const s=sign(t,c,'#fff',.8); put('lang',s,x,-1); s.position.y+=y; s.userData.y=s.position.y; return s});
 // AI
 const phone=new THREE.Group(); phone.add(mesh(new THREE.BoxGeometry(2.3,4.1,.22),new THREE.MeshStandardMaterial({color:0x111827,roughness:.3}),0,2.25,0));
@@ -332,6 +364,16 @@ const CN=260, cPos=new Float32Array(CN*3), cCol=new Float32Array(CN*3), cV=[]; {
   for(let i=0;i<CN;i++){cPos[i*3]=sp.x-9+rnd()*18; cPos[i*3+1]=3+rnd()*18; cPos[i*3+2]=sp.z-7+rnd()*16; const c=pal[i%pal.length]; cCol.set([c.r,c.g,c.b],i*3); cV.push(1.5+rnd()*2.5)}}
 const cGeo=new THREE.BufferGeometry(); cGeo.setAttribute('position',new THREE.BufferAttribute(cPos,3)); cGeo.setAttribute('color',new THREE.BufferAttribute(cCol,3));
 const conf=new THREE.Points(cGeo,new THREE.PointsMaterial({size:.42,vertexColors:true})); conf.visible=false; conf.frustumCulled=false; scene.add(conf);
+const walkers=[]; tiles.filter(g=>g.userData.role==='deco'||g.userData.role==='park').forEach((g,i)=>{ if(i%2&&g.userData.role!=='park')return; for(let k=0;k<2;k++){const o=person(); o.scale.setScalar(.85); g.add(o); o.userData={r:1.2+rnd()*2.4,a:rnd()*6.28,v:(.25+rnd()*.35)*(rnd()<.5?-1:1),h:g.userData.h}; walkers.push(o)}});
+const boats=[]; for(let i=0;i<4;i++){const b=new THREE.Group(); b.add(mesh(new THREE.BoxGeometry(2.6,.55,1),M([0xef4444,0x1d4ed8,0xf59e0b,0x10b981][i]),0,.1,0)); b.add(mesh(new THREE.CylinderGeometry(.05,.05,2.6,6),M(0x7c4a12),0,1.5,0));
+  const sail=mesh(new THREE.ConeGeometry(1.1,2.1,3),M(0xffffff),.1,1.75,0); sail.scale.z=.12; b.add(sail); b.userData={r:27+i*3.4,a:i*1.7,v:(.05+i*.012)*(i%2?-1:1)}; scene.add(b); boats.push(b)}
+tiles.forEach(g=>{ if(g.userData.role==='school')return; const f=new THREE.Mesh(new THREE.CylinderGeometry(R*1.06,R*1.06,.05,6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5})); f.position.set(g.position.x,-.92,g.position.z); scene.add(f)});
+let heroDrop=0, shake=0, splashed=false; const drops=[];
+function splash(){const g=byKey.hub,h=g.userData.h; shake=.9;
+  for(let i=0;i<40;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.14+rnd()*.16,0),M(i%2?0xffffff:0x8fd3ff)); m.position.set(0,h+.4,0); const a=rnd()*6.28,sp=3+rnd()*6; m.userData.v=new THREE.Vector3(Math.cos(a)*sp,7+rnd()*8,Math.sin(a)*sp); g.add(m); drops.push(m)}
+  const ring=new THREE.Mesh(new THREE.RingGeometry(1.1,1.5,48),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,side:THREE.DoubleSide})); ring.rotation.x=-Math.PI/2; ring.position.y=h+.06; g.add(ring);
+  tween(1,e=>{ring.scale.setScalar(1+e*3.2); ring.material.opacity=1-e});
+  tween(.7,e=>{const q=Math.sin(e*Math.PI)*(1-e)*.5; P.hero.scale.set(2.1*(1+q),2.1*(1-q),2.1*(1+q))})}
 /* ───────── 動畫與鏡頭 ───────── */
 const anims=[]; const tween=(dur,fn,delay=0,ease=e=>1-Math.pow(1-e,3))=>anims.push({t:-delay,dur,fn,ease});
 const elastic=e=>e===0||e===1?e:Math.pow(2,-10*e)*Math.sin((e*10-.75)*2.094)+1;
@@ -346,6 +388,15 @@ function rise(){tiles.forEach(g=>{const u=g.userData; if(u.hold)return; tween(1.
 
 const ACT={
   cost(){P.cost.userData.bands.forEach((m,i)=>tween(1.2,e=>{m.material.color.lerpColors(m.userData.from,m.userData.to,e); m.position.y=m.userData.y+e*i*.09},i*.35))},
+  trade(){const c=P.crate,y0=byKey.biz.userData.h; c.visible=true; tween(2.2,e=>{c.position.y=y0+30*(1-e); c.rotation.y=Math.sin(e*7)*.35*(1-e)},0,e=>1-Math.pow(1-e,2));
+    tween(.5,e=>{P.chute.scale.set(1,Math.max(.001,1-e),1); if(e>=1){P.chute.visible=false; P.stamp.visible=true}},2.2)},
+  money(){P.coins.forEach((c,i)=>tween(.7,e=>c.scale.setScalar(Math.max(.001,e)),i*.22,elastic))},
+  collab(){setLang(2,false); P.bub.forEach(b=>b.visible=false); P.collab.visible=true; tween(.7,e=>P.collab.scale.set(4.2*e,1.31*e,1),0,elastic)},
+  campus(){P.sSign.visible=true; conf.visible=true; tween(.8,e=>P.sSign.scale.set(4.68*e,1.4625*e,1),0,elastic);
+    const f=$('#campus'); f.onload=()=>{let d=null; try{d=f.contentDocument; const st=d.createElement('style'); st.textContent='header,.bar,.pin,.it-title,.it-map,.it-foot,#hint,#info,#peg,#walkUI,#toast,#load{display:none!important}'; d.head.appendChild(st)}catch(e){}
+      const t0=performance.now(), poll=()=>{let ok=instant; try{const iv=d.getElementById('intro'); ok=ok||!iv||iv.classList.contains('clear')||iv.classList.contains('fade')||!d.documentElement.classList.contains('introOn')}catch(e){ok=true}
+        if(ok||performance.now()-t0>16000)setTimeout(()=>{campusReady=true; campusShow()},instant?0:350); else setTimeout(poll,100)}; poll()};
+    f.src='../campus3d/index.html?intro='+(instant?0:1)},
   queue(){P.queue.forEach((o,i)=>tween(.7,e=>o.scale.setScalar(Math.max(.001,e)),i*.14,elastic))},
   design(){tween(.9,e=>{P.dB.position.y=byKey.des.userData.h+Math.sin(e*Math.PI)*1.2; P.dB.rotation.y=e*6.283},0); tween(.6,e=>{P.dA.scale.setScalar(1.35-.25*e)})},
   lang0(){setLang(0,false)},
@@ -370,17 +421,18 @@ function drawPhone(){const [drink,why]=T.ai[ai.w][ai.t]; const {x,c}=scrT.userDa
   ai.rule='如果　'+why.split('→')[0].trim().replace(' + ','　而且　')+'\n就推　'+drink+'\n\n（'+why.split('→')[1].trim()+'）'; const r=$('#rule'); if(r)r.textContent=ai.rule}
 
 /* ───────── 流程 ───────── */
+let campusReady=false; const campusShow=()=>{const f=cur>=0&&flat[cur]; $('#campus').classList.toggle('on',!!(campusReady&&f&&f.s.tile==='school'&&f.ki>=1))};
 const flat=[]; T.stops.forEach((s,si)=>s.steps.forEach((st,ki)=>flat.push({s,si,st,ki})));
 let cur=-1; const done=new Set();
 const panel=$('#panel'), dots=$('#dots'); T.stops.forEach((s,i)=>{const d=document.createElement('i'); d.onclick=e=>{e.stopPropagation(); go(flat.findIndex(f=>f.si===i))}; dots.appendChild(d)});
 function go(n){ if(n<0||n>=flat.length)return; const first=cur<0, prevStop=cur>=0?flat[cur].si:-1; cur=n; const {s,si,st}=flat[n];
-  const swap=()=>{document.documentElement.style.setProperty('--acc',s.acc||T.acc); panel.classList.toggle('center',!!s.center); panel.classList.toggle('low',!!(s.center&&!st.full));
+  const swap=()=>{ if(cur!==n)return; document.documentElement.style.setProperty('--acc',s.acc||T.acc); panel.classList.toggle('center',!!s.center); panel.classList.toggle('low',!!(s.center&&!st.full&&st.pos!=='top')); panel.classList.toggle('topbar',st.pos==='top');
     $('#tag').textContent=s.tag; $('#ttl').innerHTML=st.h; $('#ttl').style.display=st.h?'':'none'; $('#body').innerHTML=st.b||''; panel.classList.remove('hide');
     requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w*.55+'%'));
     if(st.act&&!done.has(st.act+si)){done.add(st.act+si); ACT[st.act]()} else if(st.act==='ai')drawPhone(); else if(st.act==='lang0')setLang(0,false);
     const r=$('#rule'); if(r)r.textContent=ai.rule||''; wire()};
-  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===si));
-  if(si!==prevStop&&!instant){view(s.tile,s.center); panel.classList.add('hide'); setTimeout(swap,first?2600:900)} else {view(s.tile,s.center); swap()}
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===si)); campusShow(); if(st.act!=='collab'&&P.collab.visible){P.collab.visible=false; P.bub.forEach(b=>b.visible=true)} else if(st.act==='collab'&&done.has('collab'+si)){P.collab.visible=true; P.bub.forEach(b=>b.visible=false)}
+  if(si!==prevStop&&!instant){view(s.tile,s.center); panel.classList.add('hide'); setTimeout(swap,first?3700:900)} else {view(s.tile,s.center); swap()}
   $('#next').textContent=n===flat.length-1?'完':'下一步 →'}
 function wire(){
   document.querySelectorAll('[data-lang]').forEach(o=>o.onclick=e=>{e.stopPropagation(); setLang(+o.dataset.lang)});
@@ -425,21 +477,26 @@ const clock=new THREE.Clock(); let tt=0;
 function sim(dt){tt+=dt;
   for(let i=anims.length-1;i>=0;i--){const a=anims[i]; a.t+=dt; if(a.t<0)continue; const e=Math.min(1,a.t/a.dur); a.fn(a.ease(e)); if(e>=1)anims.splice(i,1)}
   const k=1-Math.pow(.02,dt); camP.lerp(goP,k*.75); camT.lerp(goT,k*.75);
-  cam.position.set(camP.x+Math.sin(tt*.25)*.5,camP.y+Math.sin(tt*.33)*.25,camP.z+Math.cos(tt*.25)*.5); cam.lookAt(camT);
+  cam.position.set(camP.x+Math.sin(tt*.25)*.5+(Math.random()-.5)*shake,camP.y+Math.sin(tt*.33)*.25+(Math.random()-.5)*shake,camP.z+Math.cos(tt*.25)*.5); cam.lookAt(camT);
   const pa=seaG.attributes.position.array; for(let i=0;i<pa.length;i+=3)pa[i+1]=Math.sin(seaBase[i]*.22+tt*1.1)*.22+Math.cos(seaBase[i+2]*.2+tt*.9)*.22-1.2; seaG.attributes.position.needsUpdate=true; seaG.computeVertexNormals();
   clouds.forEach(c=>{c.position.x+=c.userData.v*dt; if(c.position.x>60)c.position.x=-60});
-  P.hero.rotation.y=Math.sin(tt*.5)*.35; P.hero.position.y=byKey.hub.userData.h+.25+Math.sin(tt*1.3)*.15;
+  P.hero.rotation.y=Math.sin(tt*.5)*.35; P.hero.position.y=byKey.hub.userData.h+.25+Math.sin(tt*1.3)*.15+heroDrop;
+  walkers.forEach(o=>{const u=o.userData; u.a+=u.v*dt; o.position.set(Math.cos(u.a)*u.r,u.h+Math.abs(Math.sin(tt*7+u.r*3))*.09,Math.sin(u.a)*u.r); o.rotation.y=-u.a+(u.v>0?0:Math.PI)});
+  boats.forEach((b,i)=>{const u=b.userData; u.a+=u.v*dt; b.position.set(Math.cos(u.a)*u.r,-1+Math.sin(tt*1.2+i)*.12,Math.sin(u.a)*u.r); b.rotation.y=-u.a+(u.v>0?-1.57:1.57); b.rotation.z=Math.sin(tt*1.5+i)*.08});
+  for(let i=drops.length-1;i>=0;i--){const d=drops[i]; d.userData.v.y-=22*dt; d.position.addScaledVector(d.userData.v,dt); if(d.position.y<byKey.hub.userData.h-.5){d.parent.remove(d); drops.splice(i,1)}}
+  shake*=Math.pow(.02,dt);
   P.bub.forEach((b,i)=>b.position.y=b.userData.y+Math.sin(tt*1.4+i*2)*.2); P.bits.forEach(c=>{c.rotation.x+=dt;c.rotation.y+=dt*1.3;c.position.y+=Math.sin(tt*1.5+c.userData.f)*.004});
   if(conf.visible){for(let i=0;i<CN;i++){cPos[i*3+1]-=cV[i]*dt; cPos[i*3]+=Math.sin(tt*2+i)*dt*.6; if(cPos[i*3+1]<1)cPos[i*3+1]=21} cGeo.attributes.position.needsUpdate=true}
   P.ant.material.emissiveIntensity=1.5+Math.sin(tt*5)*1.2; P.flag.rotation.y=Math.sin(tt*3)*.25;
 }
-function loop(){sim(Math.min(clock.getDelta(),.05)); micTick(); renderer.render(scene,cam); requestAnimationFrame(loop)}
+function loop(){sim(Math.min(clock.getDelta(),.05)); micTick(); if(!$('#campus').classList.contains('on'))renderer.render(scene,cam); requestAnimationFrame(loop)}
 const SHOT=new URLSearchParams(location.search).get('s'); let instant=false;
 const start=()=>{$('#load').remove();
   if(SHOT!==null){ // 擷取畫面模式：不等動畫，直接算到定格
     const S=Math.max(0,Math.min(flat.length-1,parseInt(SHOT)||0)); document.body.classList.add('shot'); instant=true; rise();
     for(let i=flat.findIndex(f=>f.si===flat[S].si);i<=S;i++)go(i);
     for(let k=0;k<600;k++)sim(.05); loop(); return}
+  heroDrop=45; tween(.9,e=>{heroDrop=45*(1-e); if(e>=1&&!splashed){splashed=true; splash()}},2.2,e=>e*e);
   rise(); loop(); go(0)};
 (document.fonts?.ready||Promise.resolve()).then(()=>{ // 字型載入後重畫貼圖
   P.hero.userData.setLabel(LABELS.main); P.dA.userData.setLabel(LABELS.A); P.dB.userData.setLabel(LABELS.B); P.lang.userData.setLabel(LABELS.lang(0)); start()});
