@@ -170,7 +170,7 @@ function intro(){
   const title=[...'一顆碳的去向'].map((ch,i)=>`<span style="--i:${i}">${ch}</span>`).join('');
   const path=['岩石圈','水圈','生物圈','大氣圈'].map((s,i)=>(i?`<em style="--i:${i}"></em>`:'')+`<span style="--i:${i}">${s}</span>`).join('');
   const c=cover(`<canvas class="fx-dust" width="1600" height="900"></canvas><div class="fx-atom"><b>C</b></div><canvas class="fx-dust fx-orb" width="1600" height="900"></canvas>`
-    +`<div class="fx-eye">地理　永續環境與人類的挑戰</div><h1 class="fx-title">${title}</h1><div class="fx-path">${path}</div>`
+    +`<div class="fx-eye">對應地理課本第三章　永續環境與人類的挑戰</div><h1 class="fx-title">${title}</h1><div class="fx-path">${path}</div>`
     +`<div class="fx-cta">點一下畫面開始</div><div class="fx-note">內含音效，側欄最下面的「音效」按鈕可以關閉</div>`,'fx-intro');
   const d=dust(c.querySelector('.fx-dust'),c.querySelector('.fx-orb'));cov=c;
   dismiss=()=>{if(!cov)return;cov=null;armed=true;sfx('intro');d.boost();c.classList.add('fx-bye');
