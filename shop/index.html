@@ -44,6 +44,9 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:.7vw;margin-top:1vw}
 .chip{font-size:1.55vw;padding:.45vw 1.1vw;border-radius:.8vw;background:var(--acc);color:#fff;font-weight:900}
 .chip.g{background:#eef2f9;color:var(--ink)}
+.chip.qm{background:#fff;color:var(--acc);outline:.2vw dashed var(--acc);outline-offset:-.2vw}
+#body:not(.ask) .qm{display:none}#body.ask .a{display:none!important}
+#body.rvl .a{animation:pop .5s}
 .rule{font-family:Consolas,monospace;font-size:1.45vw;background:#0f172a;color:#a7f3d0;padding:1vw 1.2vw;border-radius:.8vw;margin:.8vw 0;line-height:1.6;white-space:pre-wrap;font-weight:700}
 .big{font-size:5vw;font-weight:900;line-height:1.2}
 .school{font-size:4.6vw;font-weight:900;color:var(--acc);margin:.6vw 0}
@@ -168,12 +171,14 @@ const SCHOOL = {
   depts:[['商業經營科','行銷・門市・創業'],['會計事務科','記帳・報稅・理財'],['國際貿易科','跨境電商・報關'],['多媒體設計科','繪圖・攝影・動畫'],
          ['應用英語科','商務英語・接待'],['應用日語科','日語・日本文化'],['資料處理科','程式・AI 實驗班']]
 };
-const chip=(...n)=>'<div class="chips">'+n.map(x=>'<span class="chip">'+x+'</span>').join('')+'</div>';
+/* 科別先蓋住（.qm 問號牌），再按一次才揭曉（.a）：方便現場有獎徵答 */
+const QM='<span class="chip qm">？ 這是哪一科在教的</span>';
+const chip=(...n)=>'<div class="chips">'+QM+n.map(x=>'<span class="chip a">'+x+'</span>').join('')+'</div>';
 const cmp=c=>'<div class="cmp"><figure><img src="'+c.a+'" alt="A"><figcaption>A</figcaption></figure><figure><img src="'+c.b+'" alt="B"><figcaption>B</figcaption></figure></div><small class="credit">'+c.credit+'</small>';
 const THINK='<p>心裡選一個，不用舉手。</p>';
 const TRADE='<p>東西要進台灣，得先<em>報關</em>、繳<em>關稅</em>；匯率一變，成本就跟著變。</p>';
-const DES3={h:'讓人<em>願意多付</em>，<br>是一種專業。', b:chip('多媒體設計科')+'<p style="font-size:1.6vw;margin-top:.8vw">電腦繪圖、攝影剪輯、文創設計。<br>教室裡有攝影棚和 Mac 設計教室。</p>'};
-const ENG={h:'花蓮的客人，<br>來自<em>全世界</em>。', b:'<p>外國客人看不懂菜單，十秒後就走了。</p><p>會說英文，就能把他留下來。</p>'+chip('應用英語科')+'<p style="font-size:1.6vw;margin-top:.8vw">商務英語、接待外國客人。有語言教室和 Podcast 錄音室。</p>'};
+const DES3={h:'讓人<em>願意多付</em>，<br>是一種專業。', b:chip('多媒體設計科')+'<p class="a" style="font-size:1.6vw;margin-top:.8vw">電腦繪圖、攝影剪輯、文創設計。<br>教室裡有攝影棚和 Mac 設計教室。</p>'};
+const ENG={h:'花蓮的客人，<br>來自<em>全世界</em>。', b:'<p>外國客人看不懂菜單，十秒後就走了。</p><p>會說英文，就能把他留下來。</p>'+chip('應用英語科')+'<p class="a" style="font-size:1.6vw;margin-top:.8vw">商務英語、接待外國客人。有語言教室和 Podcast 錄音室。</p>'};
 const LANGBTN='<div class="opts"><div class="opt sel" data-lang="0">中文</div><div class="opt" data-lang="1">English</div><div class="opt" data-lang="2">日本語</div></div><p>點一下，聽聽看。</p>';
 const THEMES = {
   tea:{
@@ -201,7 +206,7 @@ const THEMES = {
       {tile:'ai', tag:'第四層　手機', acc:'#6d28d9', steps:[
         {h:'為什麼優惠券總在<br>你<em>想喝的時候</em>跳出來？', b:'<p>選一個天氣和時間，看手機推什麼。</p><div class="opts"><div class="opt sel" data-w="hot">☀️ 熱</div><div class="opt" data-w="cold">❄️ 冷</div><div class="opt" data-w="rain">🌧 雨</div></div><div class="opts"><div class="opt sel" data-t="noon">中午</div><div class="opt" data-t="after">放學</div><div class="opt" data-t="night">晚上</div></div><small>示範用的假想畫面，不是店家的實際系統。</small>', act:'ai'},
         {h:'它不是在猜，<br>是在<em>算</em>。', b:'<div class="rule" id="rule"></div><p>規則是人寫的叫程式；讓機器自己從資料找規則，叫 AI。</p>'},
-        {h:'順便說：這個網頁，<br>是今天早上<em>和 AI 一起做的</em>。', b:'<div class="chips"><span class="chip">資料處理科</span><span class="chip g">AI 實驗班</span></div><p style="font-size:1.6vw;margin-top:.8vw">程式設計、AI 應用、物聯網。<br>有創客教室、3D 列印和雷雕機。</p>'}]},
+        {h:'順便說：這個網頁，<br>是今天早上<em>和 AI 一起做的</em>。', b:'<div class="chips">'+QM+'<span class="chip a">資料處理科</span><span class="chip g a">AI 實驗班</span></div><p class="a" style="font-size:1.6vw;margin-top:.8vw">程式設計、AI 應用、物聯網。<br>有創客教室、3D 列印和雷雕機。</p>'}]},
       {tile:'school', center:true, tag:'一杯飲料・四堂課', steps:[
         {h:'錢、樣子、名字、手機。', b:'<p class="big">你剛剛看懂的四件事，</p><p>有人每天在教，而且就在花蓮。</p>', act:'school'},
         {h:'', act:'sign', b:'<p>這四堂課，是這間學校每天的課表</p><p class="school">'+SCHOOL.name+'</p>'},
@@ -530,10 +535,13 @@ function go(n){ if(IN.wait){introPlay(); n=0} if(n<0||n>=flat.length)return; con
     $('#tag').textContent=s.tag; $('#ttl').innerHTML=st.h; $('#ttl').style.display=st.h?'':'none'; $('#body').innerHTML=st.b||''; panel.classList.toggle('hide',!!st.nopanel);
     requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w*.55+'%'));
     if(st.act&&!done.has(st.act+si)){done.add(st.act+si); ACT[st.act](); if(!instant&&SFX[st.act])SFX[st.act]()} else if(st.act==='ai')drawPhone(); else if(st.act==='lang0')setLang(0,false);
-    const r=$('#rule'); if(r)r.textContent=ai.rule||''; wire(); fit()};
+    const r=$('#rule'); if(r)r.textContent=ai.rule||''; const bd=$('#body'); bd.classList.remove('rvl'); bd.classList.toggle('ask',!instant&&!seen.has(n)&&!!bd.querySelector('.a')); label(); wire(); fit()};
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===si)); campusShow(); if(st.act!=='collab'&&P.collab.visible){P.collab.visible=false; P.bub.forEach(b=>b.visible=true)} else if(st.act==='collab'&&done.has('collab'+si)){P.collab.visible=true; P.bub.forEach(b=>b.visible=false)}
   if(si!==prevStop&&!instant){view(s.tile,s.center); panel.classList.add('hide'); first?at(7,swap):setTimeout(swap,900)} else {view(s.tile,s.center); swap()}
-  $('#next').textContent=n===flat.length-1?'完':'下一步 →'}
+  label()}
+const seen=new Set(), asking=()=>$('#body').classList.contains('ask')&&!panel.classList.contains('hide');
+function label(){$('#next').textContent=asking()?'揭曉科別 →':cur===flat.length-1?'完':'下一步 →'}
+function reveal(){seen.add(cur); const bd=$('#body'); bd.classList.remove('ask'); bd.classList.add('rvl'); mar(SC[4],0,.08); mar(SC[7],.1,.09,.5); label(); fit()}
 function wire(){
   document.querySelectorAll('[data-lang]').forEach(o=>o.onclick=e=>{e.stopPropagation(); audio(); blip(); setLang(+o.dataset.lang)});
   document.querySelectorAll('[data-w],.opt[data-t]').forEach(o=>o.onclick=e=>{e.stopPropagation(); const k=o.dataset.w?'w':'t'; ai[k]=o.dataset[k];
@@ -545,7 +553,7 @@ function wire(){
 }
 function fit(){panel.style.zoom=1; if(innerWidth<innerHeight)return; const max=innerHeight*.9, h=panel.offsetHeight; if(h>max)panel.style.zoom=(max/h).toFixed(3)}
 addEventListener('resize',fit);
-const next=()=>{audio(); go(cur+1)}, prev=()=>{audio(); go(cur-1)};
+const next=()=>{audio(); asking()?reveal():go(cur+1)}, prev=()=>{audio(); go(cur-1)};
 $('#next').onclick=e=>{e.stopPropagation();next()}; $('#prev').onclick=e=>{e.stopPropagation();prev()};
 addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT')return; const k=e.key;
   if($('#lot').classList.contains('on')){ if(k==='Escape'||k==='l'||k==='L')lot(false); else if(k===' '||k==='Enter'){e.preventDefault();draw()} return}
