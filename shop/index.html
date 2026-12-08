@@ -13,7 +13,7 @@
 html,body{position:fixed;inset:0;overflow:hidden;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:700;color:var(--ink);
   background:linear-gradient(#8fd3ff 0%,#cfeeff 45%,#fff3d6 100%);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
-#panel{position:absolute;left:3vw;top:50%;transform:translateY(-50%);width:41vw;max-height:88vh;padding:2.2vw 2.4vw;border-radius:1.6vw;
+#panel{position:absolute;left:3vw;top:50%;transform:translateY(-50%);width:41vw;padding:2.2vw 2.4vw;border-radius:1.6vw;
   background:rgba(255,253,247,.93);box-shadow:0 1.2vw 4vw rgba(20,33,61,.28);backdrop-filter:blur(8px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.2,1);border-top:.6vw solid var(--acc)}
 #panel.hide{opacity:0;transform:translate(-6vw,-50%);pointer-events:none}
 #panel.center{left:50%;transform:translate(-50%,-50%);width:62vw;text-align:center}
@@ -50,7 +50,7 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .seven{display:grid;grid-template-columns:repeat(4,1fr);gap:.7vw;margin:1.2vw 0}
 .seven div{font-size:1.5vw;padding:.7vw .3vw;border-radius:.8vw;background:#eef2f9;font-weight:900}
 .seven div b{display:block;font-size:1.05vw;font-weight:700;opacity:.65}
-.seven.hl div{font-size:1.6vw;padding:1.1vw .4vw;text-align:center}.seven.hl div b{font-size:1.15vw;margin-top:.2vw}
+.seven.hl div{font-size:1.5vw;padding:.9vw .3vw;text-align:center;white-space:nowrap;overflow:hidden}.seven.hl div b{font-size:1.05vw;margin-top:.2vw;white-space:nowrap}
 .qr{display:flex;align-items:center;justify-content:center;gap:1.5vw;margin-top:1vw;font-size:1.5vw}
 .qr img{width:9vw;height:9vw;border-radius:.6vw;background:#fff;padding:.4vw}
 #hud{position:absolute;right:2vw;bottom:1.6vw;display:flex;gap:.6vw;align-items:center}
@@ -82,7 +82,7 @@ canvas#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 body.shot #hud{display:none}
 body.shot *{transition:none!important;animation:none!important}
 .cmp{display:flex;gap:2vw;justify-content:center;margin:1vw 0 .4vw}.cmp figure{flex:1;max-width:21vw}.cmp img{width:100%;height:17vw;object-fit:cover;border-radius:1.2vw;border:.35vw solid #d9dee8;display:block;background:#eee}.cmp figcaption{font-size:2.4vw;font-weight:900;text-align:center}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.7vw;margin-bottom:.8vw}.strip img{width:100%;height:8.6vw;object-fit:cover;border-radius:.8vw;display:block}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.7vw;margin-bottom:.8vw}.strip img{width:100%;height:7.6vw;object-fit:cover;border-radius:.8vw;display:block}
 #body small.credit{font-size:.95vw}
 #campus{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .7s;pointer-events:none;background:#cfeeff}
 #campus.on{opacity:1}
@@ -155,10 +155,10 @@ const THEMES = {
         {h:'順便說：這個網頁，<br>是今天早上<em>和 AI 一起做的</em>。', b:'<div class="chips"><span class="chip">資料處理科</span><span class="chip g">AI 實驗班</span></div><p style="font-size:1.6vw;margin-top:.8vw">程式設計、AI 應用、物聯網。<br>有創客教室、3D 列印和雷雕機。</p>'}]},
       {tile:'school', center:true, tag:'一杯飲料・四堂課', steps:[
         {h:'錢、樣子、名字、手機。', b:'<p class="big">你剛剛看懂的四件事，</p><p>有人每天在教，而且就在花蓮。</p>', act:'school'},
-        {h:'', act:'campus', pos:'top', b:'<p class="school">'+SCHOOL.name+'</p><p>這四堂課，是這間學校每天的課表</p>'},
+        {h:'', act:'sign', b:'<p>這四堂課，是這間學校每天的課表</p><p class="school">'+SCHOOL.name+'</p>'},
+        {h:'在這裡三年，<em>你會用到</em>', full:true, b:'<div class="strip"><img src="img/p1.jpg" alt="攝影棚"><img src="img/p2.jpg" alt="門市實作"><img src="img/p3.jpg" alt="外師課程"><img src="img/p4.jpg" alt="資訊課程"></div><div class="seven hl"><div>🎬 藍幕攝影棚<b>Podcast 錄音室</b></div><div>🛠 創客 IoT 教室<b>3D 列印・雷雕機</b></div><div>💻 8 間電腦教室<b>Mac 設計教室</b></div><div>📱 每人一台 iPad<b>116 學年入學起</b></div><div>🤖 AI 實驗班<b>資料處理科</b></div><div>🏆 全國技藝競賽<b>簡報・程式・會計</b></div><div>🎺 社團和校隊<b>管樂・國樂・原舞・儀隊</b></div><div>✈ 國際交流<b>姊妹校・教育旅行</b></div></div><small>內容取自花蓮高商 115 學年度學校簡報。</small>'},
         {h:'<em>七個科</em>，選你想當的那種人', full:true, b:'<div class="seven">'+SCHOOL.depts.map(d=>`<div>${d[0]}<b>${d[1]}</b></div>`).join('')+'<div style="background:var(--acc);color:#fff">7 科<b style="opacity:.9">選你想當的那種人</b></div></div><div class="qr"><img src="qr.png" alt="學校網站 QR"><span>想多看一點再掃。<br>不想掃也沒關係，<br>祝你會考順利。</span></div>'},
-        {h:'在這裡三年，<em>你會用到</em>', full:true, b:'<div class="strip"><img src="img/p1.jpg" alt="攝影棚"><img src="img/p2.jpg" alt="門市實作"><img src="img/p3.jpg" alt="外師課程"><img src="img/p4.jpg" alt="資訊課程"></div><div class="seven hl"><div>🎬 藍幕攝影棚<b>Podcast 錄音室</b></div><div>🛠 創客 IoT 教室<b>3D 列印・雷雕機</b></div><div>💻 8 間電腦教室<b>Mac 設計教室</b></div><div>📱 每人一台 iPad<b>116 學年入學起</b></div><div>🤖 AI 實驗班<b>資料處理科</b></div><div>🏆 全國技藝競賽<b>簡報・程式・英文・會計</b></div><div>🎺 社團和校隊<b>管樂・國樂・原舞・儀隊・熱舞</b></div><div>✈ 國際交流<b>姊妹校・教育旅行</b></div></div><small>內容取自花蓮高商 115 學年度學校簡報。</small>'},
-        {h:'🎁 最後，抽獎。', b:'<p>抽到的人不用上台、不用回答。</p><div class="opts c"><div class="opt" id="openLot" style="flex:0 1 20vw">開始抽</div></div>'}]}
+        {h:'', act:'campus', pos:'top', b:'<p class="school">'+SCHOOL.name+'</p><p>祝你會考順利</p>'}]}
     ],
     lang:[['烏龍|鮮奶茶','zh-TW','烏龍鮮奶茶'],['Oolong|Milk Tea','en-US','Oolong Milk Tea'],['烏龍|ミルクティー','ja-JP','ウーロンミルクティー']],
     ai:{hot:{noon:['冰春烏龍','氣溫高 + 午餐後 → 推清爽的冰茶'],after:['烏龍奶蓋 第二杯半價','氣溫高 + 放學一群人 → 推分享優惠'],night:['輕烏龍 微糖去冰','氣溫高 + 晚上 → 推低糖']},
@@ -392,10 +392,7 @@ const ACT={
     tween(.5,e=>{P.chute.scale.set(1,Math.max(.001,1-e),1); if(e>=1){P.chute.visible=false; P.stamp.visible=true}},2.2)},
   money(){P.coins.forEach((c,i)=>tween(.7,e=>c.scale.setScalar(Math.max(.001,e)),i*.22,elastic))},
   collab(){setLang(2,false); P.bub.forEach(b=>b.visible=false); P.collab.visible=true; tween(.7,e=>P.collab.scale.set(4.2*e,1.31*e,1),0,elastic)},
-  campus(){P.sSign.visible=true; conf.visible=true; tween(.8,e=>P.sSign.scale.set(4.68*e,1.4625*e,1),0,elastic);
-    const f=$('#campus'); f.onload=()=>{let d=null; try{d=f.contentDocument; const st=d.createElement('style'); st.textContent='header,.bar,.pin,.it-title,.it-map,.it-foot,#hint,#info,#peg,#walkUI,#toast,#load{display:none!important}'; d.head.appendChild(st)}catch(e){}
-      const t0=performance.now(), poll=()=>{let ok=instant; try{const iv=d.getElementById('intro'); ok=ok||!iv||iv.classList.contains('clear')||iv.classList.contains('fade')||!d.documentElement.classList.contains('introOn')}catch(e){ok=true}
-        if(ok||performance.now()-t0>16000)setTimeout(()=>{campusReady=true; campusShow()},instant?0:350); else setTimeout(poll,100)}; poll()};
+  campus(){const f=$('#campus'); f.onload=()=>{try{const d=f.contentDocument, st=d.createElement('style'); st.textContent='header,.bar,.pin,.it-title span,.it-title i,.it-map,.it-foot,#hint,#info,#peg,#walkUI,#toast{display:none!important}'; d.head.appendChild(st)}catch(e){} campusReady=true; campusShow()};
     f.src='../campus3d/index.html?intro='+(instant?0:1)},
   queue(){P.queue.forEach((o,i)=>tween(.7,e=>o.scale.setScalar(Math.max(.001,e)),i*.14,elastic))},
   design(){tween(.9,e=>{P.dB.position.y=byKey.des.userData.h+Math.sin(e*Math.PI)*1.2; P.dB.rotation.y=e*6.283},0); tween(.6,e=>{P.dA.scale.setScalar(1.35-.25*e)})},
@@ -421,7 +418,7 @@ function drawPhone(){const [drink,why]=T.ai[ai.w][ai.t]; const {x,c}=scrT.userDa
   ai.rule='如果　'+why.split('→')[0].trim().replace(' + ','　而且　')+'\n就推　'+drink+'\n\n（'+why.split('→')[1].trim()+'）'; const r=$('#rule'); if(r)r.textContent=ai.rule}
 
 /* ───────── 流程 ───────── */
-let campusReady=false; const campusShow=()=>{const f=cur>=0&&flat[cur]; $('#campus').classList.toggle('on',!!(campusReady&&f&&f.s.tile==='school'&&f.ki>=1))};
+let campusReady=false; const campusShow=()=>{const f=cur>=0&&flat[cur]; $('#campus').classList.toggle('on',!!(campusReady&&f&&f.st.act==='campus'))};
 const flat=[]; T.stops.forEach((s,si)=>s.steps.forEach((st,ki)=>flat.push({s,si,st,ki})));
 let cur=-1; const done=new Set();
 const panel=$('#panel'), dots=$('#dots'); T.stops.forEach((s,i)=>{const d=document.createElement('i'); d.onclick=e=>{e.stopPropagation(); go(flat.findIndex(f=>f.si===i))}; dots.appendChild(d)});
@@ -430,7 +427,7 @@ function go(n){ if(n<0||n>=flat.length)return; const first=cur<0, prevStop=cur>=
     $('#tag').textContent=s.tag; $('#ttl').innerHTML=st.h; $('#ttl').style.display=st.h?'':'none'; $('#body').innerHTML=st.b||''; panel.classList.remove('hide');
     requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w*.55+'%'));
     if(st.act&&!done.has(st.act+si)){done.add(st.act+si); ACT[st.act]()} else if(st.act==='ai')drawPhone(); else if(st.act==='lang0')setLang(0,false);
-    const r=$('#rule'); if(r)r.textContent=ai.rule||''; wire()};
+    const r=$('#rule'); if(r)r.textContent=ai.rule||''; wire(); fit()};
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===si)); campusShow(); if(st.act!=='collab'&&P.collab.visible){P.collab.visible=false; P.bub.forEach(b=>b.visible=true)} else if(st.act==='collab'&&done.has('collab'+si)){P.collab.visible=true; P.bub.forEach(b=>b.visible=false)}
   if(si!==prevStop&&!instant){view(s.tile,s.center); panel.classList.add('hide'); setTimeout(swap,first?3700:900)} else {view(s.tile,s.center); swap()}
   $('#next').textContent=n===flat.length-1?'完':'下一步 →'}
@@ -443,6 +440,8 @@ function wire(){
   const prev=cur>0&&flat[cur-1]; if(flat[cur].st.act==='cost'){}
   if(flat[cur].ki===1&&flat[cur].s.tile==='biz'){}
 }
+function fit(){panel.style.zoom=1; if(innerWidth<innerHeight)return; const max=innerHeight*.9, h=panel.offsetHeight; if(h>max)panel.style.zoom=(max/h).toFixed(3)}
+addEventListener('resize',fit);
 const next=()=>go(cur+1), prev=()=>go(cur-1);
 $('#next').onclick=e=>{e.stopPropagation();next()}; $('#prev').onclick=e=>{e.stopPropagation();prev()};
 addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT')return; const k=e.key;
