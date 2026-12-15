@@ -4,7 +4,7 @@ OCEAN.mount(document.getElementById('chartWrap'));
 OCEAN.onchange=()=>{if(typeof render==='function')render()};
 
 // 地圖上的參考地點（東經 0–360、北緯）
-const PL={hualien:[121.6,23.98],okinawa:[127.7,26.2],kyushu:[130.6,31.6],tokyo:[139.8,35.7],hawaii:[202.2,21.3],sf:[237.6,37.8],patch:[217,32]};
+const PL={hualien:[121.6,23.98],okinawa:[127.7,26.2],kyushu:[130.6,31.6],tokyo:[139.8,35.7],hawaii:[202.2,21.3],sf:[237.6,37.8],patch:[217,32],yangtze:[122,31.3],busan:[129.1,35.1],la:[241.8,34]};
 const HERO={lon:SIM.HUALIEN.lon,lat:SIM.HUALIEN.lat,n:2000,seed:7};
 const P=(lon,lat)=>OCEAN.project(lon,lat);
 

@@ -24,7 +24,7 @@
 </div>
 <script src="data.js"></script>
 <script src="sim.js"></script>
-<script src="ocean.js"></script>
+<script src="ocean-p2.js"></script>
 <script src="intro.js"></script>
 <script src="common.js"></script>
 <script>
@@ -41,7 +41,9 @@ const Y0=2025,Y1=2060,S0=30,IN=1.7,OUT=0.025;
 function bath(cut){const years=[],inflow=[],removed=[],stock=[];let s=S0;
   for(let y=Y0;y<=Y1;y++){years.push(y);const a=+(IN*(1-cut/100)).toFixed(4);inflow.push(a);removed.push(OUT);stock.push(+s.toFixed(3));s=Math.max(0,s+a-OUT)}
   return{years,inflow,removed,stock}}
-const budget=cut=>{const b=bath(cut);OCEAN.set('budget',{key:'b',years:b.years,inflow:b.inflow,removed:b.removed,stock:b.stock,year:Y1});return b};
+const wan=mt=>Math.round(mt*100).toLocaleString()+' 萬公噸';
+const budget=cut=>{const b=bath(cut);OCEAN.set('budget',{key:'b',years:b.years,inflow:b.inflow,removed:b.removed,stock:b.stock,year:Y1,
+  axis:{x0:String(Y0),x1:String(Y1),y0:wan(S0),y1:wan(b.stock[b.stock.length-1])}});return b};
 const BNOTE='簡化模型：流入量與清除量假設每年不變，不計自然分解';
 const AD=['A','B','C','D'],JX=[130,390,650,910],ITEMS=['jelly','bag','bag','jelly'];
 
@@ -49,7 +51,7 @@ const STEPS=[
 {type:'show',tag:'第 3 幕　清除',name:'水龍頭沒關',pg:'課本 p.54',
  clue:['上一次：一個瓶子從花蓮漂了十年，進入太平洋垃圾帶','實際上，每一天都有新的塑膠進入海洋','太平洋垃圾帶裡能辨認來源的物品，多數來自日本、中國、韓國、美國、臺灣'],
  note:'畫面從五個地點持續放出塑膠，模擬十年。太平洋垃圾帶像一個越來越亮的星系。',
- draw(g){tap();place(g,'hualien','花蓮',-60,10);place(g,'hawaii','夏威夷',0,40);note(g,'模擬：NOAA 浮標洋流年平均。放流地點為示意');src(g,'來源國：Lebreton 等（2022）')}},
+ draw(g){tap();place(g,'hualien','花蓮',-60,10);place(g,'yangtze','長江口',-70,-20);place(g,'busan','釜山',-50,-30);place(g,'tokyo','東京灣',50,-34);place(g,'la','洛杉磯',-20,40);place(g,'hawaii','夏威夷',0,40);note(g,'模擬：NOAA 浮標洋流年平均。放流地點為示意');src(g,'來源國：Lebreton 等（2022）')}},
 
 {type:'num',tag:'第 3 幕　清除',name:'撈了多少',pg:'延伸 p.54',
  clue:['「海洋清理」組織用大型攔網在海上和河口撈垃圾','2025 年一整年撈起 2.5 萬公噸','全世界每年流進海洋的塑膠大約 170 萬公噸','預測：撈起的量是流入量的百分之幾？'],
@@ -68,10 +70,10 @@ const STEPS=[
 
 {type:'num',tag:'第 3 幕　清除',name:'關掉水龍頭',pg:'延伸 p.54',
  clue:['海洋裡已經累積大約 3,000 萬公噸塑膠','每年流入 170 萬公噸，每年撈起 2.5 萬公噸','預測：流入量要減少百分之幾，海裡的塑膠才會停止增加？'],
- min:0,max:100,step:1,fmt:v=>'減少 '+v+'%',ask:'拖動滑桿，看 2060 年的累積量怎麼變。',ok:v=>v>=98,
+ min:0,max:100,step:1,fmt:v=>'減少 '+v+'%',ask:'拖動滑桿，看 2060 年的累積量怎麼變。',ok:v=>v>=99,
  hint:v=>{const b=bath(v);return `流入減少 ${v}%，2060 年海裡還是累積到 ${Math.round(b.stock[b.stock.length-1]*100).toLocaleString()} 萬公噸，比 2025 年的 3,000 萬公噸多。每年流入的量仍然大於撈起的量。`},
- reveal:'流入量要減少 98% 以上，每年流入才會小於每年撈起的 2.5 萬公噸。浴缸的水要停止上升，靠的是關水龍頭，不是拿湯匙舀。',
- free:{label:'流入減少',min:0,max:100,step:1,init:98,fmt:v=>v+'%'},
+ reveal:'流入量要減少 99%，剩下不到 1.7 萬公噸，每年流入才會小於每年撈起的 2.5 萬公噸。浴缸的水要停止上升，靠的是關水龍頭，不是拿湯匙舀。',
+ free:{label:'流入減少',min:0,max:100,step:1,init:99,fmt:v=>v+'%'},
  draw(g,st){const c=st.rev?st.free:st.val||0,b=budget(c),e=b.stock[b.stock.length-1];
    pill(g,520,70,`流入減少 ${c}%　2060 年累積 ${Math.round(e*100).toLocaleString()} 萬公噸`,{fs:26,color:e>S0+.01?'#ffb347':'#5fe0a0',n:0});
    note(g,BNOTE);src(g,'起始數字：OECD（2022）')}},
@@ -97,7 +99,7 @@ const STEPS=[
  opts:['大致準確','高估了大約 10 倍','高估了大約 100 萬倍'],ans:2,
  hint:v=>v===0?'一張信用卡重 5 公克。太平洋垃圾帶的海水每平方公尺才 0.05 公克塑膠，食物和飲用水裡的微粒要多密集，一星期才湊得出 5 公克？':'後續研究重新計算的結果，和 5 公克的差距遠遠超過 10 倍。',
  reveal:'5 公克是 2019 年一份報告估計範圍的最大值。2021 年的研究重新計算：成年人每星期吃下的塑膠微粒，中位數大約是 0.000004 公克，接近一粒鹽。要吃到一張信用卡，需要兩萬多年。',
- draw(g,st){OCEAN.set('descent',{level:3});if(st.rev)src(g,'資料：Senathirajah 等（2021）；Mohamed Nor 等（2021），ES&T')}},
+ draw(g,st){OCEAN.set('descent',{level:3,compare:!!st.rev});if(st.rev)src(g,'資料：Senathirajah 等（2021）；Mohamed Nor 等（2021），ES&T')}},
 
 {type:'choice',tag:'第 4 幕　回到身上',name:'驗到了，然後呢',pg:'延伸 p.54',
  clue:['2022 年，荷蘭的研究：22 位健康捐血者中，17 位的血液驗出塑膠微粒','2021 年，義大利的研究在胎盤裡找到塑膠微粒','預測：塑膠微粒對健康的影響，科學界目前的結論是？'],ask:'點選一個答案。',
