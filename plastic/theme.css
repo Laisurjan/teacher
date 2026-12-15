@@ -1,0 +1,23 @@
+/* 深海配色：蓋掉 base.css 的淺色主題。載入順序：base.css → fx.css → theme.css */
+:root{
+  --bg:#0b1722; --ink:#eef6f8; --mute:#9fb6c2; --line:#2d4a5c; --panel:#10212f;
+  --accent:#ffb347; --ok:#5fe0a0; --blue:#6fd3ff;
+}
+#chartWrap{background:#06121c}
+#chartWrap canvas{position:absolute;left:0;top:0;width:1040px;height:860px;pointer-events:none}
+#svg{position:absolute;left:0;top:0;background:transparent}
+.pg{background:#3a2a12}
+#read{background:#0b1722}
+#read.hit{background:#0f3324;color:var(--ok)}
+#read.miss{background:#3a2412;color:var(--accent)}
+button{background:#16303f;color:var(--ink)}
+#go{background:var(--accent);color:#1b1206;border-color:var(--accent)}
+.thumb{border-color:#0b1722}
+.chip.sel{color:#1b1206}
+.chip.right{background:#0f3324;color:var(--ok);border-color:var(--ok)}
+.chip.right.sel{background:var(--ok);color:#06231a}
+/* SVG 疊在深色畫面上的文字與標籤 */
+.t{fill:#eef6f8}
+.sm{fill:#b9cdd6}
+.halo{stroke:#06121c;stroke-width:7px}
+.pillbg{fill:#0b1722;fill-opacity:.82;stroke:#4a6b7e;stroke-width:2}

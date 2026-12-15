@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>一個瓶子的去向｜第 3–4 幕</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body data-intro="card" data-intro-title="撈得完嗎" data-intro-sub="第 3 幕">
+<div id="stage">
+  <div id="chartWrap"><svg id="svg" viewBox="0 0 1040 860"></svg></div>
+  <aside id="side">
+    <div id="prog"><span id="pn"></span><span id="score"></span></div>
+    <div id="name"></div>
+    <ul id="clue"></ul>
+    <div id="ctl"></div>
+    <div id="read"></div>
+    <div id="btns"><button id="back">上一個</button><button id="go">揭曉</button></div>
+    <div id="mini"><button id="rs">重來</button></div>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="ocean.js"></script>
+<script src="intro.js"></script>
+<script src="common.js"></script>
+<script>
+const PREV='index.html';
+// 多個來源持續放流：位置都先用 tools/pts.mjs 確認在有洋流資料的海面上
+const SRC=[[123.5,31],[122,23.9],[140.5,34.5],[129.5,34.5],[241,33.3]].map(([lon,lat],i)=>({lon,lat,n:1000,seed:11+i}));
+const tap=()=>OCEAN.set('drift',{key:'tap',sources:SRC,days:3650,secs:14,continuous:true});
+
+// ---- 浴缸模型（簡化）：海洋環境裡的塑膠存量＝原有存量＋每年流入－每年人工清除 ----
+// 存量起點 3,000 萬公噸、每年流入 170 萬公噸：OECD《Global Plastics Outlook》（2022，2019 年數據）
+// 人工清除 2.5 萬公噸／年：The Ocean Cleanup 2025 年海洋加河川的總量（含非塑膠垃圾，當作上限）
+// 假設：流入量與清除量往後每年不變；不計塑膠自然分解（Ward 與 Reddy 2020：分解年數沒有可靠數字）
+const Y0=2025,Y1=2060,S0=30,IN=1.7,OUT=0.025;
+function bath(cut){const years=[],inflow=[],removed=[],stock=[];let s=S0;
+  for(let y=Y0;y<=Y1;y++){years.push(y);const a=+(IN*(1-cut/100)).toFixed(4);inflow.push(a);removed.push(OUT);stock.push(+s.toFixed(3));s=Math.max(0,s+a-OUT)}
+  return{years,inflow,removed,stock}}
+const budget=cut=>{const b=bath(cut);OCEAN.set('budget',{key:'b',years:b.years,inflow:b.inflow,removed:b.removed,stock:b.stock,year:Y1});return b};
+const BNOTE='簡化模型：流入量與清除量假設每年不變，不計自然分解';
+const AD=['A','B','C','D'],JX=[130,390,650,910],ITEMS=['jelly','bag','bag','jelly'];
+
+const STEPS=[
+{type:'show',tag:'第 3 幕　清除',name:'水龍頭沒關',pg:'課本 p.54',
+ clue:['上一次：一個瓶子從花蓮漂了十年，進入太平洋垃圾帶','實際上，每一天都有新的塑膠進入海洋','太平洋垃圾帶裡能辨認來源的物品，多數來自日本、中國、韓國、美國、臺灣'],
+ note:'畫面從五個地點持續放出塑膠，模擬十年。太平洋垃圾帶像一個越來越亮的星系。',
+ draw(g){tap();place(g,'hualien','花蓮',-60,10);place(g,'hawaii','夏威夷',0,40);note(g,'模擬：NOAA 浮標洋流年平均。放流地點為示意');src(g,'來源國：Lebreton 等（2022）')}},
+
+{type:'num',tag:'第 3 幕　清除',name:'撈了多少',pg:'延伸 p.54',
+ clue:['「海洋清理」組織用大型攔網在海上和河口撈垃圾','2025 年一整年撈起 2.5 萬公噸','全世界每年流進海洋的塑膠大約 170 萬公噸','預測：撈起的量是流入量的百分之幾？'],
+ min:0,max:100,step:1,fmt:v=>v+'%',ask:'拖動滑桿，做出預測。',ok:v=>v>=1&&v<=2,
+ hint:v=>v===0?'2.5 萬公噸不是零。把 2.5 除以 170 算算看。':'預測太高。把 2.5 萬除以 170 萬，答案比 '+v+'% 小。',
+ reveal:'2.5 萬除以 170 萬，大約 1.5%。全世界規模最大的海洋清除行動，一年撈起的量不到一星期的流入量。',
+ draw(g,st){budget(0);pill(g,520,70,st.rev?'流入 170 萬公噸　撈起 2.5 萬公噸':'每年流入 170 萬公噸　撈起？',{fs:26,color:'#ffb347'});
+   src(g,'資料：OECD（2022）；The Ocean Cleanup 2025 年度回顧')}},
+
+{type:'choice',tag:'第 3 幕　清除',name:'船，還是河口',pg:'延伸 p.54',
+ clue:['同樣的經費有兩種用法','預測：哪一種讓海裡的塑膠少得比較多？'],ask:'點選一個答案。',
+ opts:['派更多船到太平洋垃圾帶撈','在河口把垃圾攔下來','兩種做法效果差不多'],ans:1,
+ hint:v=>v===0?'太平洋垃圾帶有 44 個臺灣大，每平方公尺只有 0.05 公克。船要開多遠才撈得到一公斤？':'河口的垃圾集中在幾百公尺寬的水面，太平洋垃圾帶的垃圾分散在 160 萬平方公里。兩種做法撈一公斤的成本差很多。',
+ reveal:'德國研究團隊的模擬：200 套海上攔網連續運轉 130 年，只能減少全球漂浮塑膠的 5% 左右。塑膠在河口還很集中，一旦漂進大海就稀釋到很難回收。',
+ draw(g,st){budget(0);if(st.rev)src(g,'資料：Hohn 等（2020），Science of the Total Environment')}},
+
+{type:'num',tag:'第 3 幕　清除',name:'關掉水龍頭',pg:'延伸 p.54',
+ clue:['海洋裡已經累積大約 3,000 萬公噸塑膠','每年流入 170 萬公噸，每年撈起 2.5 萬公噸','預測：流入量要減少百分之幾，海裡的塑膠才會停止增加？'],
+ min:0,max:100,step:1,fmt:v=>'減少 '+v+'%',ask:'拖動滑桿，看 2060 年的累積量怎麼變。',ok:v=>v>=98,
+ hint:v=>{const b=bath(v);return `流入減少 ${v}%，2060 年海裡還是累積到 ${Math.round(b.stock[b.stock.length-1]*100).toLocaleString()} 萬公噸，比 2025 年的 3,000 萬公噸多。每年流入的量仍然大於撈起的量。`},
+ reveal:'流入量要減少 98% 以上，每年流入才會小於每年撈起的 2.5 萬公噸。浴缸的水要停止上升，靠的是關水龍頭，不是拿湯匙舀。',
+ free:{label:'流入減少',min:0,max:100,step:1,init:98,fmt:v=>v+'%'},
+ draw(g,st){const c=st.rev?st.free:st.val||0,b=budget(c),e=b.stock[b.stock.length-1];
+   pill(g,520,70,`流入減少 ${c}%　2060 年累積 ${Math.round(e*100).toLocaleString()} 萬公噸`,{fs:26,color:e>S0+.01?'#ffb347':'#5fe0a0',n:0});
+   note(g,BNOTE);src(g,'起始數字：OECD（2022）')}},
+
+{type:'choice',tag:'第 4 幕　回到身上',name:'多久才消失',pg:'延伸 p.54',
+ clue:['留在海裡的寶特瓶，被陽光和海浪慢慢弄碎','預測：一個寶特瓶要多久才會完全分解？'],ask:'點選一個答案。',
+ opts:['大約 20 年','大約 100 年','大約 450 年','沒有人知道'],ans:3,
+ hint:v=>`寶特瓶在 1970 年代才開始大量使用，到今天大約 50 年。沒有人做過長達 ${[20,100,450][v]} 年的實驗。想一想：流傳的年數是怎麼來的？`,
+ reveal:'「450 年」流傳很廣，但是沒有任何實驗根據，美國海洋暨大氣總署已經不再引用。確定的只有一件事：塑膠會越碎越小，變成小於 5 毫米的微粒，繼續留在海裡。',
+ draw(g,st){OCEAN.set('descent',{level:st.rev?2:0});if(st.rev)src(g,'資料：Ward 與 Reddy（2020），PNAS；NOAA（2020）')}},
+
+{type:'multi',tag:'第 4 幕　回到身上',name:'海龜的考題',pg:'課本 p.58',
+ clue:['海龜愛吃水母','海裡漂著四個半透明的東西','預測：哪些是塑膠袋？（可複選）'],ask:'點選所有塑膠袋。',
+ opts:ITEMS.map((k,j)=>({t:AD[j],ok:k==='bag'?1:0})),
+ hint(v){const w=ITEMS.filter((k,j)=>(k==='bag')!==v.includes(j)).length;return `四個裡面有 ${w} 個判斷錯誤。水母收縮的節奏很規律，塑膠袋的皺摺不規則。`},
+ reveal:'B 和 C 是塑膠袋。人類盯著看都會猜錯，海龜在昏暗的海裡更難分辨。而且塑膠在海裡泡久了會長出一層微生物，聞起來就像食物。',
+ draw(g,st){OCEAN.set('jelly',{items:ITEMS,reveal:st.rev,picked:st.val||[]});
+   JX.forEach((x,j)=>pill(g,x,800,st.rev?AD[j]+'　'+(ITEMS[j]==='bag'?'塑膠袋':'水母'):AD[j],{fs:28,n:j,color:st.rev&&ITEMS[j]==='bag'?'#ffb347':null}));
+   if(st.rev)src(g,'氣味實驗：Pfaller 等（2020），Current Biology')}},
+
+{type:'choice',tag:'第 4 幕　回到身上',name:'一張信用卡',pg:'延伸 p.54',
+ clue:['塑膠微粒被浮游生物和小魚吃下，沿著食物鏈往上','網路流傳：每個人每星期吃下 5 公克塑膠，等於一張信用卡','預測：流傳的說法準確嗎？'],ask:'點選一個答案。',
+ opts:['大致準確','高估了大約 10 倍','高估了大約 100 萬倍'],ans:2,
+ hint:v=>v===0?'一張信用卡重 5 公克。太平洋垃圾帶的海水每平方公尺才 0.05 公克塑膠，食物和飲用水裡的微粒要多密集，一星期才湊得出 5 公克？':'後續研究重新計算的結果，和 5 公克的差距遠遠超過 10 倍。',
+ reveal:'5 公克是 2019 年一份報告估計範圍的最大值。2021 年的研究重新計算：成年人每星期吃下的塑膠微粒，中位數大約是 0.000004 公克，接近一粒鹽。要吃到一張信用卡，需要兩萬多年。',
+ draw(g,st){OCEAN.set('descent',{level:3});if(st.rev)src(g,'資料：Senathirajah 等（2021）；Mohamed Nor 等（2021），ES&T')}},
+
+{type:'choice',tag:'第 4 幕　回到身上',name:'驗到了，然後呢',pg:'延伸 p.54',
+ clue:['2022 年，荷蘭的研究：22 位健康捐血者中，17 位的血液驗出塑膠微粒','2021 年，義大利的研究在胎盤裡找到塑膠微粒','預測：塑膠微粒對健康的影響，科學界目前的結論是？'],ask:'點選一個答案。',
+ opts:['已經證實會致病','已經證實無害','還沒有定論'],ans:2,
+ hint:v=>v===0?'血液和胎盤驗得到塑膠微粒，代表微粒進入了人體。「進入人體」和「造成疾病」需要分開證明。':'有研究發現：血管斑塊含微粒的病人，心臟病和中風的比例比較高。目前沒有人能保證無害。',
+ reveal:'世界衛生組織 2022 年的報告：現有資料不足以判斷風險。血管斑塊含微粒的病人，心臟病和中風比較多，但是還不能證明是微粒造成的。',
+ draw(g,st){OCEAN.set('descent',{level:4});if(st.rev)src(g,'資料：Leslie 等（2022）；Ragusa 等（2021）；Marfella 等（2024）；WHO（2022）')}}
+];
+const END={tag:'回到花蓮',name:'瓶子還沒出海',pg:'課本 p.54',
+ clue:['漂進大海的塑膠幾乎撈不回來','塑膠不會消失，只會越碎越小','最有效的位置在源頭和河口','黑潮海洋文教基金會長期監測花蓮溪口，撿到最多的垃圾是寶特瓶'],
+ note:'花蓮溪口的寶特瓶還沒有漂走。少用一個、撿起一個，都發生在黑潮接手之前。',
+ draw(g){OCEAN.set('flow',{});place(g,'hualien','花蓮溪口',70,-40,{fs:26});src(g,'資料：黑潮海洋文教基金會花蓮溪口監測')}};
+useMarks();
+</script>
+<script src="fx.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>

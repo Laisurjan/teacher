@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>一個瓶子的去向｜第 1–2 幕</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body data-intro="open" data-intro-title="一個瓶子的去向" data-intro-sub="對應地理課本第三章">
+<div id="stage">
+  <div id="chartWrap"><svg id="svg" viewBox="0 0 1040 860"></svg></div>
+  <aside id="side">
+    <div id="prog"><span id="pn"></span><span id="score"></span></div>
+    <div id="name"></div>
+    <ul id="clue"></ul>
+    <div id="ctl"></div>
+    <div id="read"></div>
+    <div id="btns"><button id="back">上一個</button><button id="go">揭曉</button></div>
+    <div id="mini"><button id="rs">重來</button></div>
+  </aside>
+</div>
+<script src="data.js"></script>
+<script src="data-world.js"></script>
+<script src="sim.js"></script>
+<script src="ocean.js"></script>
+<script src="intro.js"></script>
+<script src="common.js"></script>
+<script>
+// 漂流畫面的數字來自 sim.js（NOAA 浮標洋流年平均＋隨機擾動），由 tools/check_sim.mjs 鎖住：
+// 30 天中位數在東經 126.4、北緯 28.1（距花蓮約 640 公里）；1 年在東經 144、北緯 36；10 年有 75% 進入垃圾帶參考框。
+const drift=(days,secs)=>OCEAN.set('drift',{key:'d'+days,sources:[HERO],days,secs:secs||8});
+const SIMNOTE='模擬：NOAA 浮標洋流年平均。沒有計算擱淺、下沉與颱風';
+const km=v=>Math.round(SIM.km(PL.hualien[0],PL.hualien[1],v[0],v[1])/10)*10;
+
+// 洋流示意箭頭的折點（東經 0–360、北緯）。位置是示意，依底圖的實測洋流與一般洋流圖描出
+const GYRE={currents:[
+  {name:'黑潮',warm:true,pts:[[127,13],[123.5,19],[122.6,24],[126,27.5],[131,30.5],[137,33],[142,35]]},
+  {name:'北太平洋洋流',warm:true,pts:[[146,36],[160,38],[180,40.5],[200,42.5],[220,43.5]]},
+  {name:'加利福尼亞洋流',warm:false,pts:[[228,44],[233,38],[237.5,32],[241,25],[238,19]]},
+  {name:'北赤道洋流',warm:false,pts:[[232,15],[210,13],[185,12],[160,12],[138,12.5]]}],
+  center:{lon:217,lat:31,text:'太平洋垃圾帶'}};
+const WORLD={gyres:[
+  {name:'北太平洋環流',lon:-160,lat:30,rx:55,ry:14,cw:true},{name:'南太平洋環流',lon:-125,lat:-30,rx:50,ry:13,cw:false},
+  {name:'北大西洋環流',lon:-45,lat:30,rx:28,ry:12,cw:true},{name:'南大西洋環流',lon:-15,lat:-30,rx:22,ry:11,cw:false},
+  {name:'印度洋環流',lon:80,lat:-28,rx:30,ry:11,cw:false}],
+  here:{lon:121.6,lat:23.98,text:'臺灣'}};
+
+const STEPS=[
+{type:'show',tag:'開始之前',name:'一個瓶子的去向',pg:'課本 p.54',
+ clue:['每一題都先預測，再看答案','平板傳到手上時，兩人一組：一人操作，一人說出理由','其他同學舉手表態：同意，或不同意','猜錯沒有關係，猜錯的地方最值得討論'],
+ note:'一個寶特瓶掉進花蓮溪，流到出海口。今天全班一起追蹤這個瓶子。',
+ draw(g){OCEAN.set('still',{});place(g,'hualien','花蓮溪口',70,-40,{fs:26})}},
+
+{type:'draw',tag:'第 1 幕　漂流',name:'三十天後',pg:'延伸 p.54',
+ clue:['瓶子從花蓮溪口漂進太平洋','沒有人撿，也沒有沉下去','預測：30 天後瓶子在哪裡？在地圖上點一下'],
+ ask:'在地圖的海面上點一下，放下圖釘。',
+ demo:v=>v,ready:v=>!!v,echo:v=>`圖釘距離花蓮約 ${km(v).toLocaleString()} 公里。`,
+ ok:v=>v[1]>24.3&&v[1]<32.5&&v[0]>121.5&&v[0]<132,
+ hint(v){const d=km(v);
+   if(d<150)return '圖釘距離花蓮只有 '+d+' 公里。30 天是 720 小時，花蓮外海的海水一天可以把瓶子帶走幾十公里。';
+   if(d>1600)return '圖釘距離花蓮 '+d.toLocaleString()+' 公里。瓶子 30 天漂不到 1,600 公里以外。';
+   if(v[1]<22.5)return '圖釘在花蓮的南方。花蓮外海有一道全世界數一數二強的海流，流向不是往南。';
+   if(v[0]<121.2)return '圖釘在臺灣的西邊。瓶子從東海岸出發，要到臺灣西邊得先繞過整座島。';
+   if(v[1]<=24.3)return '圖釘沒有在花蓮的北方。花蓮外海有一道全世界數一數二強的海流，想一想海流的名字和流向。';
+   return '方向接近了，但是位置有偏差。花蓮外海的強勁海流貼著陸地和島鏈前進。'},
+ reveal:'模擬的 2,000 個瓶子順著黑潮往東北漂，30 天後多數在琉球群島西側的東海，距離花蓮約 640 公里。實測紀錄：8 顆浮標在 14 到 20 天內從臺灣東側漂到琉球北部。',
+ pointer(x,y,ph,st){if(st.rev)return;const [lo,la]=OCEAN.unproject(x,y);st.val=[+lo.toFixed(2),+la.toFixed(2)];st.chk=null},
+ draw(g,st){if(st.rev)drift(30,6);else OCEAN.set('still',{});
+   place(g,'hualien','花蓮',-60,10);if(st.rev){place(g,'okinawa','沖繩',70,30);place(g,'kyushu','九州',60,-30)}
+   if(st.val)pin(g,st.val[0],st.val[1],'預測');
+   if(st.rev){note(g,SIMNOTE);src(g,'實測：Kaifu 等（2020）')}}},
+
+{type:'show',tag:'第 1 幕　漂流',name:'黑潮',pg:'延伸 p.54',
+ clue:['黑潮從菲律賓東方北上，貼著臺灣東岸流過','花蓮外海的流速大約每秒 1 公尺，寬度大約 100 公里','一天可以把漂流物帶走大約 80 公里'],
+ note:'畫面上每一條光絲的方向和速度，都來自 NOAA 三十多年的漂流浮標紀錄。最亮的一條就是黑潮。',
+ draw(g){OCEAN.set('flow',{});place(g,'hualien','花蓮',-60,10);place(g,'tokyo','東京',0,-36);src(g,'資料：NOAA 全球漂流浮標計畫；Jan 等（2015）')}},
+
+{type:'choice',tag:'第 1 幕　漂流',name:'一年後',pg:'延伸 p.54',
+ clue:['瓶子繼續漂，沒有上岸','預測：一年後，多數瓶子在哪裡？'],ask:'點選一個答案。',
+ opts:['還在琉球附近打轉','日本東方的外海','夏威夷','美國西岸'],ans:1,
+ hint:v=>['黑潮流過琉球之後沒有停下來，繼續沿著日本南岸往東北流。','夏威夷距離花蓮大約 8,000 公里。瓶子離開日本之後，海流速度比黑潮慢很多。','美國西岸距離花蓮超過 10,000 公里。2011 年日本海嘯的漂流物，最快也花了大約一年才橫越太平洋，而且出發點是日本。'][v>1?v-1:0],
+ reveal:'模擬的瓶子一年後多數在日本東方外海，距離花蓮約 2,500 公里。黑潮離開日本後往東延伸，速度變慢，瓶子開始散開。',
+ draw(g,st){if(st.rev)drift(365);else drift(30,6);
+   place(g,'hualien','花蓮',-60,10);if(st.rev){place(g,'tokyo','東京',0,-36);place(g,'hawaii','夏威夷',0,40);note(g,SIMNOTE)}}},
+
+{type:'choice',tag:'第 1 幕　漂流',name:'十年後',pg:'延伸 p.54',
+ clue:['再過九年','預測：十年後，多數還漂著的瓶子在哪裡？'],ask:'點選一個答案。',
+ opts:['平均散布在整個太平洋','繞一圈回到臺灣附近','聚在夏威夷和加州之間','全部沖上美國西岸'],ans:2,
+ hint:v=>['北太平洋的海流繞成一個順時針的大圈。圈的中央風弱、流慢，漂進去的東西不容易離開。','北太平洋的海流確實繞成一個大圈，但是繞一圈需要好幾年，而且圈的中央會把漂流物留住。',null,'海流接近北美洲之後轉向南方，再轉向西方，沒有直直撞上海岸。'][v],
+ reveal:'模擬的瓶子有四分之三聚在夏威夷和加州之間。北太平洋的海流繞成順時針的大圈，中央風弱、流慢，漂進去的東西很難離開。真實世界裡，許多瓶子在途中就已經上岸或沉沒。',
+ draw(g,st){if(st.rev)drift(3650,10);else drift(365);
+   place(g,'hualien','花蓮',-60,10);place(g,'hawaii','夏威夷',0,40);place(g,'sf','加州',-10,-36);
+   if(st.rev){note(g,SIMNOTE);src(g,'從臺灣漂到垃圾帶是可能路徑，尚無實測追蹤')}}},
+
+{type:'show',tag:'第 1 幕　漂流',name:'北太平洋環流',pg:'延伸 p.54',
+ clue:['黑潮：從菲律賓東方往北，流過臺灣和日本','北太平洋洋流：從日本東方往東，橫越太平洋','加利福尼亞洋流：沿著北美洲西岸往南','北赤道洋流：從北美洲外海往西，回到菲律賓東方'],
+ note:'四道洋流接成一個順時針的大圈，叫做北太平洋環流。瓶子繞著大圈走，最後被留在圈的中央。',
+ draw(g){OCEAN.set('gyre',GYRE);place(g,'hualien','花蓮',-60,10);place(g,'hawaii','夏威夷',0,40);src(g,'箭頭為示意。底圖洋流：NOAA 全球漂流浮標計畫')}},
+
+{type:'show',tag:'第 1 幕　漂流',name:'五個環流',pg:'延伸 p.54',
+ clue:['全世界的海洋有五個大型環流','北半球的環流順時針轉，南半球的環流逆時針轉','每一個環流的中央都有塑膠聚集'],
+ note:'太平洋垃圾帶不是唯一的一個。北太平洋的垃圾帶規模最大，也被研究得最多。',
+ draw(g){OCEAN.set('world',WORLD);src(g,'環流位置為示意。底圖洋流：NOAA 全球漂流浮標計畫')}},
+
+{type:'num',tag:'第 2 幕　垃圾帶',name:'幾個臺灣',pg:'延伸 p.54',
+ clue:['夏威夷和加州之間的塑膠聚集區，叫做「太平洋垃圾帶」','臺灣的面積是 3.6 萬平方公里','預測：太平洋垃圾帶的面積等於幾個臺灣？'],
+ min:0,max:100,step:1,fmt:v=>v+' 個臺灣',ask:'拖動滑桿，做出預測。',ok:v=>v>=40&&v<=48,
+ hint:v=>v<40?'預測太小。太平洋垃圾帶比整個日本、比整個臺灣加菲律賓都大得多。':'預測太大。太平洋垃圾帶的面積不到 200 萬平方公里。',
+ reveal:'太平洋垃圾帶約 160 萬平方公里，等於 44 個臺灣。塑膠總重約 7.9 萬公噸，總數約 1.8 兆件。',
+ draw(g,st){drift(3650,10);place(g,'hualien','花蓮',-60,10);place(g,'hawaii','夏威夷',0,40);
+   callout(PL.patch[0],PL.patch[1],st.rev?'160 萬平方公里＝44 個臺灣':st.val===null?'太平洋垃圾帶＝？個臺灣':'預測：'+st.val+' 個臺灣');
+   if(st.rev)src(g,'資料：Lebreton 等（2018），Scientific Reports')}},
+
+{type:'choice',tag:'第 2 幕　垃圾帶',name:'從船上看',pg:'延伸 p.54',
+ clue:['一艘船開到太平洋垃圾帶的正中央','預測：站在甲板上，看到什麼？'],ask:'點選一個答案。',
+ opts:['一座可以踩上去的垃圾島','海面鋪滿垃圾，看不到水','幾乎只看到海水'],ans:2,
+ hint:v=>v===0?'7.9 萬公噸的塑膠分散在 160 萬平方公里的海面。算一算，每平方公尺分到多少？':'7.9 萬公噸除以 160 萬平方公里，一座足球場大的海面只分到大約 350 公克。',
+ reveal:'平均每平方公尺只有 0.05 公克，衛星和飛機都拍不到「垃圾島」。但是把網子放進水裡，每平方公尺大約撈得到 1 片，總數的 94% 是小於 5 毫米的微粒。',
+ draw(g,st){OCEAN.set('soup',{stage:st.rev?1:0});if(st.rev)src(g,'資料：Lebreton 等（2018）；NOAA')}},
+
+{type:'num',tag:'第 2 幕　垃圾帶',name:'最重的是什麼',pg:'課本 p.54',
+ clue:['微粒的數量最多，但是加起來很輕','太平洋垃圾帶 7.9 萬公噸的塑膠裡，有一種東西特別重','預測：漁網占總重量的百分之幾？'],
+ min:0,max:100,step:2,fmt:v=>v+'%',ask:'拖動滑桿，做出預測。',ok:v=>v>=40&&v<=54,
+ hint:v=>v<40?'預測太低。漁網用很粗的塑膠繩編成，一張就有幾百公斤，而且不容易碎裂。':'預測太高。瓶子、桶子、浮球、碎片加起來也占了一半左右。',
+ reveal:'漁網至少占太平洋垃圾帶總重量的 46%。漁網在海上直接流失，不需要經過河川。課本第 54 頁提到的「漁業廢棄物」，正是太平洋垃圾帶裡最重的一類。',
+ draw(g,st){OCEAN.set('soup',{stage:st.rev?2:1});if(st.rev)src(g,'資料：Lebreton 等（2018）。46% 只指太平洋垃圾帶，不是全球海洋')}}
+];
+const END={tag:'第 1–2 幕　小結',name:'看不見的 44 個臺灣',pg:'課本 p.54',
+ clue:['黑潮把花蓮外海的漂流物往東北帶','北太平洋的環流把漂流物留在中央','太平洋垃圾帶不是島：很稀、很碎、很大','最重的是漁網，最多的是微粒'],
+ note:'下一次：撈得完嗎？塑膠微粒又去了哪裡？',
+ next:{href:'part2.html',label:'下一幕：撈得完嗎 →'},
+ draw(g){drift(3650,10);place(g,'hualien','花蓮',-60,10);place(g,'hawaii','夏威夷',0,40);place(g,'sf','加州',-10,-36);note(g,SIMNOTE)}};
+useMarks();
+</script>
+<script src="fx.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>

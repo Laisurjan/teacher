@@ -1,0 +1,133 @@
+/* 動畫與轉場（三頁共用，搭配 fx.js）。只用 transform／opacity／clip-path，不改變版面，fitRead() 的量測不受影響 */
+:root{--ez:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
+
+/* ---- 按鈕與控制項的手感 ---- */
+button{transition:transform .2s var(--spring),background-color .2s,color .2s,border-color .2s,box-shadow .2s,opacity .25s}
+button:active{transform:scale(.955)}
+#go{box-shadow:0 10px 22px -12px rgba(29,42,38,.75);position:relative;overflow:hidden}
+#go::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);opacity:0;pointer-events:none}
+#go.fx-pulse{animation:fxPulse .45s var(--spring)}
+#go.fx-pulse::after{animation:fxSheen .7s ease-out}
+@keyframes fxPulse{0%{transform:scale(.97)}55%{transform:scale(1.025)}100%{transform:none}}
+@keyframes fxSheen{0%{left:-60%;opacity:1}100%{left:120%;opacity:1}}
+#read{transition:background-color .3s,color .3s}
+.thumb{transition:transform .18s var(--spring),background-color .2s}
+.track:active .thumb{transform:scale(1.18)}
+.chip.sel{animation:fxSel .3s var(--spring)}
+.chip.right{animation:fxRight .5s var(--spring) both}
+.chip.right:nth-child(2){animation-delay:.06s}.chip.right:nth-child(3){animation-delay:.12s}
+.chip.right:nth-child(4){animation-delay:.18s}.chip.right:nth-child(5){animation-delay:.24s}.chip.right:nth-child(6){animation-delay:.3s}
+@keyframes fxSel{0%{transform:scale(.95)}60%{transform:scale(1.04)}100%{transform:none}}
+@keyframes fxRight{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:none}}
+
+/* ---- 側欄：換步驟時由上而下依序進場 ---- */
+#side{--dy:18px}
+#side.fx-in #pn,#side.fx-in #pic,#side.fx-in #name,#side.fx-in #clue li,#side.fx-in #ctl,#side.fx-in #read{animation:fxUp .5s var(--ez) both}
+#side.fx-in #pic{animation-delay:.03s}
+#side.fx-in #name{animation-delay:.07s}
+#side.fx-in #clue li:nth-child(1){animation-delay:.14s}#side.fx-in #clue li:nth-child(2){animation-delay:.2s}
+#side.fx-in #clue li:nth-child(3){animation-delay:.26s}#side.fx-in #clue li:nth-child(4){animation-delay:.32s}
+#side.fx-in #ctl{animation-delay:.34s}
+#side.fx-in #read{animation-delay:.4s}
+@keyframes fxUp{from{opacity:0;transform:translateY(var(--dy))}to{opacity:1;transform:none}}
+#read.fx-shake{animation:fxShake .42s ease-out}
+@keyframes fxShake{0%{transform:none}20%{transform:translateX(-9px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}100%{transform:none}}
+#read.fx-rise{animation:fxRise .5s var(--spring)}
+@keyframes fxRise{0%{transform:scale(.96) translateY(8px);opacity:.3}100%{transform:none;opacity:1}}
+#score{display:inline-block;transform-origin:100% 50%}
+#score.fx-score{animation:fxScore .6s var(--spring)}
+@keyframes fxScore{0%{transform:none}40%{transform:scale(1.4);color:var(--ok)}100%{transform:none}}
+
+/* ---- 圖區：舊畫面的複本（ghost）墊在底下，新畫面在上面進場 ---- */
+#svg{position:relative}
+.fx-ghost{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#svg.fx-inR{animation:fxInR .55s var(--ez) both}
+#svg.fx-inL{animation:fxInL .55s var(--ez) both}
+@keyframes fxInR{0%{opacity:0;transform:translateX(46px)}70%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes fxInL{0%{opacity:0;transform:translateX(-46px)}70%{opacity:1}100%{opacity:1;transform:none}}
+.fx-ghost.fx-outL{animation:fxOutL .55s var(--ez) both}
+.fx-ghost.fx-outR{animation:fxOutR .55s var(--ez) both}
+@keyframes fxOutL{0%{opacity:1;transform:none}60%{opacity:1}100%{opacity:0;transform:translateX(-30px)}}
+@keyframes fxOutR{0%{opacity:1;transform:none}60%{opacity:1}100%{opacity:0;transform:translateX(30px)}}
+.fx-ghost.fx-fade{animation:fxGhostFade 1.15s ease both}
+@keyframes fxGhostFade{0%,70%{opacity:1}100%{opacity:0}}
+.fx-ghost.fx-fade2{animation:fxFadeOut .35s ease both}
+.fx-ghost.fx-hold{animation:fxHold .85s both}
+@keyframes fxHold{0%,100%{opacity:1}}
+/* 揭曉：新畫面從中心以圓形展開，外緣帶一圈白光（半徑 687px 與 circle(72%) 相同） */
+#svg.fx-iris{animation:fxIris .8s cubic-bezier(.6,0,.2,1) both}
+@keyframes fxIris{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(72% at 50% 50%)}}
+.fx-ring{position:absolute;left:50%;top:50%;width:1374px;height:1374px;margin:-687px 0 0 -687px;border-radius:50%;
+  border:7px solid rgba(255,255,255,.95);box-shadow:0 0 30px rgba(255,255,255,.7),inset 0 0 30px rgba(255,255,255,.5);
+  pointer-events:none;animation:fxRing .8s cubic-bezier(.6,0,.2,1) both}
+@keyframes fxRing{0%{transform:scale(0);opacity:1}80%{opacity:1}100%{transform:scale(1);opacity:0}}
+
+/* ---- 圖內元素（只在 svg 帶 fx-in／fx-rev 的短時間內生效；使用者一碰畫面就取消） ---- */
+#svg.fx-in .pop,#svg.fx-rev .pop{animation:fxPop .5s var(--spring) both;animation-delay:calc(.18s + var(--n,0)*70ms);transform-box:fill-box;transform-origin:center}
+@keyframes fxPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+#svg.fx-in .arw,#svg.fx-rev .arw{animation:fxFadeIn .5s ease both;animation-delay:calc(.12s + var(--n,0)*90ms)}
+#svg.fx-in .cell,#svg.fx-rev .cell{animation:fxCell .42s var(--ez) both;animation-delay:calc(var(--i,0)*6ms);transform-box:fill-box;transform-origin:center}
+@keyframes fxCell{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+#svg.fx-rev .drawin{animation:fxDraw 1.7s cubic-bezier(.5,0,.3,1) both}
+@keyframes fxDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fxFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fxFadeOut{from{opacity:1}to{opacity:0}}
+/* 景觀帶頁：標籤出現時彈出、揭曉的分區外框閃一下、升溫箭頭畫出來 */
+.lab{animation:fxLab .5s var(--spring) both;transform-box:fill-box;transform-origin:center}
+@keyframes fxLab{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#svg.fx-rev .reg.now{animation:fxNow 1.1s ease-out}
+@keyframes fxNow{0%{stroke-width:4}35%{stroke-width:13}100%{stroke-width:4}}
+#svg.fx-rev #pin line.mv{animation:fxMv .7s cubic-bezier(.5,0,.3,1) both}
+@keyframes fxMv{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+#svg.fx-rev #pin path.hd{animation:fxFadeIn .25s ease .6s both}
+
+/* ---- 換幕橫幅 ---- */
+.fx-act{position:absolute;left:20px;top:345px;width:1040px;height:170px;display:flex;align-items:center;justify-content:center;gap:30px;
+  background:rgba(22,33,30,.92);color:#fff;pointer-events:none;z-index:6;animation:fxAct 1.7s var(--ez) both}
+.fx-act span{font-size:36px;font-weight:800;color:#f0b79f;letter-spacing:.06em;animation:fxActT .6s var(--ez) .12s both}
+.fx-act b{font-size:78px;font-weight:900;letter-spacing:.04em;animation:fxActT .6s var(--ez) .2s both}
+@keyframes fxAct{0%{clip-path:inset(0 100% 0 0)}20%,76%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes fxActT{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+#fxc{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none;z-index:7}
+
+/* ---- 開場、幕卡、換頁遮罩 ---- */
+.fx-cover{position:fixed;inset:0;z-index:50;overflow:hidden;color:#fff;touch-action:none;
+  background:radial-gradient(1300px 900px at 50% 28%,#27483f 0%,#16211e 58%,#0d1513 100%)}
+.fx-box{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+.fx-plain{pointer-events:none;animation:fxFadeOut .4s ease both}
+.fx-leave{animation:fxFadeIn .34s ease both}
+.fx-up{animation:fxUpOut .65s cubic-bezier(.7,0,.2,1) both}
+@keyframes fxUpOut{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+.fx-up .fx-box>*{animation:fxCardBye .45s ease both}
+@keyframes fxCardBye{to{opacity:0;transform:translateY(-50px)}}
+.fx-cardA{position:absolute;left:0;right:0;top:318px;text-align:center;font-size:44px;font-weight:800;color:#f0b79f;letter-spacing:.3em;text-indent:.3em;animation:fxUp .6s var(--ez) .05s both;--dy:26px}
+.fx-cardT{position:absolute;left:0;right:0;top:392px;text-align:center;font-size:112px;font-weight:900;letter-spacing:.06em;animation:fxUp .7s var(--ez) .15s both;--dy:34px}
+.fx-cardL{position:absolute;left:650px;top:560px;width:300px;height:6px;border-radius:3px;background:#f08a5d;transform-origin:50% 50%;animation:fxLine .7s var(--ez) .3s both}
+@keyframes fxLine{from{transform:scaleX(0)}to{transform:none}}
+
+.fx-intro{cursor:pointer}
+.fx-dust{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+.fx-atom{position:absolute;left:715px;top:165px;width:170px;height:170px;animation:fxAtomIn .9s var(--spring) .1s both}
+.fx-atom b{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:100px;font-weight:900;
+  background:radial-gradient(circle at 34% 28%,#ffb489,#d9602f 48%,#8a3212 100%);animation:fxGlow 2.6s ease-in-out infinite}
+@keyframes fxAtomIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes fxGlow{0%,100%{box-shadow:0 0 50px rgba(240,138,93,.45),inset 0 -10px 24px rgba(0,0,0,.25)}50%{box-shadow:0 0 95px rgba(240,138,93,.8),inset 0 -10px 24px rgba(0,0,0,.25)}}
+.fx-eye{position:absolute;left:0;right:0;top:368px;text-align:center;font-size:30px;font-weight:700;color:#bfd0c9;letter-spacing:.24em;text-indent:.24em;animation:fxFadeIn .8s ease .5s both}
+.fx-title{position:absolute;left:0;right:0;top:408px;text-align:center;font-size:128px;font-weight:900;letter-spacing:.08em;text-indent:.08em;line-height:1.2}
+.fx-title span{display:inline-block;animation:fxLetter .75s var(--ez) both;animation-delay:calc(.45s + var(--i)*.085s)}
+@keyframes fxLetter{from{opacity:0;transform:translateY(46px) scale(.9);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+.fx-path{position:absolute;left:0;right:0;top:606px;display:flex;justify-content:center;align-items:center;gap:14px}
+.fx-path span{font-size:32px;font-weight:800;color:#eef3f0;padding:8px 28px;border-radius:999px;border:2px solid rgba(255,255,255,.4);animation:fxPop .5s var(--spring) both;animation-delay:calc(1.15s + var(--i)*.22s)}
+.fx-path span:last-child{background:#d9602f;border-color:#d9602f}
+.fx-path em{width:58px;height:4px;border-radius:2px;background:rgba(255,255,255,.55);position:relative;transform-origin:0 50%;animation:fxLineL .3s ease both;animation-delay:calc(1.3s + var(--i)*.22s)}
+.fx-path em::after{content:"";position:absolute;right:-2px;top:-7px;border-left:14px solid rgba(255,255,255,.75);border-top:9px solid transparent;border-bottom:9px solid transparent}
+@keyframes fxLineL{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:1}}
+.fx-cta{position:absolute;left:0;right:0;top:738px;text-align:center;font-size:38px;font-weight:800;letter-spacing:.12em;text-indent:.12em;
+  animation:fxFadeIn .6s ease 2.1s both,fxBreath 1.8s ease-in-out 2.7s infinite}
+@keyframes fxBreath{0%,100%{opacity:1;transform:none}50%{opacity:.5;transform:scale(.985)}}
+.fx-note{position:absolute;left:0;right:0;top:842px;text-align:center;font-size:22px;font-weight:600;color:#9fb3ab;animation:fxFadeIn .6s ease 2.3s both}
+/* 進場動畫用了 fill:both，所以離場也要用動畫蓋過去，單改 opacity 無效 */
+.fx-bye .fx-box>*:not(.fx-dust){animation:fxFadeOut .26s ease both}
+.fx-bye .fx-box>.fx-atom:not(.fx-dust){animation:fxAtomBye .3s ease both}
+@keyframes fxAtomBye{to{opacity:0;transform:scale(1.6)}}
