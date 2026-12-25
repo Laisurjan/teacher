@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地科天文期刊導讀 第 9 期</title>
+<meta name="description" content="本期四篇：紫外線高速攝影第一次看到閃電通道斷成一段一段（附台灣的巨大噴流研究）、大地震讓海岸瞬間下沉之後海浪會更兇（附康熙臺北湖）、羅曼太空望遠鏡的第一批影像、轉得太快卻沒有散掉的小行星。英文原文為主，中文導讀為輔。">
+<meta property="og:title" content="地科天文期刊導讀 第 9 期">
+<meta property="og:description" content="閃電斷成一段一段｜地震讓海岸往下掉｜羅曼望遠鏡的 3 億顆星｜轉太快的小行星為什麼沒散">
+<meta property="og:type" content="article">
+<style>
+:root{
+  --bg:#f7f5ef;--card:#ffffff;--ink:#1d1d1b;--muted:#5c5a54;--line:#e3dfd3;
+  --geo:#1f6f5f;--geo-bg:#e3f1ec;--astro:#3b3f8f;--astro-bg:#e7e8f6;
+  --adv:#9a4a12;--adv-bg:#f8e8d8;--quote:#f3efe3;--link:#1a5bb5;--tw:#b03a3a;--tw-bg:#fbeaea;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15161a;--card:#1f2127;--ink:#ececea;--muted:#b4b3ad;--line:#33363e;
+    --geo:#7fd1b9;--geo-bg:#1d332d;--astro:#a9adf0;--astro-bg:#272a4a;
+    --adv:#f0b07a;--adv-bg:#3d2a1a;--quote:#262830;--link:#8ab8ff;--tw:#ff9c9c;--tw-bg:#3a2222;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15161a;--card:#1f2127;--ink:#ececea;--muted:#b4b3ad;--line:#33363e;
+  --geo:#7fd1b9;--geo-bg:#1d332d;--astro:#a9adf0;--astro-bg:#272a4a;
+  --adv:#f0b07a;--adv-bg:#3d2a1a;--quote:#262830;--link:#8ab8ff;--tw:#ff9c9c;--tw-bg:#3a2222;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;font-weight:600;line-height:1.75;font-size:17px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+header.top{padding:40px 0 16px}
+header.top .brand{font-size:14px;letter-spacing:.12em;color:var(--muted)}
+header.top h1{font-size:30px;line-height:1.3;margin:6px 0 8px}
+header.top p{margin:0;color:var(--muted)}
+nav.issues{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav.issues a{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+nav.issues a:hover{border-color:var(--link)}
+nav.issues a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.issues a small{font-weight:600;color:inherit;opacity:.75;margin-left:4px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 28px}
+nav.toc ol{margin:0;padding-left:22px}
+nav.toc li{margin:4px 0}
+nav.toc a{text-decoration:none}
+nav.toc .tag{font-size:12px;margin-right:6px}
+.how{border-left:4px solid var(--line);padding:4px 16px;color:var(--muted);font-size:15px;margin:0 0 32px}
+.how p{margin:6px 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px 10px;margin:0 0 36px}
+@media(min-width:640px){article{padding:30px 32px 16px}}
+.kicker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:12px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.6}
+.tag.geo{background:var(--geo-bg);color:var(--geo)}
+.tag.astro{background:var(--astro-bg);color:var(--astro)}
+.tag.adv{background:var(--adv-bg);color:var(--adv)}
+.tag.base{background:var(--quote);color:var(--muted)}
+article h2{font-size:25px;line-height:1.35;margin:0 0 4px}
+article h3.en{font-size:17px;font-weight:600;font-style:italic;color:var(--muted);margin:0 0 14px;font-family:Georgia,"Times New Roman",serif}
+.src{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:10px 0;margin:0 0 18px}
+.src .go{display:inline-block;margin-top:4px;margin-right:10px;font-weight:700}
+figure{margin:0 0 20px}
+figure img{width:100%;height:auto;border-radius:10px;display:block;background:#000}
+figure .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){figure .two{grid-template-columns:1fr}}
+figcaption{font-size:13px;color:var(--muted);line-height:1.6;margin-top:8px}
+h4{font-size:15px;letter-spacing:.08em;color:var(--muted);margin:26px 0 8px;text-transform:uppercase}
+h4::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--muted);margin-right:8px;vertical-align:1px}
+article.geo h4::before{background:var(--geo)}
+article.astro h4::before{background:var(--astro)}
+ol.sum{padding-left:22px;margin:0}
+ol.sum li{margin:8px 0}
+blockquote.en{background:var(--quote);border-radius:12px;padding:16px 18px;margin:0 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.7}
+blockquote.en p{margin:0 0 10px}
+blockquote.en p:last-child{margin:0}
+.zh{padding:0 6px;color:var(--ink)}
+.zh p{margin:0 0 10px}
+dl.terms{margin:0;display:grid;grid-template-columns:1fr;gap:6px 0}
+dl.terms div{display:grid;grid-template-columns:minmax(120px,36%) 1fr;gap:10px;border-bottom:1px solid var(--line);padding:7px 0}
+dl.terms dt{margin:0;font-weight:700}
+dl.terms dt small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+dl.terms dd{margin:0;color:var(--ink);font-size:15.5px}
+ul.open{padding-left:22px;margin:0}
+ul.open li{margin:6px 0}
+ul.open li.warn{color:var(--tw)}
+.tw{background:var(--tw-bg);border-radius:12px;padding:14px 16px}
+.tw h4{margin-top:0;color:var(--tw)}
+.tw h4::before{background:var(--tw)}
+.tw p{margin:0 0 10px}
+.tw p:last-child{margin:0}
+.ask{border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0 0}
+.ask b{display:block;margin-bottom:4px}
+.adv-note{font-size:14.5px;color:var(--muted);margin:14px 0 0}
+details.check{margin:22px -4px 10px;border-top:1px solid var(--line);padding-top:8px}
+details.check summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 4px}
+details.check table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+details.check th,details.check td{text-align:left;vertical-align:top;padding:6px 6px;border-bottom:1px solid var(--line)}
+details.check th{color:var(--muted);font-weight:700;white-space:nowrap}
+details.check td:first-child{width:38%}
+details.check .warn{color:var(--tw);font-weight:700}
+section.next{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 28px}
+section.next h2{font-size:22px;margin:0 0 6px}
+section.next p.lead{color:var(--muted);margin:0 0 12px}
+section.next ol{padding-left:24px;margin:0}
+section.next li{margin:10px 0}
+section.next li b{display:block}
+section.next li span{color:var(--muted);font-size:15px}
+footer{font-size:13.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+footer p{margin:6px 0}
+.back{font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">地科天文期刊導讀 · EARTH &amp; SPACE READER</div>
+  <h1>第 9 期</h1>
+  <p>115 學年 12 月 19 日號（12 月 25 日補刊） · 地科 2 篇、天文 2 篇 · 原文全部可免費閱讀</p>
+</header>
+
+<nav class="issues" aria-label="期數">
+  <a href="../001/">第 1 期<small>10/25</small></a>
+  <a href="../002/">第 2 期<small>11/1</small></a>
+  <a href="../003/">第 3 期<small>11/7</small></a>
+  <a href="../004/">第 4 期<small>11/14</small></a>
+  <a href="../005/">第 5 期<small>11/21</small></a>
+  <a href="../006/">第 6 期<small>11/28</small></a>
+  <a href="../007/">第 7 期<small>12/5</small></a>
+  <a href="../008/">第 8 期<small>12/12</small></a>
+  <a href="../009/" aria-current="page">第 9 期<small>12/19</small></a>
+  <a href="../010/">第 10 期<small>12/26</small></a>
+</nav>
+
+<nav class="toc">
+  <ol>
+    <li><a href="#a1"><span class="tag geo">地科</span>用紫外線拍閃電，看到它斷成一段一段、還會脈動（附：從雲頂一路衝到電離層的「巨大噴流」，在鵝鑾鼻附近拍到）</a></li>
+    <li><a href="#a2"><span class="tag geo">地科</span>大地震會讓海岸瞬間往下掉兩公尺，之後的海浪更兇（附：1694 年的地震，可能讓臺北盆地變成一片大湖）</a></li>
+    <li><a href="#a3"><span class="tag astro">天文</span>羅曼太空望遠鏡第一批影像：不到一天，拍下銀河中心 3 億顆星</a></li>
+    <li><a href="#a4"><span class="tag astro">天文</span><span class="tag adv">進階</span>有些小行星轉得太快，照理說早該解體了</a></li>
+  </ol>
+</nav>
+
+<div class="how">
+  <p><b>怎麼讀</b>：每篇先看「三句話」，再讀英文「關鍵段」，然後點「讀原文」去讀完整英文。中文只是導讀，不是全譯。</p>
+  <p>讀完看「還沒解決的問題」，那才是真正有趣的地方。最後的「校對紀錄」列出導讀裡每個數字出自原文哪一段，歡迎抓錯。這一期是補刊。最短的是第 1 篇（約 330 個英文字）；進階篇在第 4 篇，用高一物理的圓周運動就能自己驗算主要結論，很建議拿紙筆來讀。第 2 篇有一個地科課本等級的錯誤，看看你能不能在讀導讀之前先抓到。</p>
+</div>
+
+<!-- ======================= A1 ======================= -->
+<article id="a1" class="geo">
+  <div class="kicker"><span class="tag geo">地科 · 大氣電學</span><span class="tag base">基礎</span><span>原文約 330 字 · 3 分鐘</span></div>
+  <h2>用紫外線拍閃電，看到它斷成一段一段、還會脈動</h2>
+  <h3 class="en">Rare UV Images Reveal a New Lightning Behavior</h3>
+  <div class="src">
+    Eos（AGU）Research Spotlight · 2026-12-14 · 作者 Nathaniel Scharping · 論文：Ding 等人，<i>Geophysical Research Letters</i>（2026），<a href="https://doi.org/10.1029/2026GL125258" target="_blank" rel="noopener">doi:10.1029/2026GL125258</a><br>
+    <a class="go" href="https://eos.org/research-spotlights/rare-uv-images-reveal-a-new-lightning-behavior" target="_blank" rel="noopener">讀原文 →</a>
+  </div>
+
+  <figure>
+    <img src="img/lightning.jpg" alt="從太空站拍的夜間地球：地平線弧線上方是星空，城市燈光拉成橘色短線，還有幾團藍白色的亮光" width="1200" height="798">
+    <figcaption>從國際太空站看到的閃電：藍白色的亮團是被閃電照亮的雲，橘紅色的條紋是城市燈光（曝光五秒，太空站在移動，所以糊掉）。中間偏左的一小段斜線是流星。2012 年 4 月 22 日攝於墨西哥灣上空。示意圖，不是這項研究的紫外線影像。圖：NASA（ISS030-E-260480，公有領域）。</figcaption>
+  </figure>
+
+  <h4>三句話</h4>
+  <ol class="sum">
+    <li>閃電的照片很多，但幾乎都是可見光。紫外線在空氣裡很快就被吸收，要靠得很近才拍得到。佛羅里達州蓋恩斯維爾的閃電觀測站用高速紫外線攝影機，在幾百公尺外拍到兩次雲對地閃電，一共 15 次回擊。</li>
+    <li>15 次裡有 14 次出現沒看過的現象：回擊開始後不到千分之一秒，閃電通道看起來斷成一段一段，而且這些片段以幾百微秒的週期明暗脈動。有時靠近通道底部還會出現一團發光體，研究者就叫它 "blob"（一坨），會反覆膨脹和收縮，好像在沿著通道打氣。</li>
+    <li>這種斷裂不是閃電快熄滅的樣子，因為通道還超過一萬 K，而且電流還在流。作者認為是細細的通道核心和外圍一大圈電暈互相作用造成的。那一團發光體是怎麼來的，他們說目前不知道。</li>
+  </ol>
+
+  <h4>原文關鍵段</h4>
+  <blockquote class="en" lang="en">
+    <p>In 14 of the 15, Ding et al. found evidence that the lightning channel fragments after the onset of the return stroke and that these fragmented channels pulsate with periods of hundreds of microseconds.</p>
+    <p>As the most striking part of the fragmented channel, the authors note the appearance in some cases of a luminous structure they call the “blob” near the bottom of the lightning channel. The blob expanded and contracted cyclically, apparently pumping charges along the channel. What exactly gives rise to the blob is not currently known, the authors say.</p>
+  </blockquote>
+  <div class="zh">
+    <p>15 次之中有 14 次，Ding 等人發現證據顯示，閃電通道在回擊開始之後斷裂成片段，而這些斷裂的通道以數百微秒的週期脈動。</p>
+    <p>作者指出，斷裂通道最引人注目的部分，是在某些情況下，靠近閃電通道底部會出現一個他們稱為「blob」的發光結構。這個發光體週期性地膨脹和收縮，看起來像在沿著通道輸送電荷。作者說，究竟是什麼產生了它，目前還不知道。</p>
+  </div>
+
+  <h4>術語表</h4>
+  <dl class="terms">
+    <div><dt>return stroke<small>回擊</small></dt><dd>我們眼睛看到的那一道強光。通道接通地面之後，累積的電荷快速流動。一次閃電可以有 20 次以上的回擊，所以閃電看起來會閃爍。</dd></div>
+    <div><dt>cloud-to-ground lightning<small>雲對地閃電</small></dt><dd>打到地面的閃電。多數閃電其實發生在雲裡。氣象署的落雷資料看的就是這一類。</dd></div>
+    <div><dt>negative flash<small>負閃電</small></dt><dd>把負電荷帶到地面的閃電，是雲對地閃電裡最常見的。</dd></div>
+    <div><dt>ultraviolet, UV<small>紫外線</small></dt><dd>波長比可見光短。這次用的是 290 到 370 奈米。</dd></div>
+    <div><dt>attenuate<small>衰減</small></dt><dd>光走得愈遠愈弱。空氣裡的分子會散射、吸收紫外線。</dd></div>
+    <div><dt>microsecond<small>微秒</small></dt><dd>百萬分之一秒。</dd></div>
+    <div><dt>continuing current<small>持續電流</small></dt><dd>回擊之後，通道裡還有較弱的電流繼續流一段時間。</dd></div>
+    <div><dt>M component<small>M 分量</small></dt><dd>持續電流期間突然變亮一下的現象。</dd></div>
+    <div><dt>corona<small>電暈</small></dt><dd>通道外圍被強電場游離、帶電的空氣。和太陽的日冕是同一個英文字。</dd></div>
+  </dl>
+
+  <h4>為什麼重要</h4>
+  <p>閃電是最常見的自然現象之一，人類研究了幾百年，結果換一個波段看，就看到從來沒見過的樣子。這和天文學家的經驗一樣：用紅外線、X 光看同一顆星，看到的是不同的東西。它也不只是好看：閃電的高溫會把空氣裡的氮和氧變成新的分子，課本氮循環裡的「閃電固氮」就是這件事，而原文說這個過程到現在也還沒有完全弄清楚。</p>
+
+  <h4>還沒解決的問題</h4>
+  <ul class="open">
+    <li>那一團發光體是什麼？作者直接說不知道。</li>
+    <li>「斷成一段一段」是通道真的斷了，還是有些段落在紫外線裡變暗？論文摘要的用詞是 "what appeared to be"（看起來像），而且指出整段期間都有穩定的電流通過。如果真的斷了，電流怎麼過得去？</li>
+    <li>只拍了兩次閃電，都在同一個地方，都是負閃電。別的閃電也會這樣嗎？</li>
+    <li class="warn"><b>找碴點</b>：Eos 說，愈後面的回擊，「脈動的週期」（pulsation periods）愈長。論文摘要寫的卻是愈後面的回擊，「脈動持續的時段」（pulsation time interval）愈長，可以到幾十毫秒。週期是「跳一下要多久」，時段是「總共跳了多久」，兩件完全不同的事。導讀採用論文的說法。請把兩句英文並排抄下來比較看看。</li>
+  </ul>
+
+  <div class="tw">
+    <h4>台灣連結：從雲頂一路衝到電離層的「巨大噴流」，在鵝鑾鼻附近拍到</h4>
+    <p>閃電不只往下打，也會往上衝。雷雨雲頂到太空邊緣之間，有各種一閃即逝的光，叫做「高空短暫發光現象」，包括紅色精靈、藍色噴流和巨大噴流。成功大學物理系的「紅色精靈研究團隊」在鵝鑾鼻附近觀測，拍到從雲頂一路衝到電離層的巨大噴流，2003 年登上 <i>Nature</i>。論文報告了五次：從大約 16 公里高的雲頂，直達 90 公里高的電離層。</p>
+    <p>成大團隊接著和加州大學柏克萊分校、日本東北大學合作，做出「高空大氣閃電影像儀」（ISUAL），裝在 2004 年升空的福爾摩沙衛星二號上，從太空往下找。光是 2004 年 7 月到 2007 年 6 月，它就記錄到 5,434 次「淘氣精靈」、633 次紅色精靈、657 次暈盤，和 13 次巨大噴流。最常見的竟然是最不起眼的淘氣精靈，而南海是它們的熱區之一。</p>
+    <p>兩個研究的精神很像：一個換了波段（紫外線），一個換了方向（從太空往下看），都讓大家以為很熟的閃電露出新的一面。</p>
+    <p>資料：<a href="https://doi.org/10.1038/nature01759" target="_blank" rel="noopener">2003 年 <i>Nature</i> 論文</a>、<a href="https://ir.lib.nycu.edu.tw/handle/11536/8465" target="_blank" rel="noopener">ISUAL 三年統計（2008 年 JGR 論文摘要）</a>、<a href="https://ur.ncku.edu.tw/userfiles/files/20250910064919618.pdf" target="_blank" rel="noopener">成大紅色精靈團隊歷程</a>。</p>
+  </div>
+
+  <div class="ask"><b>一個問題</b>人的眼睛只看得到可見光。如果你可以選一個波段（紫外線、紅外線、無線電波、X 光）重新拍一件日常的東西，你會拍什麼？你猜會看到什麼平常看不到的？</div>
+
+  <details class="check">
+    <summary>校對紀錄：導讀裡的每個數字出自原文哪裡</summary>
+    <table>
+      <tr><th>導讀說法</th><th>原文依據</th></tr>
+      <tr><td>可見光容易、紫外線難拍；回擊的說明；20 次以上</td><td>第 1 段。</td></tr>
+      <tr><td>蓋恩斯維爾、幾百公尺、兩次閃電、15 次回擊</td><td>第 2 段。</td></tr>
+      <tr><td>14／15、數百微秒</td><td>第 2 段（關鍵段第一段）。</td></tr>
+      <tr><td>回擊後不到千分之一秒</td><td>論文摘要（Crossref）。<span class="warn">只讀了摘要。</span></td></tr>
+      <tr><td>290–370 奈米</td><td>同上，論文摘要。</td></tr>
+      <tr><td>blob</td><td>第 3 段（關鍵段第二段）。</td></tr>
+      <tr><td>超過 10,000 K、核心與電暈的作用</td><td>第 4 段 "impulsive interactions between the narrow lightning channel core and the large corona region that surrounds it"。</td></tr>
+      <tr><td>電流還在流</td><td>論文摘要 "carrying a steady background current"。</td></tr>
+      <tr><td>週期 vs. 時段</td><td>Eos 第 2 段 "The pulsation periods were longer for strokes occurring later in the flash"；論文摘要 "For higher-order strokes, the pulsation time interval was longer, up to tens of milliseconds"。</td></tr>
+      <tr><td>台灣：五次、16 公里、90 公里</td><td><i>Nature</i> 2003 摘要（Europe PMC）。</td></tr>
+      <tr><td>台灣：鵝鑾鼻、團隊合作</td><td>成大「藏品暨校園文化資產研究計畫」文件。該文件說這是「亞洲第一張巨大噴流影像，隔年登上 Nature」。</td></tr>
+      <tr><td>ISUAL 數量與南海</td><td>2008 年 JGR 摘要。</td></tr>
+      <tr><td>閃電固氮、最常見為負閃電</td><td><span class="warn">課本常識，不在原文裡。</span>原文只說閃電會產生不同分子。</td></tr>
+    </table>
+  </details>
+</article>
+
+<!-- ======================= A2 ======================= -->
+<article id="a2" class="geo">
+  <div class="kicker"><span class="tag geo">地科 · 地震與海岸</span><span class="tag base">基礎</span><span>原文約 830 字 · 6 分鐘</span></div>
+  <h2>大地震會讓海岸瞬間往下掉兩公尺，之後的海浪更兇</h2>
+  <h3 class="en">Coastal Erosion Could Drastically Increase After Cascadia Quake</h3>
+  <div class="src">
+    Eos（AGU）· 2026-12-18 · 作者 Paige Francis · 研究在 AGU 2026 年會上發表（會議報告）<br>
+    <a class="go" href="https://eos.org/articles/coastal-erosion-could-drastically-increase-after-cascadia-quake" target="_blank" rel="noopener">讀原文 →</a>
+  </div>
+
+  <figure>
+    <img src="img/ghost.jpg" alt="平靜的河邊，一片枯黃的草澤上立著十幾根灰白色、沒有枝葉的高大枯樹幹，遠處是長得很茂密的深綠色森林" width="1033" height="604">
+    <figcaption>華盛頓州科帕利斯的「鬼森林」。這些樹死於 1699 到 1700 年之間的冬天，很可能是卡斯卡迪亞隱沒帶上一次大地震讓海岸下沉、海水淹進來造成的。樹輪記下了死亡的季節。遠處活著的森林，長在高潮線以上。圖：USGS（公有領域）。</figcaption>
+  </figure>
+
+  <h4>三句話</h4>
+  <ol class="sum">
+    <li>北美洲西岸外海的卡斯卡迪亞隱沒帶，上一次大地震是三百多年前，下一次可能達到規模 9。大家通常擔心搖晃和海嘯，但還有一件事較少人談：地震時陸地邊緣會突然下沉，海岸可能一下子低了 2 公尺，而且不會馬上回來。</li>
+    <li>華盛頓大學聖路易斯分校的博士生 Cesar Lopez 選了 32 個海岸，在電腦裡讓它們下沉 0.5、1、2 公尺，再配上高、低兩種海平面上升的情境，計算海浪打到岸邊時還剩多少能量。</li>
+    <li>結果：所有地點、所有情境，海浪的力量都變強，浪高中位數增加 1.4 公尺（48%）。影響最大的不是陡峭的海岸，而是平緩的淺灘：原本浪在很遠的地方就碎掉了，海岸一下沉，浪可以一路衝到岸邊才碎。</li>
+  </ol>
+
+  <h4>原文關鍵段</h4>
+  <blockquote class="en" lang="en">
+    <p>A subduction zone earthquake can cause the edge of the overriding plate to suddenly drop downward. In the Cascadia region, this sinking, or subsidence, could abruptly lower the coastline by as much as 2 meters, exposing new areas to ocean waves.</p>
+    <p>In areas where the coastline is gradually sloping into shallow water, the effect could be much more dramatic. Even a 0.5-meter drop will push the wave action much farther landward, delivering more power to the shore and increasing erosional hazards.</p>
+  </blockquote>
+  <div class="zh">
+    <p>隱沒帶地震可能使上覆板塊的邊緣突然往下掉。在卡斯卡迪亞地區，這種下沉（地層下陷）可能使海岸線突然降低多達 2 公尺，讓新的區域暴露在海浪之下。</p>
+    <p>在海岸平緩伸入淺水的地區，影響可能劇烈得多。即使只下降 0.5 公尺，也會把海浪的作用往陸地方向推得更遠，把更多能量送到岸邊，增加侵蝕的危害。</p>
+  </div>
+
+  <h4>術語表</h4>
+  <dl class="terms">
+    <div><dt>subduction zone<small>隱沒帶</small></dt><dd>一個板塊鑽到另一個板塊底下的地方。台灣東北外海的琉球海溝、南邊的馬尼拉海溝都是。</dd></div>
+    <div><dt>overriding plate<small>上覆板塊</small></dt><dd>在上面、沒有鑽下去的那個板塊。平常被卡住往內擠、邊緣慢慢翹起來，地震時彈開，靠陸地的一側就掉下去。</dd></div>
+    <div><dt>coseismic subsidence<small>同震沉陷</small></dt><dd>地震當下發生的下沉。和抽地下水造成的慢速地層下陷不同。</dd></div>
+    <div><dt>coastal erosion<small>海岸侵蝕</small></dt><dd>海浪把岸邊的岩石和沙帶走。</dd></div>
+    <div><dt>bluff / cliff<small>土崖／岩崖</small></dt><dd>原文說 bluff 比較圓緩，cliff 是岩石的峭壁。</dd></div>
+    <div><dt>breaking wave<small>碎浪</small></dt><dd>浪碰到淺水站不穩而翻倒，大部分能量在這時放掉。</dd></div>
+    <div><dt>median<small>中位數</small></dt><dd>把所有結果排成一列，正中間的那個。少數極端值不會影響它。</dd></div>
+    <div><dt>emissions scenario<small>排放情境</small></dt><dd>假設未來排放多少溫室氣體。通常會同時算高、低兩種來比較。</dd></div>
+  </dl>
+
+  <h4>為什麼重要</h4>
+  <p>課本教地震災害，常列的是搖晃、土壤液化、海嘯、山崩。這篇補上一個時間尺度不同的災害：地震幾分鐘就結束，但海岸線的高度改變會持續幾十年，每一次大浪都會打在新的位置上。它也把兩個常被分開教的題目接在一起：海平面上升和地震。對一個站在海邊的人來說，海升高一公尺和地降低一公尺，結果是一樣的，差別在於一個要花上百年，一個只要幾分鐘。</p>
+
+  <h4>還沒解決的問題</h4>
+  <ul class="open">
+    <li>陸地之後會慢慢回升，但要幾十年。這段期間被侵蝕掉的海岸還長得回來嗎？文章說可能永遠不會完全恢復。</li>
+    <li>南段未來 50 年內發生規模 8 以上地震的機率約 30%，整條斷層一起破裂、規模 9 的機率約 10 到 15%。這是機率，不是時間表。</li>
+    <li>最極端的例子，全年波浪能量增加「將近一百萬倍」。這是哪一種海岸、原本的能量有多小？文章沒有說。原本幾乎是零的時候，倍數會大得嚇人。</li>
+    <li class="warn"><b>找碴點一（地科課本等級）</b>：文章說，卡斯卡迪亞是「太平洋板塊」被推到北美板塊下面。翻開課本的板塊圖看看：太平洋板塊和北美板塊在加州是互相錯動（聖安地列斯斷層），而在華盛頓州、奧勒岡州外海隱沒下去的，是一塊小小的「胡安．德富卡板塊」。</li>
+    <li class="warn"><b>找碴點二</b>：文章說規模 9 的地震「釋放的能量等於 1.8 兆噸炸藥」。用常見的公式 log E = 4.8 + 1.5M（E 的單位是焦耳）算算看，1 噸 TNT 是 4.18 × 10⁹ 焦耳。導讀算出來大約是 4.8 億噸，差了將近四千倍。是公式算的東西不同，還是有人弄錯單位？導讀沒有找到答案。</li>
+  </ul>
+
+  <div class="tw">
+    <h4>台灣連結：1694 年的地震，可能讓臺北盆地變成一片大湖</h4>
+    <p>1697 年，郁永河到北投採硫磺，坐船進了關渡，看到的不是平原，而是「渺無涯涘」的大湖，淺的地方還有竹子的樹梢露出水面。當地人張大告訴他，三年前（1694 年）四月「地動不休」，原住民害怕搬走，不久土地就「陷為巨浸」。這就是《裨海紀遊》裡著名的「康熙臺北湖」。</p>
+    <p>中研院地球所的趙丰在《科學人》2011 年 11 月號解釋：臺北盆地沿著西緣的山腳斷層往西傾斜下陷了幾公尺，海水從淡水河口倒灌，淹出不下 100 平方公里的水域，後來不到 50 年就被泥沙淤平。他說盆地的地層顯示，這種事大約每 500 到 1,000 年發生一次，每次陷落 2 到 4 公尺，和卡斯卡迪亞的數字差不多。</p>
+    <p>兩邊的差別也要看清楚：卡斯卡迪亞是隱沒帶的逆衝大地震，山腳斷層是盆地邊緣的正斷層；一個面對大洋的浪，一個在盆地裡面。而且關於那次地震，趙丰自己說，唯一找得到的文獻紀錄就是郁永河轉述的這段話。</p>
+    <p>資料：<a href="https://www.earth.sinica.edu.tw/storage/report/35-c73d9816336c22f81f3288f062b0f9f8-compressed-1672716776AafOT.pdf" target="_blank" rel="noopener">趙丰〈康熙、台北、湖〉，《科學人》2011 年 11 月號</a>。</p>
+  </div>
+
+  <div class="ask"><b>一個問題</b>科帕利斯的枯樹、《裨海紀遊》的一段對話，都是三百多年前大地震留下的「證人」。如果三百年後的人想知道 2024 年花蓮地震發生過什麼，你覺得什麼東西會留到那時候？</div>
+
+  <details class="check">
+    <summary>校對紀錄：導讀裡的每個數字出自原文哪裡</summary>
+    <table>
+      <tr><th>導讀說法</th><th>原文依據</th></tr>
+      <tr><td>三百多年前、可能規模 9 以上</td><td>第 2 段。</td></tr>
+      <tr><td>下沉最多 2 公尺</td><td>第 4 段（關鍵段第一段）。USGS 2025 年新聞稿也寫 0.5 到 2 公尺。</td></tr>
+      <tr><td>32 個地點、0.5／1／2 公尺、兩種排放情境</td><td>"Building the Model" 第 1 段。</td></tr>
+      <tr><td>中位數 1.4 公尺、48%</td><td>同節 "the model showed a median wave height increase of 1.4 meters, or 48%"。</td></tr>
+      <tr><td>陡岸影響小、緩岸影響大</td><td>同節第 5–6 段（關鍵段第二段）。</td></tr>
+      <tr><td>將近一百萬倍</td><td>Masteller 的話 "the total annual wave power increases by a factor of almost a million"。</td></tr>
+      <tr><td>30%、10–15%</td><td>"Future Projections" 第 1 段。</td></tr>
+      <tr><td>太平洋板塊</td><td>第 2 段 "the Pacific plate is being forced beneath the North American plate"。<span class="warn">板塊名稱的更正是導讀依課本板塊圖提出的。</span></td></tr>
+      <tr><td>1.8 兆噸</td><td>第 2 段 "1.8 trillion tons of explosives"。<span class="warn">4.8 億噸是導讀計算：log E = 4.8 + 13.5 = 18.3，E ≈ 2.0 × 10¹⁸ 焦耳，除以 4.18 × 10⁹。</span></td></tr>
+      <tr><td>會議報告</td><td><span class="warn">12 月 9 日年會發表，導讀沒有找到正式論文。</span></td></tr>
+      <tr><td>圖：1699–1700 年冬天</td><td>USGS 圖片說明 "died in the winter of 1699–1700"。</td></tr>
+      <tr><td>台灣：郁永河、1694 年、100 平方公里、2–4 公尺、500–1,000 年</td><td>趙丰的文章全文。<span class="warn">這是科普文章。學界對康熙臺北湖的範圍與成因有不同意見，導讀沒有逐一比對論文。</span></td></tr>
+      <tr><td>山腳斷層是正斷層</td><td><span class="warn">導讀補充；趙丰的文章描述的是盆地擴張下陷。</span></td></tr>
+    </table>
+  </details>
+</article>
+
+<!-- ======================= A3 ======================= -->
+<article id="a3" class="astro">
+  <div class="kicker"><span class="tag astro">天文 · 太空望遠鏡</span><span class="tag base">基礎</span><span>原文約 1,050 字 · 8 分鐘</span></div>
+  <h2>羅曼太空望遠鏡第一批影像：不到一天，拍下銀河中心 3 億顆星</h2>
+  <h3 class="en">NASA’s Roman Reveals Milky Way Heart, Home of Monster Black Hole</h3>
+  <div class="src">
+    NASA 戈達德太空飛行中心 · 2026-12-07<br>
+    <a class="go" href="https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/" target="_blank" rel="noopener">讀原文（可放大看影像） →</a>
+  </div>
+
+  <figure>
+    <img src="img/roman.jpg" alt="近乎正方形的銀河中心影像，邊緣呈鋸齒狀：上方偏藍，中間一帶是橘褐色的塵埃與密密麻麻的星點，中央偏左有一處特別亮的橘色區域" width="838" height="929">
+    <figcaption>羅曼太空望遠鏡拍的銀河系中心，由 28 個視野拼成，所以邊緣像鋸齒。原圖有 100 億像素、超過 3 億顆星，這裡縮得很小，請點「讀原文」去放大看。中間最亮的小橘點附近藏著銀河系的超大質量黑洞，黑洞本身看不到。圖：NASA、STScI、Caltech/IPAC；影像處理：Alyssa Pagan、Joseph DePasquale、Robert Hurt、Dario Fadda、Maxime Rizzo。</figcaption>
+  </figure>
+
+  <h4>三句話</h4>
+  <ol class="sum">
+    <li>羅曼太空望遠鏡 2026 年 8 月 30 日升空，12 月 7 日公開第一批影像。這一張拍銀河系的中心，花不到一天，有 100 億像素，超過 3 億顆星。拍的時候連對焦都還沒調到最準，計畫科學家說這是它「剛睡醒、眼睛還矇矓」的樣子。</li>
+    <li>它的特長是又廣又清楚。多數望遠鏡只能選一種：看得廣，或看得細。以後它會在五年任務裡花 438 天盯著銀河中心，每 12 分鐘拍一次，把照片串成「影片」，看哪些星突然變亮或變暗。</li>
+    <li>盯著看是為了找行星。一種方法是微重力透鏡：前面的天體剛好經過，重力把後面恆星的光彎折、放大；這能找到像太陽系這樣的行星，甚至不繞任何恆星的「流浪行星」。另一種是凌日，行星擋住一點星光，預計可以找到 10 萬顆。</li>
+  </ol>
+
+  <h4>原文關鍵段</h4>
+  <blockquote class="en" lang="en">
+    <p>“We have some photos but not many movies of this region,” said Jessica Lu, an astronomy professor at the University of California-Berkeley and co-spokesperson for the Roman Science Collaboration, a group of more than 1,000 astronomers planning to use Roman. “The movies will show how the stars and black holes there will flicker and flare.”</p>
+    <p>Individual stars can twinkle in ways that reveal the presence of planets, which are the survey’s main targets. Roman will stare toward the crowded core of the Milky Way to watch for microlensing events, which occur when an object such as a star, black hole, or planet warps the light of an unrelated background star as they nearly align from Roman’s viewpoint.</p>
+  </blockquote>
+  <div class="zh">
+    <p>「這個區域我們有一些照片，但沒有多少影片，」Jessica Lu 說。她是加州大學柏克萊分校的天文學教授，也是羅曼科學合作組織的共同發言人，這個組織有超過 1,000 位計畫使用羅曼望遠鏡的天文學家。「這些影片會顯示那裡的恆星和黑洞怎麼閃爍、怎麼突然增亮。」</p>
+    <p>個別恆星閃爍的方式可以透露行星的存在，而行星正是這項巡天的主要目標。羅曼會凝視銀河系擁擠的核心，留意微重力透鏡事件：當恆星、黑洞或行星這類天體，從羅曼的角度看幾乎和一顆不相干的背景恆星排成一線時，就會使那顆恆星的光彎折。</p>
+  </div>
+
+  <h4>術語表</h4>
+  <dl class="terms">
+    <div><dt>galactic bulge<small>銀河核球</small></dt><dd>銀河系中央鼓起來、恆星最密集的部分。</dd></div>
+    <div><dt>mosaic<small>拼接影像</small></dt><dd>很多張小圖拼成一張大圖。</dd></div>
+    <div><dt>microlensing<small>微重力透鏡</small></dt><dd>重力讓光線彎折，像放大鏡一樣讓後面的星短暫變亮。愛因斯坦廣義相對論的應用。</dd></div>
+    <div><dt>transit<small>凌日</small></dt><dd>行星從恆星前面經過，讓星光變暗一點點。</dd></div>
+    <div><dt>rogue planet<small>流浪行星</small></dt><dd>不繞任何恆星、自己在太空中飄的行星。</dd></div>
+    <div><dt>habitable zone<small>適居帶</small></dt><dd>離恆星的距離剛好，行星表面可能有液態水。</dd></div>
+    <div><dt>asteroseismology<small>星震學</small></dt><dd>看恆星亮度的微小振動來推算內部，和用地震波看地球內部是同一個道理。</dd></div>
+    <div><dt>commissioning<small>調校期</small></dt><dd>升空之後、正式觀測之前的測試階段。</dd></div>
+    <div><dt>planetary nebula<small>行星狀星雲</small></dt><dd>老年恆星拋出的氣體，和行星沒有關係，只是早期望遠鏡裡看起來像。</dd></div>
+  </dl>
+
+  <h4>為什麼重要</h4>
+  <p>過去的天文照片大多是「拍一張很漂亮的」，羅曼要做的是「同一個地方拍五萬張」。這會改變能問的問題：一張照片告訴你那裡有什麼，一部影片才告訴你那裡發生了什麼。第 1 期的白矮星、第 7 期的恆星合併，都是有人剛好在對的時間看著才發現的；以後這種「剛好」會變成常態。這批資料會公開，前提是有人會處理，所以寫程式和統計對未來的天文學家可能比肉眼看望遠鏡更重要。</p>
+
+  <h4>還沒解決的問題</h4>
+  <ul class="open">
+    <li>銀河中心的超大質量黑洞周圍，有沒有幾百甚至幾千顆小黑洞？Lu 說「應該有」，羅曼「或許」能第一次看到它們。</li>
+    <li>流浪行星有多少？是在太空中自己形成的，還是被踢出來的？</li>
+    <li>要從每 12 分鐘一批、每批幾億顆星裡找出幾個小時的變化，靠人看是不可能的。用程式找的時候，怎麼知道它漏掉了什麼？文章沒有談。</li>
+    <li class="warn"><b>找碴點</b>：標題說「怪物黑洞的家」，內文又說黑洞在影像裡「發出熾熱的橘光」（glows a fiery orange），但同一篇也說它「看不見地潛伏著」（lurking unseen）。黑洞到底看得到還是看不到？仔細讀那句 "very core of our galaxy, which glows a fiery orange"，which 指的是黑洞，還是銀河核心？這是一題很好的英文文法題，也是一題天文題。</li>
+  </ul>
+
+  <div class="ask"><b>一個問題</b>如果有一座望遠鏡可以連續五年、每 12 分鐘拍一張你家附近的同一個角落，你最想用它回答什麼問題？哪些事情一張照片永遠看不出來？</div>
+
+  <details class="check">
+    <summary>校對紀錄：導讀裡的每個數字出自原文哪裡</summary>
+    <table>
+      <tr><th>導讀說法</th><th>原文依據</th></tr>
+      <tr><td>不到一天、100 億像素、超過 3 億顆星</td><td>第 2 段 McEnery："In under a day, we captured a 10-gigapixel image containing over 300 million stars"。</td></tr>
+      <tr><td>剛睡醒的比方、對焦還沒調準</td><td>"bleary-eyed view, collected before its focus was precisely tuned"。</td></tr>
+      <tr><td>8 月 30 日升空</td><td>下一段。</td></tr>
+      <tr><td>438 天、五年、每 12 分鐘</td><td>再下一段。</td></tr>
+      <tr><td>微重力透鏡、流浪行星</td><td>關鍵段第二段與其後兩段。</td></tr>
+      <tr><td>10 萬顆凌日行星；30 萬顆紅巨星</td><td>後續兩段 "a type of shadow play will reveal 100,000 transiting planets"。</td></tr>
+      <tr><td>幾百或幾千顆小黑洞</td><td>Lu："hundreds or maybe even thousands of them"。</td></tr>
+      <tr><td>28 個視野</td><td>圖說 "It stitches together 28 Roman fields of view"。</td></tr>
+      <tr><td>五萬張</td><td><span class="warn">導讀計算：438 天 × 每天 120 次 = 52,560 次。原文沒有寫總張數；而且「slices」表示不是每次都拍同一塊，所以是粗估。</span></td></tr>
+      <tr><td>資料公開</td><td>第 7 期第 4 篇的 NASA 文章提到羅曼的巡天資料會公開；本篇沒有寫。</td></tr>
+      <tr><td>寫程式比較重要</td><td><span class="warn">導讀的看法。</span></td></tr>
+    </table>
+  </details>
+</article>
+
+<!-- ======================= A4 ======================= -->
+<article id="a4" class="astro">
+  <div class="kicker"><span class="tag astro">天文 · 小行星物理</span><span class="tag adv">進階</span><span>原文約 1,650 字 · 12 分鐘（預印本另計）</span></div>
+  <h2>有些小行星轉得太快，照理說早該解體了</h2>
+  <h3 class="en">These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?</h3>
+  <div class="src">
+    Quanta Magazine · 2026-12-16 · 作者 Robin George Andrews · 預印本：Vavilov、Eggl、Greenstreet（2026-10-06，<b>尚未經同儕審查</b>）<br>
+    <a class="go" href="https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/" target="_blank" rel="noopener">讀原文 →</a>
+    <a class="go" href="https://arxiv.org/abs/2610.07584" target="_blank" rel="noopener">預印本（arXiv） →</a>
+  </div>
+
+  <figure>
+    <img src="img/dimorphos.jpg" alt="灰色的橢圓形小行星，表面布滿大大小小的石塊，沒有明顯的隕石坑，背景全黑" width="1024" height="1024">
+    <figcaption>小行星 Dimorphos，2022 年 9 月 26 日 DART 探測器撞上它之前不久拍的。看得出來它像一堆石頭鬆鬆地聚在一起，也就是「碎石堆」。示意圖：這是文章拿來對照的小行星，不是那些轉很快的小行星；它們太遠太小，只看得到一個光點。圖：NASA／約翰霍普金斯大學應用物理實驗室。</figcaption>
+  </figure>
+
+  <h4>三句話</h4>
+  <ol class="sum">
+    <li>多數小行星是「碎石堆」，靠自己微弱的重力聚在一起。如果每 2.2 小時就轉一圈以上，赤道上的石頭會被甩出去，所以天文學家幾十年來都相信，直徑超過 150 到 200 公尺的小行星不會轉得比這個更快。這叫「自轉障壁」。</li>
+    <li>智利的魯賓天文台才剛試拍，Dmitrii Vavilov 等人就在早期資料裡找到 66 顆超快自轉的小行星，幾乎都大於 150 公尺。最誇張的兩顆直徑超過 2 公里，大約五分鐘就轉一圈；其中一顆 2.5 公里、4.18 分鐘，是目前所知最大的超快自轉小行星。</li>
+    <li>它們一定比碎石堆結實得多。作者猜想，它們可能是早期太陽系大型小行星被撞碎後的內部碎片，像是地核、地函的殘骸。這也和防衛地球有關：撞一堆碎石和撞一整塊硬石頭，效果差很多。</li>
+  </ol>
+
+  <h4>原文關鍵段</h4>
+  <blockquote class="en" lang="en">
+    <p>If you spin them fast, they just disappear</p>
+  </blockquote>
+  <div class="zh">
+    <p>「你讓它們轉得很快，它們就不見了。」（華盛頓大學天文學家 Dmitrii Vavilov，說的是一般的小行星）</p>
+    <p>Quanta 的文章有版權，這裡只引一句。請打開原文，讀從 "Scientists have a rule of thumb" 開始、連續兩段，邊讀邊把數字抄下來：速度的界線是多少？大小的界線是多少？新找到的 66 顆，各超過了哪一條界線？再想一想，為什麼「小」的小行星就可以轉很快？</p>
+  </div>
+
+  <h4>術語表</h4>
+  <dl class="terms">
+    <div><dt>rubble pile<small>碎石堆</small></dt><dd>由小石塊靠重力鬆鬆聚成的小行星。貝努（第 8 期）和 Dimorphos 都是。</dd></div>
+    <div><dt>spin barrier<small>自轉障壁</small></dt><dd>碎石堆不解體的最快轉速，約 2.2 小時一圈。</dd></div>
+    <div><dt>superfast rotator<small>超快自轉體</small></dt><dd>轉得比 2.2 小時一圈還快的小行星。</dd></div>
+    <div><dt>monolith<small>整塊岩石</small></dt><dd>內部沒有鬆散縫隙的一大塊石頭。</dd></div>
+    <div><dt>cohesion<small>內聚力</small></dt><dd>讓物體不散開、又不是重力的力，例如岩石本身的強度。論文摘要說這些小行星必須有很強的內聚力。</dd></div>
+    <div><dt>differentiation<small>分化（分異）</small></dt><dd>熔化之後重的往下沉、輕的往上浮，分出地核和地函。地球和小行星灶神星都經歷過。</dd></div>
+    <div><dt>C-type asteroid<small>C 型小行星</small></dt><dd>含碳、含水礦物多的小行星，通常比較鬆脆。</dd></div>
+    <div><dt>preprint<small>預印本</small></dt><dd>還沒經過同儕審查就先公開的論文。</dd></div>
+    <div><dt>light curve<small>光變曲線</small></dt><dd>亮度隨時間的變化。小行星形狀不規則，一邊轉一邊忽明忽暗，由此推出自轉週期。Quanta 沒有用這個詞，但整篇的證據就是它。</dd></div>
+  </dl>
+
+  <h4>為什麼重要</h4>
+  <p>這是一個「規則被打破」的故事，而且那條規則你自己就推得出來。2.2 小時不是憑經驗湊出來的神祕數字，它就藏在圓周運動和萬有引力兩條公式裡。規則破了不代表物理錯了，而是前提錯了：公式假設小行星只靠重力維持，這些小行星不是。NASA 2022 年的 DART 任務成功推動了一顆碎石堆，有一部分是靠噴出來的碎石幫忙反推；如果來的是一塊硬石頭，就沒有這個額外的推力了，可能要撞好幾次。</p>
+
+  <h4>還沒解決的問題</h4>
+  <ul class="open">
+    <li>它們到底是什麼做的？顏色看起來像鬆脆的 C 型小行星，轉速卻要求它非常結實。文章把這個矛盾直接攤開，沒有解決。</li>
+    <li>它們是怎麼轉到這麼快的？文章提到碰撞和陽光加熱造成的微小推力，但沒有說這 66 顆各是哪一種。</li>
+    <li>「地核碎片」的說法怎麼驗證？需要更準的密度、顏色，或者派探測器去看。</li>
+    <li>魯賓天文台未來十年預計會找到 370 萬顆新的小行星。到時候 66 顆會變成多少？比例會不會推翻「多數是碎石堆」的看法？</li>
+    <li class="warn"><b>找碴點</b>：週期是從亮度變化推出來的，這一步有多可靠？論文摘要自己說，取樣稀疏又不規則，會產生很多「假的」週期，所以他們發明了新方法來替每顆小行星計算可信度。Quanta 的文章完全沒有提到這件事，也只用一個字 "preprint" 帶過它還沒有經過審查。如果真正的週期是五分鐘的好幾十倍，結論還站得住嗎？</li>
+  </ul>
+
+  <div class="ask"><b>一個問題</b>想像你站在那顆 2.5 公里、4 分鐘轉一圈的小行星赤道上（假設你被綁住了）。鬆開繩子會發生什麼事？你會「掉」到哪裡去？星空看起來又是什麼樣子？</div>
+  <p class="adv-note">進階讀法：拿出高一物理，三步驟驗算這篇的主張。① 赤道上一塊石頭要跟著轉，需要向心加速度 a = 4π²r／T²。② 小行星自己的重力只能提供 g = GM／r² = (4/3)πGρr。③ 令兩者相等，r 會消掉，得到最短週期 T = √(3π／Gρ)，只跟密度有關，跟大小無關！代入 G = 6.67 × 10⁻¹¹、密度每立方公尺 2,250 公斤，你會得到大約 7,900 秒，正好是 2.2 小時。接著把那顆 2.5 公里、4.18 分鐘的小行星代進 ①，再和 ② 比：導讀用密度 2,000 算出來，需要的力大約是它重力的一千倍。所以它一定有別的力量在撐，這就是論文摘要說的「內聚力」。</p>
+
+  <details class="check">
+    <summary>校對紀錄：導讀裡的每個數字出自原文哪裡</summary>
+    <table>
+      <tr><th>導讀說法</th><th>原文依據</th></tr>
+      <tr><td>2.2 小時、150–200 公尺</td><td>"Scientists have a rule of thumb" 一段。</td></tr>
+      <tr><td>66 顆、幾乎都大於 150 公尺、兩顆至少 2 公里</td><td>同段。</td></tr>
+      <tr><td>5.34 分鐘與 4.18 分鐘、2.5 公里</td><td>"Most remarkable are the two giants" 一段。</td></tr>
+      <tr><td>C 型、鬆脆</td><td>"Based on their color" 一段。</td></tr>
+      <tr><td>大型小行星內部的碎片</td><td>Greenstreet 的話 "may be the shards of the interiors of seriously large asteroids that formed early on"。</td></tr>
+      <tr><td>DART 的額外推力、需要多次撞擊</td><td>文末三段，Rǎducan。</td></tr>
+      <tr><td>370 萬顆</td><td>"Rubin, sitting atop a Chilean mountain" 一段。</td></tr>
+      <tr><td>假週期、內聚力、小行星編號 491384 與 566130</td><td>arXiv:2610.07584 摘要 "sparse and irregular sampling produces many false periodogram minima"、"they must have significant internal cohesion"。<span class="warn">只讀了摘要。</span></td></tr>
+      <tr><td>最短週期 ≈ 2.2 小時</td><td><span class="warn">導讀計算：√(3π ÷ (6.67×10⁻¹¹ × 2250)) ≈ 7,920 秒。密度 2,250 是為了對上 2.2 小時而選的合理值，不是量到的。</span></td></tr>
+      <tr><td>約一千倍</td><td><span class="warn">導讀計算：r = 1,250 公尺、T = 251 秒，a ≈ 0.78 m/s²；g ≈ 7.0 × 10⁻⁴ m/s²（密度 2,000），比值約 1,100。</span></td></tr>
+      <tr><td>光變曲線</td><td><span class="warn">導讀補充的名詞，對應摘要的 "Time-resolved photometry"。</span></td></tr>
+      <tr><td>圖：2022 年 9 月 26 日</td><td>NASA「DART’s Final Images Prior to Impact」頁面。</td></tr>
+    </table>
+  </details>
+</article>
+
+<!-- ======================= NEXT ======================= -->
+<section class="next">
+  <h2>這一期沒選上的文章</h2>
+  <p class="lead">補刊不列候選，改列三篇同一段時間刊出、沒排進來的文章，有興趣可以自己點。</p>
+  <ol>
+    <li><b>大峽谷的石頭記得，12.5 億年前一天只有 19 小時</b><span>Eos／Nature Geoscience，12/15。岩層的間隔記下了地球軌道的節奏，反推出當時的月球比現在近約一成。地科／地球歷史，和天文課的月球潮汐接得上。<a href="https://eos.org/articles/grand-canyon-rocks-trace-the-length-of-an-ancient-day" target="_blank" rel="noopener">原文</a></span></li>
+    <li><b>海平面上升的影響，可以沿著河往內陸走兩百多公里</b><span>Eos，12/11。分析美國 300 多個潮位站，連紐約州的內陸城市都受影響。地科／水文。<a href="https://eos.org/articles/the-effects-of-sea-level-rise-can-travel-far-inland-study-finds" target="_blank" rel="noopener">原文</a></span></li>
+    <li><b>小行星的灰塵，畫出太陽系早期的磁場地圖</b><span>Eos，12/11。天文／太陽系形成。<a href="https://eos.org/articles/asteroid-dust-records-a-magnetic-map-of-the-early-solar-system" target="_blank" rel="noopener">原文</a></span></li>
+  </ol>
+</section>
+
+<footer>
+  <p><b>關於這份導讀</b>：文章由編者挑選，中文導讀、翻譯與術語表由 AI（Claude）協助撰寫，編者讀過但不是科學專業。科學內容一律以英文原文和論文為準；發現導讀講錯、講淺的地方，就是最好的閱讀成果。</p>
+  <p><b>授權</b>：原文只做短篇引用並附連結；圖片僅使用公有領域（NASA、USGS）與 NASA／約翰霍普金斯大學、NASA／STScI／Caltech/IPAC 的影像，授權資訊見各圖說。Eos 文章依 CC BY-NC-ND 3.0 引用；NASA 文字為公有領域；Quanta 文章有版權，只引短句並附連結；各論文摘要、《科學人》與成功大學文件僅引述重點並附出處。</p>
+  <p class="back"><a href="../">← 所有期數</a></p>
+</footer>
+
+</div>
+</body>
+</html>
