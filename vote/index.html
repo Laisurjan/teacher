@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#173a2e">
+<title>這學期的幹部怎麼選</title>
+<meta property="og:title" content="這學期的幹部怎麼選">
+<meta property="og:description" content="登記、投票、回饋，三個新做法。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://laisurjan.github.io/teacher/vote/">
+<meta property="og:image" content="https://laisurjan.github.io/teacher/vote/poster.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#173a2e;color:#fff;font:700 18px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px}
+h1{margin:0;font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:900;text-align:center}
+video{width:min(100%,calc((100vh - 190px)*16/9));min-width:min(100%,300px);aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button,a.b{font:inherit;font-weight:900;min-height:48px;padding:9px 20px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;text-decoration:none;cursor:pointer}
+button{background:#fff;color:#173a2e}
+:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+footer{font-size:.82rem;color:#cfe0d6;text-align:center}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<h1>這學期的幹部怎麼選</h1>
+<video id="v" src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<nav><button id="full" type="button">全螢幕播放</button><a class="b" href="https://hlc-classvote.web.app/">前往投票網站</a></nav>
+<footer>旁白為合成語音，畫面為模擬資料。<br>配樂：“Inspired” Kevin MacLeod（<a href="https://incompetech.com/">incompetech.com</a>），<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+<script>
+const v = document.getElementById('v');
+document.getElementById('full').onclick = () => {
+  v.play();
+  if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
+  else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   // iPhone
+};
+</script>
+</body>
+</html>
