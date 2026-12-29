@@ -11,7 +11,7 @@
 <meta property="og:title" content="INDUSTRY DOOMSDAY DEFENSE｜產業末日塔防">
 <meta property="og:description" content="你的隊伍，救得了這座村莊嗎？59 秒預告片">
 <meta property="og:url" content="https://laisurjan.github.io/teacher/doomsday/">
-<meta property="og:image" content="https://laisurjan.github.io/teacher/doomsday/og.jpg">
+<meta property="og:image" content="https://laisurjan.github.io/teacher/doomsday/og.jpg?v=1229">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@ main{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justif
 #stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto}
 video,#cover{position:absolute;inset:0;width:100%;height:100%}
 video{object-fit:contain;background:#000}
-#cover{border:0;padding:0;background:#000 url(poster.jpg) center/cover;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s}
+#cover{border:0;padding:0;background:#000 url(poster.jpg?v=1229) center/cover;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s}
 #cover[hidden]{display:block;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .35s}
 /* 播放鍵＝DOOMSDAY 的齒輪 O */
 .gear{position:absolute;left:27.17%;top:48.6%;width:8.3%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:rgba(10,0,0,.55);box-shadow:0 0 3cqw .4cqw rgba(255,50,20,.55);animation:heat 2.4s ease-in-out infinite}
@@ -71,7 +71,7 @@ const say = t => { msg.hidden = !t; msg.textContent = t || ''; };
 // 大螢幕用 1080p，手機用 720p 省流量
 const big = () => Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1) >= 1500 && Math.min(screen.width, screen.height) >= 700;
 function play() {
-  if (!v.currentSrc || v.error) { v.src = big() ? 'trailer-1080.mp4' : 'trailer-720.mp4'; }
+  if (!v.currentSrc || v.error) { v.src = big() ? 'trailer-1080.mp4?v=1229' : 'trailer-720.mp4?v=1229'; }
   cover.hidden = true; say('載入中…'); v.currentTime = 0;
   const p = v.play(); if (p) p.catch(e => { if (e.name === 'NotAllowedError') { say(''); cover.hidden = false; } });
 }
